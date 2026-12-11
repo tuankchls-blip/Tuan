@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản tin AI & CNTT 12/12/2026</title>
+<meta name="description" content="11 tin Quan trọng, 33 tin Đáng chú ý ngày 12/12/2026">
+<style>
+/* Giao diện chung: nhúng thẳng vào mỗi trang HTML, không dùng CDN */
+:root {
+  --bg: #fbfaf8; --surface: #ffffff; --surface-2: #f2f0ec; --text: #1d1d1f; --muted: #5f6368;
+  --border: #e3e0da; --link: #1a56b8; --accent: #b4441f;
+  --imp-bg: #fde8e1; --imp-fg: #9a2f10; --not-bg: #e6eefb; --not-fg: #1d4f9c;
+  --warn-bg: #fff4d6; --warn-fg: #7a5600; --ok: #1e7d3a; --err: #b3261e;
+  --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1c1d20; --surface-2: #26282c; --text: #e8e6e3; --muted: #a2a5ab;
+    --border: #33363b; --link: #8ab4f8; --accent: #f28b6b;
+    --imp-bg: #4a2418; --imp-fg: #ffb59c; --not-bg: #1f2f4a; --not-fg: #a8c7fa;
+    --warn-bg: #3d3214; --warn-fg: #f5d77a; --ok: #6dd58c; --err: #f2b8b5;
+    --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1c1d20; --surface-2: #26282c; --text: #e8e6e3; --muted: #a2a5ab;
+  --border: #33363b; --link: #8ab4f8; --accent: #f28b6b;
+  --imp-bg: #4a2418; --imp-fg: #ffb59c; --not-bg: #1f2f4a; --not-fg: #a8c7fa;
+  --warn-bg: #3d3214; --warn-fg: #f5d77a; --ok: #6dd58c; --err: #f2b8b5;
+  --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 48px; }
+header.top { padding: 20px 0 8px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .9rem; }
+.topbar nav { display: flex; gap: 14px; flex-wrap: wrap; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 14px 0 4px; letter-spacing: -.01em; }
+h2 { font-size: 1.2rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+h3.sub { font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-size: .9rem; }
+.stat b { font-variant-numeric: tabular-nums; }
+button.theme {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .85rem; cursor: pointer;
+}
+.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0; padding: 0; list-style: none; font-size: .95rem; }
+.toc .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.filters {
+  position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--border);
+}
+.filters .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.filters .seg button {
+  border: 0; background: var(--surface); color: var(--text); padding: 5px 12px; font: inherit; font-size: .88rem; cursor: pointer;
+}
+.filters .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.filters select {
+  font: inherit; font-size: .88rem; padding: 5px 8px; border-radius: 8px; max-width: 100%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.filters .count { color: var(--muted); font-size: .85rem; margin-left: auto; }
+.story {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; margin: 10px 0; box-shadow: var(--shadow);
+}
+.story[hidden], section[hidden] { display: none; }
+.story h4 { font-size: 1.05rem; line-height: 1.4; margin: 6px 0 2px; overflow-wrap: anywhere; }
+.story .orig { color: var(--muted); font-size: .85rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+.story .summary { margin: 6px 0; overflow-wrap: anywhere; }
+.story details { font-size: .9rem; color: var(--muted); }
+.story details summary { cursor: pointer; color: var(--link); }
+.story details p { margin: 6px 0 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .82rem; color: var(--muted); }
+.badge { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: .75rem; font-weight: 600; letter-spacing: .01em; }
+.badge.important { background: var(--imp-bg); color: var(--imp-fg); }
+.badge.notable { background: var(--not-bg); color: var(--not-fg); }
+.badge.untranslated { background: var(--warn-bg); color: var(--warn-fg); font-weight: 500; }
+.also, .kw { font-size: .85rem; color: var(--muted); margin: 6px 0 0; }
+.kw { display: flex; flex-wrap: wrap; gap: 4px; }
+.kw span { background: var(--surface-2); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+.empty { color: var(--muted); font-style: italic; }
+table.status { width: 100%; border-collapse: collapse; font-size: .85rem; }
+table.status th, table.status td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.status td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.ok { color: var(--ok); } .err { color: var(--err); }
+.table-scroll { overflow-x: auto; }
+footer { margin-top: 36px; font-size: .85rem; color: var(--muted); }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0 8px; font-size: .95rem; }
+.archive { list-style: none; padding: 0; margin: 0; }
+.archive li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.archive .n { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+details.month > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.search input {
+  width: 100%; font: inherit; padding: 10px 12px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.search ol { padding-left: 0; list-style: none; }
+.search li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.search .when { color: var(--muted); font-size: .8rem; }
+.latest .story h4 { font-size: 1rem; }
+section[data-group] { scroll-margin-top: 64px; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.35rem; }
+  .filters { position: static; }  /* trên điện thoại thanh lọc chiếm quá nhiều chỗ nếu dính */
+  section[data-group] { scroll-margin-top: 8px; }
+  .story { padding: 12px; }
+  .filters .count { width: 100%; margin-left: 0; }
+}
+/* Bản tổng hợp: biểu đồ thanh bằng CSS, bảng chủ đề, dòng thời gian */
+.bars { list-style: none; padding: 0; margin: 8px 0; }
+.bars li { display: grid; grid-template-columns: minmax(7em, 34%) 1fr 3.2em; gap: 8px; align-items: center; padding: 3px 0; font-size: .9rem; }
+.bars .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars .track { background: var(--surface-2); border-radius: 4px; height: 10px; overflow: hidden; }
+.bars .fill { display: block; height: 100%; background: var(--link); border-radius: 4px; }
+.bars .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.up { color: var(--ok); } .down { color: var(--err); } .flat { color: var(--muted); }
+.daylink { font-size: .8rem; }
+.event { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 10px 0; }
+.event h4 { margin: 0 0 6px; font-size: 1rem; }
+.event ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+.timeline h3 { font-size: 1rem; margin: 20px 0 6px; color: var(--muted); }
+.note { color: var(--muted); font-size: .9rem; }
+@media (max-width: 520px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .bars li { grid-template-columns: minmax(8em, 50%) 1fr 2.6em; }
+}</style>
+<script>
+// Chế độ sáng/tối: Tự động -> Sáng -> Tối; nhớ lựa chọn trên trình duyệt (nếu được phép)
+(function () {
+  var KEY = "digest-theme";
+  var LABEL = { auto: "Giao diện: tự động", light: "Giao diện: sáng", dark: "Giao diện: tối" };
+  var root = document.documentElement;
+  function load() { try { return localStorage.getItem(KEY) || "auto"; } catch (e) { return "auto"; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function apply(v) {
+    if (v === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", v);
+    var b = document.getElementById("theme-btn"); if (b) b.textContent = LABEL[v];
+  }
+  var current = load(); apply(current);
+  document.addEventListener("DOMContentLoaded", function () {
+    apply(current);
+    var b = document.getElementById("theme-btn");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      current = current === "auto" ? "light" : current === "light" ? "dark" : "auto";
+      save(current); apply(current);
+    });
+  });
+})();</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="topbar">
+    <nav>
+      <a href="../../index.html">Mục lục</a>
+<a href="../2026/2026-12-11.html">← Ngày trước</a>    </nav>
+    <button class="theme" id="theme-btn" type="button">Giao diện: tự động</button>
+  </div>
+<h1>Bản tin AI & CNTT<br><small>Thứ Bảy, 12/12/2026</small></h1>
+<p class="lead">Tin trong 24 giờ đến 07:00 12/12 (giờ Việt Nam).</p>
+<div class="stats">
+  <span class="stat"><b>11</b> Quan trọng</span>
+  <span class="stat"><b>33</b> Đáng chú ý</span>
+  <span class="stat"><b>31/31</b> nguồn đọc được</span>
+</div>
+<ul class="toc">
+<li><a href="#c-models">Mô hình &amp; hệ thống AI mới</a> <span class="n">2</span></li><li><a href="#c-research">Nghiên cứu</a> <span class="n">27</span></li><li><a href="#c-infra">Hạ tầng &amp; phần cứng</a> <span class="n">1</span></li><li><a href="#c-software">Phần mềm &amp; công cụ</a> <span class="n">2</span></li><li><a href="#c-security">Bảo mật</a> <span class="n">3</span></li><li><a href="#c-policy">Chính sách &amp; đạo đức AI</a> <span class="n">3</span></li><li><a href="#c-vietnam">Việt Nam</a> <span class="n">3</span></li><li><a href="#c-other">Tin khác</a> <span class="n">3</span></li></ul>
+</header>
+<main>
+<div class="filters" id="filters" hidden>
+  <span class="seg" role="group" aria-label="Lọc theo nhãn">
+    <button type="button" data-label-btn="all" aria-pressed="true">Tất cả</button>
+    <button type="button" data-label-btn="important" aria-pressed="false">Quan trọng</button>
+    <button type="button" data-label-btn="notable" aria-pressed="false">Đáng chú ý</button>
+  </span>
+  <select id="f-cat" aria-label="Lọc theo mục">
+    <option value="all">Mọi mục</option>
+<option value="models">Mô hình &amp; hệ thống AI mới</option><option value="research">Nghiên cứu</option><option value="infra">Hạ tầng &amp; phần cứng</option><option value="software">Phần mềm &amp; công cụ</option><option value="security">Bảo mật</option><option value="policy">Chính sách &amp; đạo đức AI</option><option value="vietnam">Việt Nam</option><option value="other">Tin khác</option>  </select>
+  <select id="f-src" aria-label="Lọc theo nguồn">
+    <option value="all">Mọi nguồn</option>
+<option value="arxiv">arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</option><option value="bleepingcomputer">BleepingComputer</option><option value="github-blog">GitHub Blog</option><option value="deepmind">Google DeepMind</option><option value="google-research">Google Research</option><option value="hackernews">Hacker News</option><option value="hf-blog">Hugging Face Blog</option><option value="hf-papers">Hugging Face Daily Papers</option><option value="ieee-spectrum-ai">IEEE Spectrum – AI</option><option value="msr">Microsoft Research</option><option value="simonwillison">Simon Willison’s Weblog</option><option value="techcrunch-ai">TechCrunch – AI</option><option value="verge-ai">The Verge – AI</option><option value="vnexpress-sohoa">VnExpress Số hóa</option><option value="wired-ai">Wired – AI</option>  </select>
+  <span class="count" id="filter-count"></span>
+</div>
+<section id="c-models" data-group="models">
+  <h2>Mô hình &amp; hệ thống AI mới</h2>
+<article class="story" id="s-eccf946fc5" data-label="notable" data-cat="models"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-11T02:39:54+00:00">09:39 11/12</time>
+<span>· HN 870 điểm</span>  </div>
+  <h4>
+    <a href="https://twitter.com/franzbruckhoff/status/2130839147124519241" target="_blank" rel="noopener noreferrer">Chính phủ Hoa Kỳ và các phòng thí nghiệm AI tiên phong đang âm mưu tiêu diệt các mô hình AI open-weight?</a>
+  </h4>
+<p class="orig" lang="en">US govt and frontier AI labs plotting to kill off open-weight AI models?</p><p class="kw"><span>open-weight</span><span>AI</span></p></article><article class="story" id="s-4ca305deaf" data-label="notable" data-cat="models"
+         data-srcs="simonwillison hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Simon Willison’s Weblog</span>
+    <span>·</span>
+    <time datetime="2026-12-11T08:30:19+00:00">15:30 11/12</time>
+<span>· 2 nguồn</span><span>· HN 228 điểm</span>  </div>
+  <h4>
+    <a href="https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/" target="_blank" rel="noopener noreferrer">Các lỗ hổng nghiêm trọng chưa được vá trong orjson</a>
+  </h4>
+<p class="orig" lang="en">Unpatched critical vulnerabilities in orjson</p>    <p class="summary">Các lỗ hổng nghiêm trọng chưa được vá trong orjson Trail of Bits đã phát hiện các lỗ hổng nghiêm trọng trong thư viện phân tích cú pháp JSON Python/C orjson và không thể yêu cầu người duy trì phát hành phiên bản đã vá. Nếu bạn sử dụng thư viện này để xử lý JSON từ các nguồn không đáng tin cậy (một trường hợp sử dụng rất phổ biến của thư viện đó), bạn nên hành động ngay bây giờ. Gỡ bỏ hoàn toàn thư viện này hoặc chuyển sang nhánh meteorjson mới là hai lựa chọn tốt.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Unpatched critical vulnerabilities in orjson Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library, and were unable to get the maintainer to release a patched version. If you use it to handle JSON from untrusted sources (a very common use case for that library) you should act now. Removing it entirely or switching to the new meteorjson fork are two good options. You should also check that none of the software or libraries you use depend on orjson . According to gitranks it&#39;s the 155th most popular package on PyPI, with 227 million monthly downloads. Dependents include vLLM, AutoGPT, Streamlit, DSPy and many more. Tags: json , python , security</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://news.ycombinator.com/item?id=50837317" target="_blank" rel="noopener noreferrer" title="Unpatched Critical Vulnerabilities in Orjson">Hacker News</a>  </p>
+</article></section>
+<section id="c-research" data-group="research">
+  <h2>Nghiên cứu</h2>
+    <section data-group="research-nlp">
+      <h3 class="sub">Xử lý ngôn ngữ tự nhiên</h3>
+<article class="story" id="s-67293e50a3" data-label="important" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 29 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.16984" target="_blank" rel="noopener noreferrer">Lập trình Agents có thể xây dựng các công cụ tìm kiếm không?</a>
+  </h4>
+<p class="orig" lang="en">Can Coding Agents Build Search Engines?</p>    <p class="summary">Liệu agents lập trình có thể tự động xây dựng các công cụ tìm kiếm hiệu quả và hiệu suất cao trong các tình huống thực tế hay không? Để nghiên cứu câu hỏi này một cách có hệ thống, chúng tôi xin giới thiệu Search-Engine Bench, benchmark đầu tiên để đánh giá khả năng của agents lập trình trong việc phát triển và tối ưu hóa công cụ tìm kiếm.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents&#39; capabilities in search engine development and optimization. Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and optimizing search pipelines, training backbone models, and developing retrieval-augmented generation systems. Each task separates interactive development on public validation data from isolated evaluation on private held-out queries. We further evaluate representative proprietary and open-weight LLMs paired with widely used coding-agent harnesses. Our experimental results show that, although coding agents can produce executable solutions on most runs, substantial limitations remain in adapting to task-specific requirements, balancing search quality against latency and resource constraints, effectively leveraging validation feedback, and generalizing to unseen queries. These findings highlight key directions for advancing coding agents in autonomous search engine development. We publicly…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.16984" target="_blank" rel="noopener noreferrer" title="Can Coding Agents Build Search Engines?">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>LLMs</span><span>open-weight</span><span>benchmark</span></p></article><article class="story" id="s-3ec54e8b72" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+<span>· HF 28 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.14377" target="_blank" rel="noopener noreferrer">MobileRUA: Khung Agent cho thao tác di động trong nhà</a>
+  </h4>
+<p class="orig" lang="en">MobileRUA: An Agent Framework for Household Mobile Manipulation</p>    <p class="summary">Thao tác di động trong nhà luân phiên giữa việc tìm kiếm xuyên phòng và thao tác bằng hai tay. Việc điều khiển vòng lặp này bằng một mô hình ngôn ngữ lớn đa phương thức (M-LLM) gặp phải ba trở ngại: không gian làm việc hạn chế che khuất khả năng tiếp cận trong các góc nhìn vị kỷ, suy luận chậm cản trở việc điều khiển tần suất cao và các góc nhìn cục bộ làm mất bối cảnh căn phòng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension average on 37 RobotAgentBench tasks, surpassing Codex / Astra 6.2 (62.3).</p></details>
+<p class="kw"><span>LLM</span><span>large language model</span><span>multimodal</span><span>inference</span></p></article><article class="story" id="s-114bc786e7" data-label="important" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 17 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.16310" target="_blank" rel="noopener noreferrer">Hướng tới quy trình liên tục: Phương pháp khuếch tán bán liên tục hiệu quả LLMs</a>
+  </h4>
+<p class="orig" lang="en">Into the Continuum: Efficient Semi-Continuous Diffusion LLMs</p>    <p class="summary">Các mô hình ngôn ngữ khuếch tán liên tục tinh chỉnh các biểu diễn token được giải quyết một phần trong các bước khử nhiễu, nhưng việc học cơ chế tạo này thường đòi hỏi phải đào tạo đáng kể. Chúng tôi xin giới thiệu Mô hình ngôn ngữ khuếch tán bán liên tục (SC-dLLM), lần chuyển đổi đầu tiên với lượng dữ liệu thấp từ LLMs tự hồi quy (AR) được huấn luyện trước sang tạo sinh trạng thái liên tục theo khối.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Continuous diffusion language models refine partially resolved token representations across denoising steps, but learning this generation mechanism typically requires substantial training. We present Semi-Continuous Diffusion Language Model (SC-dLLM), the first low-data conversion of pretrained autoregressive (AR) LLMs to blockwise continuous-state generation. Joint endpoint reconstruction and interior denoising adapt the same predictor to MASK inputs, continuous states, and clean-token context. SC-dLLM starts each block from discrete masks, refines unresolved predictions through stochastic continuous states, and commits confident predictions to discrete tokens. This semi-continuous process lets unresolved positions retain and revise partial denoising states while completed tokens provide context for further generation. The 7B conversion uses approximately 1.1B additional training tokens, about $1/41$ of ELF&#39;s OpenWebText training budget. Across seven benchmarks spanning code generation, mathematics, instruction following, and knowledge-intensive QA, our 1.5B and 7B models achieve overall scores of 46.8 and 63.89, outperforming their AR initializers, AR fine-tuning controls…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.16310" target="_blank" rel="noopener noreferrer" title="Into the Continuum: Efficient Semi-Continuous Diffusion LLMs">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>LLMs</span><span>benchmarks</span></p></article><article class="story" id="s-2c61b796a6" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 43 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.15631" target="_blank" rel="noopener noreferrer">Qwen-SVG: Tạo ngôn ngữ thị giác – âm thanh hợp nhất thông qua biểu diễn mã thuần túy</a>
+  </h4>
+<p class="orig" lang="en">Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation</p>    <p class="summary">Ngôn ngữ truyền tải ý nghĩa thông qua các ký tự, hình ảnh và video ghi lại hình dạng và chuyển động dưới dạng các điểm ảnh, còn âm thanh ghi lại âm thanh dưới dạng dạng sóng. Trong số các dạng biểu đạt này, chỉ có ngôn ngữ mới có ngữ nghĩa rõ ràng ở cấp độ từ và cụm từ. Các mô hình đa phương thức thường nén các tín hiệu hình ảnh và âm thanh thành các biểu diễn tiềm ẩn, sau đó học cách liên kết chúng với ngôn ngữ.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.15631" target="_blank" rel="noopener noreferrer" title="Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>multimodal</span><span>vision-language</span></p></article>    </section>
+    <section data-group="research-cv">
+      <h3 class="sub">Thị giác máy tính</h3>
+<article class="story" id="s-61ffe75f87" data-label="important" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 31 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.16321" target="_blank" rel="noopener noreferrer">JoyAI-Retail-VL: Các mô hình nền tảng đa phương thức gốc cho thương mại điện tử</a>
+  </h4>
+<p class="orig" lang="en">JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models</p>    <p class="summary">Các mô hình ngôn ngữ lớn đa phương thức là cơ sở hạ tầng cốt lõi cho hoạt động bán lẻ trực tuyến, hỗ trợ tìm kiếm hình ảnh, hỗ trợ mua sắm, kiểm duyệt nội dung và kiểm tra chất lượng. Thương mại điện tử trong thế giới thực đòi hỏi cả năng lực tổng quát mạnh mẽ cho các bối cảnh thế giới mở ồn ào và chuyên môn sâu về lĩnh vực cho người mua sắm, người bán hàng và các nền tảng, tuy nhiên, các hạn chế nghiêm ngặt về độ trễ và chi phí khiến các mô hình có hàng trăm tỷ tham số trở nên không thực tế khi áp dụng ở quy mô lớn.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Multimodal large language models are core infrastructure for online retail, powering visual search, shopping assistance, content moderation, and quality inspection. Real-world e-commerce requires both strong general capabilities for noisy open-world scenes and deep domain expertise for shoppers, merchants, and platforms, yet strict latency and cost constraints make hundred-billion-parameter models impractical at scale. We introduce JoyAI-Retail-VL, a retail multimodal model family balancing domain mastery, general capability, and efficiency: a flagship 27B Dense, an efficient 35B-A3B MoE, and a compact 4B Dense model for low-latency, high-concurrency serving. We build JoyAI-Retail-VL across data, training, and infrastructure. For data, we cover heterogeneous scenarios via a three-level capability-to-task hierarchy, curated and validated proprietary e-commerce data, and realistic noise augmentation. For training, to tackle imbalanced task difficulty and cross-business consolidation conflicts, we design a progressive recipe of domain-adaptive mid-training, iterative supervised fine-tuning, reinforcement learning, and multi-business on-policy distillation to incorporate new…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.16321" target="_blank" rel="noopener noreferrer" title="JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>large language models</span><span>multimodal</span></p></article><article class="story" id="s-7b9c5c8b7e" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+<span>· HF 100 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.17181" target="_blank" rel="noopener noreferrer">Lập trình 3D: Nền tảng, Cách thể hiện, Phương pháp, Benchmarks và Ứng dụng</a>
+  </h4>
+<p class="orig" lang="en">3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</p>    <p class="summary">Các mô hình tạo sinh 3D hiện đại tạo ra các lưới, trường bức xạ và các điểm tô màu Gaussian (Gaussian splats) chân thực, nhưng các kết quả đầu ra này thiếu cấu trúc rõ ràng để chỉnh sửa, mô phỏng và sản xuất. Thay vào đó, lập trình 3D thể hiện nội dung không gian và động dưới dạng các chương trình có thể thực thi mà phần mềm máy chủ chuyển thành hình học, diện mạo và hành vi. Lĩnh vực này đang phát triển nhanh chóng nhưng vẫn còn phân tán giữa các cộng đồng, không có công thức chung hay tiêu chuẩn đánh giá chung.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs…</p></details>
+<p class="kw"><span>benchmarks</span><span>datasets</span></p></article><article class="story" id="s-2aee76044e" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 20 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.15910" target="_blank" rel="noopener noreferrer">StruC: Tạo SVG có cấu trúc thông qua luồng tiềm ẩn đường viền</a>
+  </h4>
+<p class="orig" lang="en">StruC: Structured SVG Generation via Contour Latent Flow</p>    <p class="summary">Việc khôi phục đồ họa vector có thể chỉnh sửa từ hình ảnh raster đòi hỏi phải suy luận các hình dạng, chỉ định màu và thứ tự vẽ làm nền tảng cho diện mạo được làm phẳng của nó. Chúng tôi xin giới thiệu StruC, một phương pháp tạo SVG có điều kiện hình ảnh, kết hợp việc học các thuộc tính này trong một biểu diễn đường viền có cấu trúc không gian.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Recovering editable vector graphics from a raster image requires inferring the shapes, paint assignments, and drawing order underlying its flattened appearance. We present StruC, an image-conditioned SVG generation method that couples the learning of these properties within a spatially structured contour representation. An SVG is represented by coarse contour occupancy across ordered layers, together with local contour fragments carrying geometry and appearance attributes. We represent contour geometry through spatially sampled on-contour points, decoupling geometric learning from authored curve parameterizations. Structured latent flow models generate contour support and its associated local content, which is decoded and assembled into editable SVGs supporting open strokes, closed shapes, and compound fills. Experiments on the SVG-Stack dataset show that StruC outperforms the evaluated baselines in structural recovery and editability, while maintaining strong raster fidelity and efficient inference. Project Page: https://mingrui-zhao.github.io/StruC/</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.15910" target="_blank" rel="noopener noreferrer" title="StruC: Structured SVG Generation via Contour Latent Flow">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>dataset</span><span>inference</span></p></article><article class="story" id="s-bafc26aba5" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 28 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.17346" target="_blank" rel="noopener noreferrer">Mã dưới dạng điểm ảnh: Các chương trình mô hình ngôn ngữ để khuếch tán hình ảnh tốt hơn</a>
+  </h4>
+<p class="orig" lang="en">Code as Pixels: Language Model Programs for Better Image Diffusion</p>    <p class="summary">Đồ họa máy tính truyền thống tách biệt việc xây dựng bố cục và hình học của một cảnh khỏi việc kết xuất cảnh đó thành các điểm ảnh. Ngược lại, các mô hình khuếch tán và khớp dòng chảy chiếm ưu thế trong việc tạo và chỉnh sửa hình ảnh, nhưng lại gặp khó khăn với văn bản, bố cục và cấu trúc. Ngôn ngữ tự nhiên prompts không thể chỉ định chính xác các ký tự, số lượng hoặc tọa độ không gian.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Traditional computer graphics separates building a scene&#39;s layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.17346" target="_blank" rel="noopener noreferrer" title="Code as Pixels: Language Model Programs for Better Image Diffusion">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>benchmarks</span><span>state of the art</span></p></article><article class="story" id="s-b2d8c67c9c" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 18 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.17132" target="_blank" rel="noopener noreferrer">VLA thời gian thực với khả năng dự đoán mô hình thế giới</a>
+  </h4>
+<p class="orig" lang="en">Real-Time VLAs with World Model Foresight</p>    <p class="summary">Độ trễ suy luận cao của các chính sách thị giác-ngôn ngữ-hành động (VLA) vẫn là một trở ngại lớn đối với việc điều khiển robot theo thời gian thực. Việc phân đoạn hành động không đồng bộ làm chồng chéo quá trình suy luận VLA với quá trình thực thi của robot, nhưng mỗi phân đoạn mới vẫn được lập kế hoạch dựa trên quan sát trực quan cũ, gây ra sự sai lệch giữa quan sát và thực thi. Chúng tôi đề xuất WM4VLA, một khung suy luận VLA thời gian thực giúp giảm thiểu sự sai lệch này bằng cách dự báo quan sát thời gian thực thi.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation-execution misalignment. We propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation. WM4VLA follows an execution-aligned schedule that coordinates ongoing robot execution with sequential world-model forecasting and VLA inference. As the robot executes committed actions, the world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast. Because forecasting precedes VLA inference, every millisecond of world-model latency extends the required forecast horizon, tightly coupling forecasting accuracy and speed. WM4VLA addresses this coupling through two key designs, namely a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.17132" target="_blank" rel="noopener noreferrer" title="Real-Time VLAs with World Model Foresight">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>vision-language</span><span>inference</span></p></article><article class="story" id="s-0471468bd6" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 23 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.16694" target="_blank" rel="noopener noreferrer">Chỉnh sửa những gì quan trọng: Suy luận thưa thớt có nhận biết ngữ cảnh để chỉnh sửa hình ảnh</a>
+  </h4>
+<p class="orig" lang="en">Edit What Matters: Context-Aware Sparse Inference for Visual Editing</p>    <p class="summary">Các trình chỉnh sửa hình ảnh được huấn luyện trước xử lý mọi hình ảnh token ở mọi bước khử nhiễu. Do đó, chi phí cho một lần chỉnh sửa cục bộ tương đương với chi phí cho một lần vẽ lại toàn bộ. Chúng tôi xin giới thiệu SLICE (Suy luận cục bộ thưa thớt cho chỉnh sửa có nhận biết ngữ cảnh), chỉ chạy trình chỉnh sửa trên tokens được chọn để chỉnh sửa và ngữ cảnh của chúng, mà không cần đào tạo lại trình chỉnh sửa hay thay đổi số bước.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Pretrained image editors process every image token at every denoising step. As a result, a local edit costs as much as a full redraw. We present SLICE (Sparse Localized Inference for Context-Aware Editing), which runs the editor only on the tokens selected for an edit and their context, without retraining the editor or changing the number of steps. A single edit evaluation selects these tokens by comparing the predicted velocity with the velocity that would exactly reconstruct the source image, then discounting differences that would occur without an edit or are not spatially consistent. Since running the editor only on these tokens makes the predictions drift from those of the full editor, SLICE inserts occasional dense evaluations of all image tokens and treats each of them as a measurement of this drift. SLICE reuses the measured drift as a correction for the following sparse steps, and uses the same measurement with calibrated predictors to decide when to refresh the correction and how much source context to keep. On local edits, SLICE achieves $2.24\times$ and $2.35\times$ H100 speedups on Qwen-Image-Edit and FLUX.1 Kontext with competitive editing quality. The spatial…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.16694" target="_blank" rel="noopener noreferrer" title="Edit What Matters: Context-Aware Sparse Inference for Visual Editing">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>inference</span></p></article><article class="story" id="s-40f5a477b0" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 7 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.16851" target="_blank" rel="noopener noreferrer">Planopolis: Từ một bố cục đơn lẻ đến một thế giới đô thị 3D chân thực</a>
+  </h4>
+<p class="orig" lang="en">Planopolis: From a Single Layout to a Realistic 3D Urban World</p>    <p class="summary">Việc tạo ra các cảnh đô thị 3D chân thực từ các bố cục từ trên xuống vẫn còn nhiều thách thức, vì các phương pháp hiện có gặp khó khăn trong việc tạo ra hình học chi tiết mà vẫn đảm bảo giữ nguyên vẹn bố cục đầu vào. Hơn nữa, việc tạo ra diện mạo chân thực được hưởng lợi từ sự hướng dẫn ngữ nghĩa mà không dễ dàng có được đối với hình học mới được tạo ra. Chúng tôi xin giới thiệu Planopolis, một khung công tác tạo ra các lưới đô thị ngữ nghĩa chi tiết trực tiếp từ các bản đồ ngữ nghĩa và độ cao.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Generating realistic 3D urban scenes from top-down layouts remains challenging, as existing approaches struggle to produce detailed geometry while faithfully preserving the input layout. Moreover, realistic appearance generation benefits from semantic guidance that is not readily available for newly generated geometry. We introduce Planopolis, a framework that generates detailed semantic urban meshes directly from semantic and height maps. Building upon a pretrained 3D generative model, we propose Cascaded Semantic Conditioning, which progressively integrates semantic conditioning and decoding across generation stages. Height-aware semantic distribution lifting guides sparse structure generation, while predicted voxel semantics guide shape generation and subsequent face semantic decoding. The resulting semantic meshes provide spatially aligned depth and semantic conditions for video diffusion, enabling realistic appearance generation along camera trajectories with flexible text-driven control. Extensive experiments across diverse urban layouts demonstrate that Planopolis achieves state-of-the-art layout adherence and structural coherence while producing realistic and semantically…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.16851" target="_blank" rel="noopener noreferrer" title="Planopolis: From a Single Layout to a Realistic 3D Urban World">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>state-of-the-art</span></p></article><article class="story" id="s-3fe5cf7ef3" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 11 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.16893" target="_blank" rel="noopener noreferrer">C$^{3}$-Edit: Suy nghĩ lại về việc chỉnh sửa hình ảnh theo hướng dẫn bằng các lệnh phức tạp trên các cảnh, các ràng buộc và các bố cục</a>
+  </h4>
+<p class="orig" lang="en">C$^{3}$-Edit: Rethinking Complex Instruction-Guided Image Editing across Scenes, Constraints, and Compositions</p>    <p class="summary">Bất chấp những tiến bộ nhanh chóng trong lĩnh vực chỉnh sửa hình ảnh theo hướng dẫn, việc thực hiện các thao tác chỉnh sửa phức tạp một cách đáng tin cậy vẫn là một thách thức. Các benchmarks hiện có chỉ cung cấp một cái nhìn rời rạc về độ phức tạp của việc chỉnh sửa, không thể mô tả một cách có hệ thống các yếu tố chi phối độ khó trong thực tế. Để thu hẹp khoảng cách này, chúng tôi xin giới thiệu C$^{3}$-Edit Bench, dựa trên ba khía cạnh bổ trợ lẫn nhau: độ phức tạp của cảnh (sCene complexity), các ràng buộc chi tiết (fine-grained Constraints) và các tổ hợp thao tác (operation Compositions).</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Despite rapid progress in instruction-guided image editing, reliably executing complex edits remains challenging. Existing benchmarks offer only a fragmented view of editing complexity, failing to systematically characterize the factors governing real-world difficulty. To bridge this gap, we present C$^{3}$-Edit Bench, grounded in three complementary dimensions: sCene complexity, fine-grained Constraints, and operation Compositions. It comprises 1,300 carefully curated tasks across four difficulty tiers and combines atomic checklist verification for instruction following with region-decoupled visual consistency assessment for target attribute preservation and non-target consistency. Extensive evaluations of existing editing approaches reveal their persistent limitations in complete instruction execution and uninstructed content preservation; even the top-performing model, GPT Image 2, fully satisfies only 41.38% of Extreme tasks. To address these limitations, we propose C$^{3}$-Edit Agent, a training-free framework integrating multi-strategy exploration, verifiable progressive refinement, and source-pixel anchoring. Across all 21 evaluated approaches, our agent achieves…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.16893" target="_blank" rel="noopener noreferrer" title="C^{3}-Edit: Rethinking Complex Instruction-Guided Image Editing across Scenes, Constraints, and Compositions">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>benchmarks</span></p></article><article class="story" id="s-8c4dffcb0a" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 6 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.17162" target="_blank" rel="noopener noreferrer">DONK: Mô hình thế giới nhiều người chơi với trạng thái thế giới tạo sinh</a>
+  </h4>
+<p class="orig" lang="en">DONK: Multiplayer World Models with Generative World State</p>    <p class="summary">Các mô hình thế giới nhiều người chơi phải tổng hợp các góc nhìn nhất quán về một môi trường chung, đồng thời duy trì các hậu quả từ hành động của mỗi người chơi. Các phương pháp hiện có hoặc để trạng thái vật lý ngầm định trong các đặc điểm trực quan hoặc tách biệt sự phát triển của trạng thái đó khỏi quá trình tạo video thông qua một mô hình trạng thái bên ngoài. Chúng tôi xin giới thiệu DONK, một mô hình thế giới nhiều người chơi cùng lúc tạo ra video đa góc nhìn và trạng thái thực thể rõ ràng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Multiplayer world models must synthesize consistent views of a shared environment while preserving the consequences of each player&#39;s actions. Existing approaches either leave physical state implicit in visual features or separate its evolution from video generation through an external state model. We present DONK, a multiplayer world model that jointly generates multi-view video and explicit entity states. Shared-state diffusion represents each entity as a token in a shared state row and denoises these tokens together with the video in one network. This formulation couples physical dynamics with visual synthesis, grounds all views in a common world state, and enables state readout and editing throughout a rollout. Shared-state distillation combines flow-map learning with on-policy distribution matching to produce video and state in a single step, and aligns every view with the generated state. On four-player Rocket League, our method achieves state-of-the-art performance, and its one-step model runs in real time while surpassing every compared method in visual quality, control, and cross-view consistency and giving the best one-minute rollouts. Edits of the generated state carry…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.17162" target="_blank" rel="noopener noreferrer" title="DONK: Multiplayer World Models with Generative World State">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>state-of-the-art</span></p></article><article class="story" id="s-33a5d8c152" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 82 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.17246" target="_blank" rel="noopener noreferrer">Hiểu và khai thác kiến thức tiềm ẩn trong các mô hình nền tảng lớn</a>
+  </h4>
+<p class="orig" lang="en">Understanding and Harnessing Latent Knowledge in Large Foundation Models</p>    <p class="summary">Các mô hình nền tảng lớn (LFM) tiếp thu kiến thức mà chúng không phải lúc nào cũng thể hiện hoặc sử dụng một cách đáng tin cậy. Ví dụ, việc diễn đạt lại một câu hỏi có thể làm gián đoạn việc nhớ lại dữ kiện, trong khi một mô hình có thể trả lời chính xác một câu hỏi trực quan mà không cần sử dụng hình ảnh. Để nghiên cứu khoảng trống này, chúng tôi định nghĩa kiến thức tiềm ẩn là thông tin và quy luật đã học mà việc thể hiện hoặc sử dụng bị hạn chế trong các điều kiện nhiệm vụ và quyền truy cập cụ thể.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions. We trace its formation and organization, relate it to parametric and implicit knowledge and to dark knowledge in distillation, and compare studies by content, internal carrier, method, and supporting evidence. Behavioral comparisons reveal when answers change, but attributing a change to knowledge access requires accounting for the evidence each condition provides. Probes can recover information absent from an answer, while targeted interventions on components and computational paths test whether the model uses it to reach a decision. When performance improves, we must also ask where the information comes from. A prompt may cue prior knowledge, a supervised readout may learn part of the task, and a donor model may supply an item-specific clue. We therefore assess reuse by asking how…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.17246" target="_blank" rel="noopener noreferrer" title="Understanding and Harnessing Latent Knowledge in Large Foundation Models">Hugging Face Daily Papers</a>  </p>
+</article><article class="story" id="s-791be3e0a3" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+<span>· HF 85 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.14777" target="_blank" rel="noopener noreferrer">Object Anchor: Quy mô hóa việc kết xuất video tạo sinh lấy thực thể làm trung tâm</a>
+  </h4>
+<p class="orig" lang="en">Object Anchor:Scaling Instance-Centric Generative Video Rendering</p>    <p class="summary">Kỹ thuật kết xuất tạo sinh chuyển đổi các kết xuất 3D thô thành các video chân thực như ảnh, kết hợp khả năng kiểm soát không gian và chuyển động chính xác của đồ họa 3D với tính chân thực của mô hình tạo video. Tuy nhiên, điều kiện hình học kiểm soát vị trí xuất hiện của các đối tượng nhưng không thiết lập rõ ràng sự tương ứng giữa các góc nhìn và thời gian, dẫn đến sự xuất hiện không nhất quán của các đối tượng khi có chuyển động và khi xem lại cảnh.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. We argue that each object should have a persistent spatial anchor, providing a shared reference for relating its observations. Based on this insight, we introduce Object Anchor, an instance-centric framework for generative rendering. At its core, InstRoPE extends conventional rotary position embeddings with instance identity and the 6-DoF camera-to-anchor transform. By defining a fixed anchor for each object in world coordinates, InstRoPE enables attention to reason about observations in consistent object-centric reference coordinates. To support training and evaluation for generative rendering, we construct HyperScene, a dataset of real artist-modeled indoor scenes with complete instance-level meshes and annotations. It includes short (5--15 s) and long (1--2 min) rendered videos…</p></details>
+<p class="kw"><span>dataset</span></p></article><article class="story" id="s-86b57d0cbd" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+<span>· HF 24 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.14489" target="_blank" rel="noopener noreferrer">H2-DETR: Mô hình thị giác lai phân cấp Transformer để phát hiện đối tượng theo thời gian thực</a>
+  </h4>
+<p class="orig" lang="en">H2-DETR: Hierarchical Hybrid Vision Transformer for Real-Time Object Detection</p>    <p class="summary">Việc chắt lọc từ các mô hình thị giác transformers (ViT) lớn được huấn luyện trước đã giúp các trục chính ViT nhỏ gọn trở nên cạnh tranh trong việc phát hiện đối tượng theo thời gian thực. Tuy nhiên, trong số các DETR thời gian thực mà chúng tôi so sánh, các mô hình dựa trên ViT có xu hướng kém hơn so với các mô hình dựa trên CNN về các đối tượng nhỏ với độ chính xác tổng thể tương đương.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Distillation from large pretrained vision transformers (ViTs) has made compact ViT backbones competitive for real-time object detection. Yet among the real-time DETRs we compare, ViT-based models tend to lag behind their CNN-based counterparts on small objects at comparable overall accuracy. This gap motivates us to rethink the feature hierarchy of compact ViTs, given the importance of multi-scale representations, particularly high-resolution features, for small-object detection. We introduce H2-DETR, a real-time detector built upon a hierarchical hybrid ViT backbone, which learns fine-scale features directly through high-resolution convolutions and uses global self-attention at coarser resolutions to capture context efficiently. To distill this multi-scale backbone from a plain ViT teacher operating on a single spatial grid, we interpolate features from multiple backbone stages to a common spatial resolution and jointly align them with those of the teacher. On VisDrone, where small objects predominate, the small and medium variants improve AP over ECDet by 3.0 and 3.6 points, respectively. H2-DETR establishes a new state of the art in real-time object detection on COCO. With…</p></details>
+<p class="kw"><span>state of the art</span></p></article><article class="story" id="s-a062058a86" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 12 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.17345" target="_blank" rel="noopener noreferrer">VITRO: Trích xuất các đối tượng được niêm phong trong các thùng chứa khúc xạ bằng phương pháp truy vết tia Gaussian</a>
+  </h4>
+<p class="orig" lang="en">VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing</p>    <p class="summary">Các mẫu vật bảo tàng được niêm phong trong lọ chứa chất bảo quản hoặc được nhúng trong nhựa chỉ có thể được chụp ảnh qua lớp vỏ bọc của chúng, nơi các phương pháp tia thẳng làm cho hiện tượng khúc xạ &#34;bám chặt&#34; vào vật thể. Các phương pháp ngầm theo dõi các tia bị khúc xạ xuyên qua một vật chứa kín nhưng chỉ dựng hình được dưới một khung hình mỗi giây, trong khi các phương pháp Gaussian nhanh chỉ xử lý được một bề mặt nước hở hoặc một lớp kính mỏng không làm lệch hướng ánh sáng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Museum specimens sealed in jars of preserving fluid or embedded in resin can only be photographed through their containers, where straight-ray methods bake the refraction into the object. Implicit methods trace refracted rays through a closed container but render at less than one frame per second, while fast Gaussian methods handle only one open water surface or thin glass that does not bend light. We present VITRO, a Gaussian ray tracing method that refracts each ray through a closed container and confines a medium to its interior. With the container, medium, and object kept separate, the object renders alone at 394 FPS, over 4,000x faster than implicit methods. In real captures, however, occluders and reflections leave some directions poorly observed, wrapping the extracted object in a semi-transparent haze that the medium hides until the container is removed. We suppress this haze by adapting two priors to refracted rays: a Refracted Visual Hull (RVH) that marks empty space during training, and a Referenced Iterative Dataset Update (Ref-IDU) that repairs object-only renders with a diffusion model guided by the distorted photographs. On seven objects captured in water-filled…</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.17345" target="_blank" rel="noopener noreferrer" title="VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing">Hugging Face Daily Papers</a>  </p>
+<p class="kw"><span>dataset</span></p></article><article class="story" id="s-bb77e3aeba" data-label="notable" data-cat="research"
+         data-srcs="arxiv hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:00+00:00">12:00 11/12</time>
+<span>· 2 nguồn</span><span>· HF 14 phiếu</span>  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.16424" target="_blank" rel="noopener noreferrer">Exo2Ego thông thường: Từ video quay góc nhìn thứ ba sang video góc nhìn thứ nhất</a>
+  </h4>
+<p class="orig" lang="en">Casual Exo2Ego: From Third-Person Recordings to First-Person Videos</p>    <p class="summary">Để tạo video góc nhìn thứ nhất từ video góc nhìn thứ ba thông thường, cần phải thể hiện cùng một hoạt động từ một góc nhìn rất khác. Nhiệm vụ này trở nên đặc biệt khó khăn khi camera ghi hình di chuyển. Để giải quyết thách thức này, chúng tôi giới thiệu Casual Exo2Ego, một khung công tác tạo ra video góc nhìn thứ nhất từ một video góc nhìn thứ ba đơn mắt duy nhất.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Generating a first-person video from a casual third-person recording requires showing the same activity from a very different viewpoint. This task becomes especially challenging when the recording camera moves. To address this challenge, we introduce Casual Exo2Ego, a framework that generates egocentric video from a single monocular exocentric video. Our method combines reconstructed scene geometry, human motion, and camera cues to guide a pretrained video generator. To support diverse activities and camera motion, we train the model on real and synthetic data covering recordings from both static and moving cameras. Quantitative evaluations on Ego-Exo4D and Nymeria show that our method improves visual fidelity and video quality over existing methods. Additionally, qualitative results on DAVIS demonstrate the method&#39;s effectiveness on casual, in-the-wild recordings.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://huggingface.co/papers/2612.16424" target="_blank" rel="noopener noreferrer" title="Casual Exo2Ego: From Third-Person Recordings to First-Person Videos">Hugging Face Daily Papers</a>  </p>
+</article><article class="story" id="s-c15b09212f" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+<span>· HF 12 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.09618" target="_blank" rel="noopener noreferrer">Thế giới được neo: Tạo thế giới đa Agent nhất quán với các điểm neo 3D</a>
+  </h4>
+<p class="orig" lang="en">Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors</p>    <p class="summary">Các mô hình thế giới video đa agent tạo ra các quan sát trong tương lai cho agents di chuyển trong một môi trường chung. Một thách thức trọng tâm là duy trì tính nhất quán của cảnh trên tất cả các agents, đặc biệt là khi tạo ra các vùng không hiển thị trong các khung hình ban đầu của chúng. Các phương pháp hiện có chia sẻ thông tin giữa các agents nhưng phần lớn để ngỏ các mối tương ứng không gian giữa các tokens video của chúng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Multi-agent video world models generate future observations for agents moving through a shared environment. A central challenge is maintaining scene consistency across agents, especially when generating regions not visible in their initial frames. Existing approaches share information across agents but leave spatial correspondences between their video tokens largely implicit. We propose a multi-agent video world model with 3D Anchor Attention, which uses shared 3D anchors to guide information exchange across agents according to scene geometry. These anchors gather features from video tokens and share them across agents for consistent scene generation. We sample anchors along target camera rays and refine uncertain anchor depths along each ray during generation, aligning anchors with scene surfaces to connect video tokens corresponding to the same scene locations across agents. We collect two-agent video datasets for static and dynamic scenes and introduce SharedScene-Bench for evaluating cross-agent scene consistency. Experiments show that our model outperforms prior multi-agent video world models in scene consistency across both static and dynamic scenes, while achieving superior…</p></details>
+<p class="kw"><span>datasets</span></p></article>    </section>
+    <section data-group="research-rl">
+      <h3 class="sub">Học tăng cường</h3>
+<article class="story" id="s-274d9af97c" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+<span>· HF 48 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.17172" target="_blank" rel="noopener noreferrer">PyRUA-Coder 1.0: Hướng tới việc sử dụng robot trong thế giới mở theo thời gian thực Agent</a>
+  </h4>
+<p class="orig" lang="en">PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent</p>    <p class="summary">agents sử dụng robot phải dung hòa hai mục tiêu dường như mâu thuẫn với nhau: thực hiện trong thời gian thực và khái quát hóa thế giới mở. Chúng tôi nhận thấy rằng nhu cầu về suy luận rõ ràng gắn liền với bản chất của việc biểu thị hành động dựa trên văn bản. Mọi thứ trở nên khác biệt khi nói đến việc biểu diễn hành động dựa trên mã.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently captures spatial relationships, temporal dependencies, and compositional logic, making much of the explicit chain-of-thought redundant. This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses. By unifying direct EEF control and high-level function calls with residual contextual semantics, code becomes a shared representation for action, reasoning, and memory. Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning. Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower…</p></details>
+<p class="kw"><span>reasoning</span><span>benchmarks</span></p></article>    </section>
+    <section data-group="research-systems">
+      <h3 class="sub">Hệ thống</h3>
+<article class="story" id="s-0ff39bbb1b" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+<span>· HF 15 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.13730" target="_blank" rel="noopener noreferrer">KTransformers-FineTune: Vượt trội hơn Offload với tính năng nhận biết bố cục và tối ưu hóa lịch trình cho MoE Fine-Tuning không đồng nhất</a>
+  </h4>
+<p class="orig" lang="en">KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning</p>    <p class="summary">Các mô hình Mixture-of-Experts (MoE) với Fine-tuning nghìn tỷ tham số cục bộ là yếu tố thiết yếu để điều chỉnh phù hợp với các yêu cầu về quyền riêng tư, nhưng các hệ thống chuyển tải GPU-CPU hiện có đang bị hạn chế bởi băng thông PCIe và tình trạng phình to bộ nhớ trong MoE fine-tuning thưa thớt. Chúng tôi xin giới thiệu KTransformers-FineTune (KT-FT), một hệ thống fine-tuning không đồng nhất thay thế việc chuyển tải bằng tính toán đồng thời, biến CPU máy chủ thành một thành phần tham gia tích cực vào quá trình thực thi MoE.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that replaces offloading with co-compute, turning the host CPU into an active participant in MoE execution. KT-FT combines a layout-aware memory engine with skew-tolerant scheduling to eliminate repacking overheads, sustain efficient CPU execution, and avoid out-of-memory failures at long context lengths. To further improve utility under tight GPU memory budgets, KT-FT introduces LoRA Experts, which use residual VRAM to accelerate convergence and improve final model quality. Across frontier MoE models, KT-FT delivers 4.0 to 16.1 times the fine-tuning throughput of prior offloading systems and scales to 128K-token contexts without OOMs. It also enables the fine-tuning of the 671B-parameter DeepSeek model with a 2K-token context in BF16 precision using merely 10 GB of GPU VRAM alongside the host CPU. As a drop-in backend for existing fine-tuning stacks, KT-FT has already…</p></details>
+<p class="kw"><span>GPU</span></p></article>    </section>
+    <section data-group="research-other">
+      <h3 class="sub">Lĩnh vực khác</h3>
+<article class="story" id="s-6bfe8dfb4e" data-label="important" data-cat="research"
+         data-srcs="google-research">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Google Research</span>
+    <span>·</span>
+    <time datetime="2026-12-11T17:00:02+00:00">00:00 12/12</time>
+  </div>
+  <h4>
+    <a href="https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/" target="_blank" rel="noopener noreferrer">10 năm: Từ một bài báo mang tính bước ngoặt đến một triệu lượt khám sàng lọc mắt bằng AI</a>
+  </h4>
+<p class="orig" lang="en">10 years: From a landmark paper to one million AI eye screenings</p>    <p class="summary">Y tế &amp; Khoa học sinh học</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Health &amp; Bioscience</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-c789f31e04" data-label="important" data-cat="research"
+         data-srcs="msr">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Microsoft Research</span>
+    <span>·</span>
+    <time datetime="2026-12-11T02:00:19+00:00">09:00 11/12</time>
+  </div>
+  <h4>
+    <a href="https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/" target="_blank" rel="noopener noreferrer">Nghiên cứu định hình tương lai của AI: Microsoft tại NeurIPS 2026</a>
+  </h4>
+<p class="orig" lang="en">Research Shaping the Future of AI: Microsoft at NeurIPS 2026</p>    <p class="summary">Vào mỗi tháng 12, NeurIPS quy tụ cộng đồng học máy để chia sẻ những ý tưởng sẽ đưa lĩnh vực này tiến lên phía trước. AI của Microsoft đang được sử dụng trong các doanh nghiệp, chính phủ và cộng đồng trên khắp thế giới. Công ty đang tiến hành nghiên cứu trên hầu hết mọi lĩnh vực của AI, nơi những ý tưởng mới có cơ hội thực sự để tiếp cận hàng tỷ người.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft&#39;s AI is at work across businesses, governments, and communities around the world. Research is happening across the company on nearly every area of AI, where new ideas have a real path to reaching billions of people. This year at NeurIPS, Microsoft researchers and their collaborators are sharing work spanning frontier AI capabilities, foundational research, efficiency, and real-world impact. Explore seven Microsoft papers selected for oral presentation.</p></details>
+<p class="kw"><span>AI</span><span>machine learning</span></p></article><article class="story" id="s-dd771960aa" data-label="important" data-cat="research"
+         data-srcs="deepmind">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Google DeepMind</span>
+    <span>·</span>
+    <time datetime="2026-12-11T14:59:34+00:00">21:59 11/12</time>
+  </div>
+  <h4>
+    <a href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/" target="_blank" rel="noopener noreferrer">Giảm tình trạng quá tải lưới điện</a>
+  </h4>
+<p class="orig" lang="en">Easing power grid congestion</p>    <p class="summary">CANOS-PST và CANOS-Switch giúp các đơn vị vận hành lưới điện giảm tình trạng quá tải lưới điện trong vài mili giây.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.</p></details>
+</article><article class="story" id="s-51f2b3cffc" data-label="important" data-cat="research"
+         data-srcs="hf-blog">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Blog</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/blog/training-swarms-part-2" target="_blank" rel="noopener noreferrer">Nhóm, cá nhân, bảng tin nhắn và Artifactory: Khi nào thì nên để nhóm tự thảo luận?</a>
+  </h4>
+<p class="orig" lang="en">Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</p></article><article class="story" id="s-347d71f1c4" data-label="important" data-cat="research"
+         data-srcs="hf-blog">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Blog</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/blog/hf-s3ream" target="_blank" rel="noopener noreferrer">Sao chép theo luồng dữ liệu ở quy mô petabyte từ Amazon S3 sang các vùng lưu trữ Hugging Face</a>
+  </h4>
+<p class="orig" lang="en">Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets</p></article><article class="story" id="s-adda1201fe" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:00+00:00">07:00 11/12</time>
+<span>· HF 8 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.05288" target="_blank" rel="noopener noreferrer">Perdura: Mô hình quyết định, thời gian chạy duy trì trạng thái</a>
+  </h4>
+<p class="orig" lang="en">Perdura: The Model Decides, the Runtime Keeps State</p>    <p class="summary">Mô hình ngôn ngữ agents hoạt động bên trong một khung, vòng lặp xây dựng ngữ cảnh của mô hình và thực hiện các hành động của mô hình. Khi các mô hình trở nên mạnh mẽ hơn, bộ khung vẫn nên thực hiện ở mức độ nào? Ngày nay, nó lưu giữ một bản ghi chép, một bản ghi về những gì đã xảy ra, và để cho mô hình tự tìm ra những gì đang diễn ra ở từng bước. Chúng tôi ủng hộ việc phân công lao động: mô hình đưa ra quyết định, còn bộ khung duy trì trạng thái của nhiệm vụ.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Language-model agents work inside a harness, the loop that builds the model&#39;s context and executes its actions. As models grow stronger, how much should the harness still do? Today it keeps a transcript, a record of what happened, and leaves the model to work out at every step what holds now. We argue for a division of labor: the model decides, and the harness keeps the state of the task. The division holds for any task when actions are code, as in CodeAct: the state they create is the state of a running program. Perdura is a CodeAct harness whose runtime keeps this state and shows the model a projection of it. Against four widely used harnesses, Perdura lies on the score-cost Pareto frontier in seven of eight model-benchmark settings. Without its state mechanisms, a strong model holds its score within run-to-run variation at 11-38% higher cost, and a runtime killed mid-task resumes from its stored state.</p></details>
+<p class="kw"><span>benchmark</span></p></article>    </section>
+</section>
+<section id="c-infra" data-group="infra">
+  <h2>Hạ tầng &amp; phần cứng</h2>
+<article class="story" id="s-4f4bac182d" data-label="notable" data-cat="infra"
+         data-srcs="wired-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Wired – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-11T00:00:13+00:00">07:00 11/12</time>
+  </div>
+  <h4>
+    <a href="https://www.wired.com/story/the-nvidia-scandal-is-derailing-the-debate-over-us-chip-controls-on-china/" target="_blank" rel="noopener noreferrer">Những câu hỏi thực sự về cuộc chiến chip của Mỹ với Trung Quốc đang bị lu mờ trong màn kịch Nvidia</a>
+  </h4>
+<p class="orig" lang="en">The Real Questions About America’s Chip War With China Are Getting Lost in the Nvidia Spectacle</p>    <p class="summary">Washington phẫn nộ vì các chip AI tiên tiến đang bị buôn lậu vào Trung Quốc. Nhưng có rất ít cuộc tranh luận về lý do tại sao việc ngăn chặn chúng xâm nhập lại quan trọng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Washington is outraged that advanced AI chips are being smuggled into China. But there’s far less debate happening about why keeping them out matters.</p></details>
+<p class="kw"><span>AI chips</span><span>AI</span></p></article></section>
+<section id="c-software" data-group="software">
+  <h2>Phần mềm &amp; công cụ</h2>
+<article class="story" id="s-8c1be17c4b" data-label="notable" data-cat="software"
+         data-srcs="github-blog bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>GitHub Blog</span>
+    <span>·</span>
+    <time datetime="2026-12-10T22:01:44+00:00">05:01 11/12</time>
+<span>· 2 nguồn</span>  </div>
+  <h4>
+    <a href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/" target="_blank" rel="noopener noreferrer">Cập nhật về sự cố bảo mật GitHub tháng 5 năm 2026</a>
+  </h4>
+<p class="orig" lang="en">Update on the May 2026 GitHub security incident</p>    <p class="summary">Chúng tôi đã hoàn tất việc xem xét sự cố này. Trong bài đăng này, chúng tôi sẽ chia sẻ nguyên nhân gốc rễ, tác động và những điều chúng tôi đang thay đổi.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">We have completed our review of this incident. In this post, we’re sharing the root cause, impact, and what we’re changing.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/" target="_blank" rel="noopener noreferrer" title="GitHub says hackers breached 4,300 internal repos in May incident">BleepingComputer</a>  </p>
+<p class="kw"><span>hackers</span></p></article><article class="story" id="s-f41254cd83" data-label="notable" data-cat="software"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-11T05:00:21+00:00">12:00 11/12</time>
+<span>· HN 906 điểm</span>  </div>
+  <h4>
+    <a href="https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html" target="_blank" rel="noopener noreferrer">Con trai ông có phải là một hacker AI mã nguồn mở không?</a>
+  </h4>
+<p class="orig" lang="en">Is your son an open source AI hacker?</p>    <p class="summary">https://gwern.net/doc/cs/security/2001-12-02-treginaldgibbon...</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">https://gwern.net/doc/cs/security/2001-12-02-treginaldgibbon...</p></details>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-security" data-group="security">
+  <h2>Bảo mật</h2>
+<article class="story" id="s-31c0da9d2a" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-11T09:34:17+00:00">16:34 11/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/" target="_blank" rel="noopener noreferrer">F5 cảnh báo về BIG-IP APM, lỗ hổng bảo mật AI ngày 0 bị khai thác trong các cuộc tấn công</a>
+  </h4>
+<p class="orig" lang="en">F5 warns of BIG-IP APM, AI security zero-days exploited in attacks</p>    <p class="summary">F5 Networks đã cảnh báo khách hàng vá các lỗ hổng trong BIG-IP APM, AI Guardrails và AI Red Team đã bị khai thác trong các cuộc tấn công zero-day.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks.</p></details>
+<p class="kw"><span>zero-day</span><span>AI</span></p></article><article class="story" id="s-cdc51f9b9c" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-11T17:09:20+00:00">00:09 12/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/" target="_blank" rel="noopener noreferrer">Cảnh sát tịch thu các trang web của Chaos ransomware, xác nhận liên kết với BlackSuit</a>
+  </h4>
+<p class="orig" lang="en">Police seize Chaos ransomware sites, confirm link to BlackSuit</p>    <p class="summary">Trong một thông cáo báo chí chung vào ngày 8 tháng 12, Văn phòng Công tố viên Oldenburg và Văn phòng Cảnh sát Hình sự Tiểu bang Lower Saxony (LKA) cho biết các điều tra viên đã tiếp tục theo dõi băng đảng ransomware sau vụ triệt phá BlackSuit vào tháng 7 năm 2025.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">In a joint press release on December 8, the Oldenburg Public Prosecutor&#39;s Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown.</p></details>
+<p class="kw"><span>ransomware</span></p></article><article class="story" id="s-e7f23f767f" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-11T07:04:46+00:00">14:04 11/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/" target="_blank" rel="noopener noreferrer">Tin cho biết tin tặc đã xâm nhập vào Bộ Tư lệnh Không gian mạng Hoa Kỳ, nhắm mục tiêu vào Lầu Năm Góc</a>
+  </h4>
+<p class="orig" lang="en">Hackers reportedly breach US Cyber Command, target Pentagon</p>    <p class="summary">Gần đây, các kẻ tấn công không xác định đã xâm nhập vào Bộ Tư lệnh Không gian mạng Hoa Kỳ (USCYBERCOM), cơ quan điều phối các hoạt động không gian mạng quân sự của Hoa Kỳ và bảo vệ các mạng của Bộ Quốc phòng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks.</p></details>
+<p class="kw"><span>breach</span><span>hackers</span></p></article></section>
+<section id="c-policy" data-group="policy">
+  <h2>Chính sách &amp; đạo đức AI</h2>
+<article class="story" id="s-704abe9d6f" data-label="notable" data-cat="policy"
+         data-srcs="ieee-spectrum-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>IEEE Spectrum – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-11T13:06:01+00:00">20:06 11/12</time>
+  </div>
+  <h4>
+    <a href="https://spectrum.ieee.org/human-vs-machine-rights" target="_blank" rel="noopener noreferrer">Con người có quyền. Máy móc thì không</a>
+  </h4>
+<p class="orig" lang="en">Humans Have Rights. Machines Do Not</p>    <p class="summary">Bài viết này ban đầu được đăng bởi Tech Policy Press . Năm ngoái, Character.AI đã yêu cầu một tòa án liên bang ở Florida bác bỏ một vụ kiện về cái chết do sơ suất, do mẹ của một cậu bé 14 tuổi đệ đơn sau khi cậu tự tử sau nhiều tháng trò chuyện với chatbot của công ty. Công ty đưa ra hai lập luận. Thứ nhất, những lời của chatbot là lời nói mà người dùng có quyền được tiếp nhận theo Tu chính án thứ nhất.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">This story was originally published by Tech Policy Press . Last year, Character.AI asked a federal court in Florida to dismiss a wrongful-death suit, brought by the mother of a fourteen-year-old boy who had killed himself after months of conversation with its chatbot. The company made two arguments. One, that the chatbot’s words were speech that its users had a First Amendment right to receive. And two, that Character.AI was a service rather than a product — so product-liability law could not touch it. In May 2025, Judge Anne Conway accepted neither. Character.AI’s maneuver is part of a larger pattern. This spring, Elon Musk’s xAI (since renamed SpaceXAI) told a federal court in Colorado that every choice in building Grok is an expressive act, and that Grok’s outputs are protected speech. When Grok praised Hitler last summer, xAI said the posts came from a code update independent of the model, and the apology appeared under Grok’s own name. When the output causes harm, the companies deny responsibility. It is the machine’s doing , or a product no sensible person would rely on, or the user’s misuse. When a state or a plaintiff would hold the company to account , the same output…</p></details>
+<p class="kw"><span>AI</span><span>chatbot</span></p></article><article class="story" id="s-fd1350157a" data-label="notable" data-cat="policy"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-11T16:05:06+00:00">23:05 11/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/" target="_blank" rel="noopener noreferrer">Tình dục, ma túy và thẩm tra an ninh: Vấn đề với việc quốc hữu hóa AI</a>
+  </h4>
+<p class="orig" lang="en">Sex, drugs, and security clearances: The trouble with nationalizing AI</p>    <p class="summary">Các quan chức Hoa Kỳ đang xem xét khả năng &#34;quốc hữu hóa mềm&#34; AI, nhưng việc có quốc tịch nước ngoài, sử dụng ma túy và lối sống phi truyền thống có thể gây khó khăn cho việc thẩm tra lý lịch an ninh của một số nhà nghiên cứu AI tiên phong được săn đón nhất ở Thung lũng Silicon.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sought-after frontier AI researchers.</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-88eea01b3e" data-label="notable" data-cat="policy"
+         data-srcs="verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-11T13:00:00+00:00">20:00 11/12</time>
+  </div>
+  <h4>
+    <a href="https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang" target="_blank" rel="noopener noreferrer">Elizabeth Warren đang mài sắc &#34;lưỡi dao&#34; của mình để nhắm vào ngành công nghiệp AI</a>
+  </h4>
+<p class="orig" lang="en">Elizabeth Warren is sharpening her knives for the AI industry</p>    <p class="summary">Thượng nghị sĩ Elizabeth Warren (Dân chủ - Massachusetts) sẵn sàng sử dụng quyền hạn của mình với tư cách là chủ tịch sắp tới của Ủy ban Ngân hàng Thượng viện để kiềm chế AI - ngay cả khi điều đó có nghĩa là đe dọa các giám đốc điều hành bằng án tù. &#34;Các công ty và giám đốc điều hành không nên có thể trốn tránh trách nhiệm dân sự và hình sự đối với những thiệt hại mà các mô hình AI của họ gây ra&#34;, bà Warren phát biểu tại</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Sen. Elizabeth Warren (D-MA) is ready to use her power as incoming chair of the Senate Banking Committee to rein in AI - even if it means threatening executives with prison. &#34;Companies and executives shouldn&#39;t be able to escape civil and criminal accountability for harms their AI models cause,&#34; Warren said in a speech at</p></details>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-vietnam" data-group="vietnam">
+  <h2>Việt Nam</h2>
+<article class="story" id="s-e9222c9e46" data-label="notable" data-cat="vietnam"
+         data-srcs="vnexpress-sohoa">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>VnExpress Số hóa</span>
+    <span>·</span>
+    <time datetime="2026-12-11T01:00:00+00:00">08:00 11/12</time>
+  </div>
+  <h4>
+    <a href="https://vnexpress.net/chuyen-gia-fpt-dung-ai-phat-hien-3-lo-hong-bao-mat-duoc-microsoft-ghi-nhan-5154786.html" target="_blank" rel="noopener noreferrer">Chuyên gia FPT dùng AI phát hiện 3 lỗ hổng bảo mật được Microsoft ghi nhận</a>
+  </h4>
+    <p class="summary">Microsoft phát hành bản vá cho ba lỗ hổng bảo mật trên Microsoft Office và ASP.NET Core, ghi nhận đóng góp phát hiện của FPT Smart Cloud, tập đoàn FPT, ngày 8/12.</p>
+<p class="kw"><span>lỗ hổng</span><span>AI</span></p></article><article class="story" id="s-cf56ee8ef3" data-label="notable" data-cat="vietnam"
+         data-srcs="vnexpress-sohoa">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>VnExpress Số hóa</span>
+    <span>·</span>
+    <time datetime="2026-12-11T07:19:27+00:00">14:19 11/12</time>
+  </div>
+  <h4>
+    <a href="https://vnexpress.net/ky-su-google-tu-chuc-do-lo-ngai-ve-an-toan-ai-5155023.html" target="_blank" rel="noopener noreferrer">Kỹ sư Google từ chức do lo ngại về an toàn AI</a>
+  </h4>
+    <p class="summary">Jeff Klingner, kỹ sư lâu năm tại Google, thông báo rời đi sau khi không thể thay đổi việc công ty phát triển AI thiếu thận trọng.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-7f1780721c" data-label="notable" data-cat="vietnam"
+         data-srcs="vnexpress-sohoa">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>VnExpress Số hóa</span>
+    <span>·</span>
+    <time datetime="2026-12-11T02:00:00+00:00">09:00 11/12</time>
+  </div>
+  <h4>
+    <a href="https://vnexpress.net/cach-thiet-bi-gia-dung-ai-cua-samsung-ho-tro-cham-soc-nha-cua-5154653.html" target="_blank" rel="noopener noreferrer">Cách thiết bị gia dụng AI của Samsung hỗ trợ chăm sóc nhà cửa</a>
+  </h4>
+    <p class="summary">Từ điều chỉnh nhiệt độ phòng theo trạng thái giấc ngủ đến nhận diện thực phẩm và tối ưu chu trình giặt, AI tự động hóa một số thao tác trong sinh hoạt hằng ngày.</p>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-other" data-group="other">
+  <h2>Tin khác</h2>
+<article class="story" id="s-c1f0658109" data-label="notable" data-cat="other"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-11T12:28:05+00:00">19:28 11/12</time>
+<span>· HN 1351 điểm</span>  </div>
+  <h4>
+    <a href="https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants" target="_blank" rel="noopener noreferrer">Dario Amodei muốn phá hủy LLMs mã nguồn mở thông qua Đạo luật TRACE?</a>
+  </h4>
+<p class="orig" lang="en">Dario Amodei wants to destroy open LLMs through the TRACE Act?</p><p class="kw"><span>LLMs</span></p></article><article class="story" id="s-f5ce7f711b" data-label="notable" data-cat="other"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-11T07:41:20+00:00">14:41 11/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/" target="_blank" rel="noopener noreferrer">AI agent Instinct ra mắt ứng dụng riêng trước khi bị xóa khỏi WhatsApp</a>
+  </h4>
+<p class="orig" lang="en">AI agent Instinct rolls out its own app ahead of WhatsApp removal</p>    <p class="summary">Instinct không phải là AI agent duy nhất bị WhatsApp loại bỏ; các công ty khởi nghiệp như Twin cũng vậy.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Instinct isn&#39;t the only AI agent being pushed off WhatsApp; startups such as Twin are, too.</p></details>
+<p class="kw"><span>AI agent</span><span>AI</span></p></article><article class="story" id="s-560b716982" data-label="notable" data-cat="other"
+         data-srcs="verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-11T09:07:13+00:00">16:07 11/12</time>
+  </div>
+  <h4>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property" target="_blank" rel="noopener noreferrer">Sau khi vấp phải sự phản đối dữ dội, Chamberlain quyết định rằng họ không sở hữu dữ liệu của bạn</a>
+  </h4>
+<p class="orig" lang="en">After outcry, Chamberlain decides it doesn’t own your data</p>    <p class="summary">Vào thứ Sáu, chúng tôi đã thông báo cho bạn về việc Chamberlain, công ty chuyên sản xuất thiết bị mở cửa gara, dường như đã tự cấp cho mình giấy phép vĩnh viễn để làm bất cứ điều gì họ muốn với dữ liệu của bạn, bao gồm cả việc huấn luyện AI, theo Điều khoản dịch vụ MyQ mới có hiệu lực từ ngày 6 tháng 1 đối với các thiết bị mở cửa và camera của Chamberlain và Liftmaster. Nhưng có vẻ như công ty đã suy nghĩ kỹ hơn về điều đó.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">On Friday, we told you how garage door opener giant Chamberlain had seemingly given itself a forever license to do anything it wants with your data, including training AI, in new MyQ Terms of Service effective January 6th for Chamberlain and Liftmaster openers and cameras. But it appears the company has thought better of that.</p></details>
+<p class="kw"><span>AI</span></p></article></section>
+</main>
+<footer>
+<div class="pager">
+  <span><a href="../2026/2026-12-11.html">← 11/12/2026</a></span>
+  <span></span>
+</div>
+<h2>Tình trạng nguồn</h2>
+<div class="table-scroll">
+<table class="status">
+  <thead><tr><th>Nguồn</th><th>Trạng thái</th><th class="n">Số bài</th><th>Ghi chú</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">642</td>
+      <td>bỏ 311 mục cập nhật bài cũ</td>
+    </tr>
+    <tr>
+      <td>Hugging Face Daily Papers</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">97</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Nature Machine Intelligence</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">8</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Communications of the ACM</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">50</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Quanta Magazine – Computer Science</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">5</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>MIT News – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">50</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Berkeley AI Research (BAIR)</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Stanford HAI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Google DeepMind</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Google Research</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>OpenAI News</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">1457</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Anthropic News</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Meta AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">9</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Microsoft Research</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Apple Machine Learning Research</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Hugging Face Blog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">937</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>NVIDIA Technical Blog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>MIT Technology Review – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>IEEE Spectrum – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Ars Technica</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">20</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>The Verge – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Wired – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>TechCrunch – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">20</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>GitHub Blog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>CISA – Known Exploited Vulnerabilities</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Krebs on Security</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>BleepingComputer</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">15</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Simon Willison’s Weblog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Import AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td>dùng địa chỉ dự phòng (địa chỉ chính: HTTP 403)</td>
+    </tr>
+    <tr>
+      <td>Hacker News</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">41</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>VnExpress Số hóa</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">60</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Dịch: Claude 0 · Google 0 · MyMemory 41 · dùng lại bản dịch cũ 0 · chưa dịch 0.</p>
+<p>Tạo lúc 00:10 12/12.</p>
+<p>Tạo tự động bởi <a href="https://github.com/tuankchls-blip/Tuan">ai-daily-digest</a>. Tin được tóm lược từ nguồn gốc; bấm tiêu đề để đọc bài đầy đủ.</p>
+</footer>
+</div>
+<script>
+// Bộ lọc nhanh theo nhãn, mục, nguồn. Không có JavaScript thì mọi tin vẫn hiện.
+(function () {
+  var state = { label: "all", cat: "all", src: "all" };
+  function update() {
+    var stories = document.querySelectorAll(".story[data-label]");
+    var shown = 0;
+    stories.forEach(function (el) {
+      var ok = (state.label === "all" || el.dataset.label === state.label) &&
+               (state.cat === "all" || el.dataset.cat === state.cat) &&
+               (state.src === "all" || (" " + el.dataset.srcs + " ").indexOf(" " + state.src + " ") >= 0);
+      el.hidden = !ok; if (ok) shown++;
+    });
+    document.querySelectorAll("section[data-group]").forEach(function (sec) {
+      sec.hidden = !sec.querySelector(".story:not([hidden])");
+    });
+    var c = document.getElementById("filter-count");
+    if (c) c.textContent = "Đang hiện " + shown + "/" + stories.length + " tin";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var bar = document.getElementById("filters");
+    if (!bar) return;
+    bar.hidden = false;
+    bar.querySelectorAll("[data-label-btn]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.label = b.dataset.labelBtn;
+        bar.querySelectorAll("[data-label-btn]").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        update();
+      });
+    });
+    document.getElementById("f-cat").addEventListener("change", function (e) { state.cat = e.target.value; update(); });
+    document.getElementById("f-src").addEventListener("change", function (e) { state.src = e.target.value; update(); });
+    update();
+  });
+})();</script>
+</body>
+</html>
