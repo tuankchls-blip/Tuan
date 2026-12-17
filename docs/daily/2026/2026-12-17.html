@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản tin AI & CNTT 17/12/2026</title>
+<meta name="description" content="41 tin Quan trọng, 45 tin Đáng chú ý ngày 17/12/2026">
+<style>
+/* Giao diện chung: nhúng thẳng vào mỗi trang HTML, không dùng CDN */
+:root {
+  --bg: #fbfaf8; --surface: #ffffff; --surface-2: #f2f0ec; --text: #1d1d1f; --muted: #5f6368;
+  --border: #e3e0da; --link: #1a56b8; --accent: #b4441f;
+  --imp-bg: #fde8e1; --imp-fg: #9a2f10; --not-bg: #e6eefb; --not-fg: #1d4f9c;
+  --warn-bg: #fff4d6; --warn-fg: #7a5600; --ok: #1e7d3a; --err: #b3261e;
+  --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1c1d20; --surface-2: #26282c; --text: #e8e6e3; --muted: #a2a5ab;
+    --border: #33363b; --link: #8ab4f8; --accent: #f28b6b;
+    --imp-bg: #4a2418; --imp-fg: #ffb59c; --not-bg: #1f2f4a; --not-fg: #a8c7fa;
+    --warn-bg: #3d3214; --warn-fg: #f5d77a; --ok: #6dd58c; --err: #f2b8b5;
+    --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1c1d20; --surface-2: #26282c; --text: #e8e6e3; --muted: #a2a5ab;
+  --border: #33363b; --link: #8ab4f8; --accent: #f28b6b;
+  --imp-bg: #4a2418; --imp-fg: #ffb59c; --not-bg: #1f2f4a; --not-fg: #a8c7fa;
+  --warn-bg: #3d3214; --warn-fg: #f5d77a; --ok: #6dd58c; --err: #f2b8b5;
+  --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 48px; }
+header.top { padding: 20px 0 8px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .9rem; }
+.topbar nav { display: flex; gap: 14px; flex-wrap: wrap; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 14px 0 4px; letter-spacing: -.01em; }
+h2 { font-size: 1.2rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+h3.sub { font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-size: .9rem; }
+.stat b { font-variant-numeric: tabular-nums; }
+button.theme {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .85rem; cursor: pointer;
+}
+.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0; padding: 0; list-style: none; font-size: .95rem; }
+.toc .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.filters {
+  position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--border);
+}
+.filters .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.filters .seg button {
+  border: 0; background: var(--surface); color: var(--text); padding: 5px 12px; font: inherit; font-size: .88rem; cursor: pointer;
+}
+.filters .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.filters select {
+  font: inherit; font-size: .88rem; padding: 5px 8px; border-radius: 8px; max-width: 100%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.filters .count { color: var(--muted); font-size: .85rem; margin-left: auto; }
+.story {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; margin: 10px 0; box-shadow: var(--shadow);
+}
+.story[hidden], section[hidden] { display: none; }
+.story h4 { font-size: 1.05rem; line-height: 1.4; margin: 6px 0 2px; overflow-wrap: anywhere; }
+.story .orig { color: var(--muted); font-size: .85rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+.story .summary { margin: 6px 0; overflow-wrap: anywhere; }
+.story details { font-size: .9rem; color: var(--muted); }
+.story details summary { cursor: pointer; color: var(--link); }
+.story details p { margin: 6px 0 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .82rem; color: var(--muted); }
+.badge { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: .75rem; font-weight: 600; letter-spacing: .01em; }
+.badge.important { background: var(--imp-bg); color: var(--imp-fg); }
+.badge.notable { background: var(--not-bg); color: var(--not-fg); }
+.badge.untranslated { background: var(--warn-bg); color: var(--warn-fg); font-weight: 500; }
+.also, .kw { font-size: .85rem; color: var(--muted); margin: 6px 0 0; }
+.kw { display: flex; flex-wrap: wrap; gap: 4px; }
+.kw span { background: var(--surface-2); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+.empty { color: var(--muted); font-style: italic; }
+table.status { width: 100%; border-collapse: collapse; font-size: .85rem; }
+table.status th, table.status td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.status td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.ok { color: var(--ok); } .err { color: var(--err); }
+.table-scroll { overflow-x: auto; }
+footer { margin-top: 36px; font-size: .85rem; color: var(--muted); }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0 8px; font-size: .95rem; }
+.archive { list-style: none; padding: 0; margin: 0; }
+.archive li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.archive .n { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+details.month > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.search input {
+  width: 100%; font: inherit; padding: 10px 12px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.search ol { padding-left: 0; list-style: none; }
+.search li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.search .when { color: var(--muted); font-size: .8rem; }
+.latest .story h4 { font-size: 1rem; }
+section[data-group] { scroll-margin-top: 64px; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.35rem; }
+  .filters { position: static; }  /* trên điện thoại thanh lọc chiếm quá nhiều chỗ nếu dính */
+  section[data-group] { scroll-margin-top: 8px; }
+  .story { padding: 12px; }
+  .filters .count { width: 100%; margin-left: 0; }
+}
+/* Bản tổng hợp: biểu đồ thanh bằng CSS, bảng chủ đề, dòng thời gian */
+.bars { list-style: none; padding: 0; margin: 8px 0; }
+.bars li { display: grid; grid-template-columns: minmax(7em, 34%) 1fr 3.2em; gap: 8px; align-items: center; padding: 3px 0; font-size: .9rem; }
+.bars .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars .track { background: var(--surface-2); border-radius: 4px; height: 10px; overflow: hidden; }
+.bars .fill { display: block; height: 100%; background: var(--link); border-radius: 4px; }
+.bars .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.up { color: var(--ok); } .down { color: var(--err); } .flat { color: var(--muted); }
+.daylink { font-size: .8rem; }
+.event { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 10px 0; }
+.event h4 { margin: 0 0 6px; font-size: 1rem; }
+.event ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+.timeline h3 { font-size: 1rem; margin: 20px 0 6px; color: var(--muted); }
+.note { color: var(--muted); font-size: .9rem; }
+@media (max-width: 520px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .bars li { grid-template-columns: minmax(8em, 50%) 1fr 2.6em; }
+}</style>
+<script>
+// Chế độ sáng/tối: Tự động -> Sáng -> Tối; nhớ lựa chọn trên trình duyệt (nếu được phép)
+(function () {
+  var KEY = "digest-theme";
+  var LABEL = { auto: "Giao diện: tự động", light: "Giao diện: sáng", dark: "Giao diện: tối" };
+  var root = document.documentElement;
+  function load() { try { return localStorage.getItem(KEY) || "auto"; } catch (e) { return "auto"; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function apply(v) {
+    if (v === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", v);
+    var b = document.getElementById("theme-btn"); if (b) b.textContent = LABEL[v];
+  }
+  var current = load(); apply(current);
+  document.addEventListener("DOMContentLoaded", function () {
+    apply(current);
+    var b = document.getElementById("theme-btn");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      current = current === "auto" ? "light" : current === "light" ? "dark" : "auto";
+      save(current); apply(current);
+    });
+  });
+})();</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="topbar">
+    <nav>
+      <a href="../../index.html">Mục lục</a>
+<a href="../2026/2026-12-16.html">← Ngày trước</a>    </nav>
+    <button class="theme" id="theme-btn" type="button">Giao diện: tự động</button>
+  </div>
+<h1>Bản tin AI & CNTT<br><small>Thứ Năm, 17/12/2026</small></h1>
+<p class="lead">Tin trong 24 giờ đến 07:00 17/12 (giờ Việt Nam).</p>
+<div class="stats">
+  <span class="stat"><b>41</b> Quan trọng</span>
+  <span class="stat"><b>45</b> Đáng chú ý</span>
+  <span class="stat"><b>31/31</b> nguồn đọc được</span>
+</div>
+<ul class="toc">
+<li><a href="#c-models">Mô hình &amp; hệ thống AI mới</a> <span class="n">8</span></li><li><a href="#c-research">Nghiên cứu</a> <span class="n">31</span></li><li><a href="#c-software">Phần mềm &amp; công cụ</a> <span class="n">2</span></li><li><a href="#c-security">Bảo mật</a> <span class="n">28</span></li><li><a href="#c-policy">Chính sách &amp; đạo đức AI</a> <span class="n">6</span></li><li><a href="#c-business">Kinh doanh &amp; ngành</a> <span class="n">2</span></li><li><a href="#c-vietnam">Việt Nam</a> <span class="n">2</span></li><li><a href="#c-other">Tin khác</a> <span class="n">7</span></li></ul>
+</header>
+<main>
+<div class="filters" id="filters" hidden>
+  <span class="seg" role="group" aria-label="Lọc theo nhãn">
+    <button type="button" data-label-btn="all" aria-pressed="true">Tất cả</button>
+    <button type="button" data-label-btn="important" aria-pressed="false">Quan trọng</button>
+    <button type="button" data-label-btn="notable" aria-pressed="false">Đáng chú ý</button>
+  </span>
+  <select id="f-cat" aria-label="Lọc theo mục">
+    <option value="all">Mọi mục</option>
+<option value="models">Mô hình &amp; hệ thống AI mới</option><option value="research">Nghiên cứu</option><option value="software">Phần mềm &amp; công cụ</option><option value="security">Bảo mật</option><option value="policy">Chính sách &amp; đạo đức AI</option><option value="business">Kinh doanh &amp; ngành</option><option value="vietnam">Việt Nam</option><option value="other">Tin khác</option>  </select>
+  <select id="f-src" aria-label="Lọc theo nguồn">
+    <option value="all">Mọi nguồn</option>
+<option value="anthropic">Anthropic News</option><option value="apple-ml">Apple Machine Learning Research</option><option value="ars">Ars Technica</option><option value="bleepingcomputer">BleepingComputer</option><option value="cisa-kev">CISA – Known Exploited Vulnerabilities</option><option value="cacm">Communications of the ACM</option><option value="deepmind">Google DeepMind</option><option value="google-research">Google Research</option><option value="hackernews">Hacker News</option><option value="hf-blog">Hugging Face Blog</option><option value="hf-papers">Hugging Face Daily Papers</option><option value="ieee-spectrum-ai">IEEE Spectrum – AI</option><option value="krebs">Krebs on Security</option><option value="mit-tr-ai">MIT Technology Review – AI</option><option value="nature-mi">Nature Machine Intelligence</option><option value="nvidia">NVIDIA Technical Blog</option><option value="openai">OpenAI News</option><option value="simonwillison">Simon Willison’s Weblog</option><option value="techcrunch-ai">TechCrunch – AI</option><option value="verge-ai">The Verge – AI</option><option value="vnexpress-sohoa">VnExpress Số hóa</option><option value="wired-ai">Wired – AI</option>  </select>
+  <span class="count" id="filter-count"></span>
+</div>
+<section id="c-models" data-group="models">
+  <h2>Mô hình &amp; hệ thống AI mới</h2>
+<article class="story" id="s-23695ecd0b" data-label="important" data-cat="models"
+         data-srcs="deepmind techcrunch-ai hackernews">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Google DeepMind</span>
+    <span>·</span>
+    <time datetime="2026-12-16T16:00:35+00:00">23:00 16/12</time>
+<span>· 3 nguồn</span><span>· HN 672 điểm</span>  </div>
+  <h4>
+    <a href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/" target="_blank" rel="noopener noreferrer">Nâng tầm phòng thủ mạng tiên phong với Gemini Titanium</a>
+  </h4>
+<p class="orig" lang="en">Advancing frontier cyber defense with Gemini Titanium</p>    <p class="summary">Công ty cho biết mô hình mạng tiên phong chuyên dụng đầu tiên của Google có các khả năng đáng kể và đã được sử dụng để giúp các nhà nghiên cứu phát hiện zero-day lỗ hổng trong các hệ thống quan trọng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Google&#39;s first dedicated frontier cyber model boasts significant powers and was used to help researchers uncover zero-day vulnerabilities in critical systems, the company says.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" target="_blank" rel="noopener noreferrer" title="Google launches Titanium, its first dedicated frontier cyber model">TechCrunch – AI</a>, <a href="https://news.ycombinator.com/item?id=50921547" target="_blank" rel="noopener noreferrer" title="Gemini Titanium">Hacker News</a>  </p>
+<p class="kw"><span>zero-day</span></p></article><article class="story" id="s-057414f2b5" data-label="important" data-cat="models"
+         data-srcs="deepmind hackernews">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Google DeepMind</span>
+    <span>·</span>
+    <time datetime="2026-12-16T20:03:38+00:00">03:03 17/12</time>
+<span>· 2 nguồn</span><span>· HN 278 điểm</span>  </div>
+  <h4>
+    <a href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/" target="_blank" rel="noopener noreferrer">Mở rộng ranh giới của các cuộc trò chuyện tự nhiên với Gemini Live 1 và Gemini Live Duplex 1</a>
+  </h4>
+<p class="orig" lang="en">Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</p>  <p class="also">Cùng đưa tin:
+<a href="https://news.ycombinator.com/item?id=50925298" target="_blank" rel="noopener noreferrer" title="Gemini Live 1 and Gemini Live Duplex 1">Hacker News</a>  </p>
+</article><article class="story" id="s-73cb4416c8" data-label="important" data-cat="models"
+         data-srcs="anthropic">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Anthropic News</span>
+    <span>·</span>
+    <time datetime="2026-12-16T15:50:13.276000+00:00">22:50 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener noreferrer">Cần tiêu chuẩn của phần cứng mô hình</a>
+  </h4>
+<p class="orig" lang="en">Model hardware standard arm</p></article><article class="story" id="s-99279744a8" data-label="notable" data-cat="models"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:36:57+00:00">07:36 16/12</time>
+<span>· HN 1180 điểm</span>  </div>
+  <h4>
+    <a href="https://openintelligence.foundation/protect-open-models/" target="_blank" rel="noopener noreferrer">Chúng tôi kêu gọi Quốc hội bảo vệ mã nguồn mở và open-weight A.I.</a>
+  </h4>
+<p class="orig" lang="en">We call upon Congress to protect open source and open-weight A.I.</p>    <p class="summary">https://web.archive.org/web/20261216004833/https://openintel...</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">https://web.archive.org/web/20261216004833/https://openintel...</p></details>
+<p class="kw"><span>open-weight</span></p></article><article class="story" id="s-c2c617c8ca" data-label="notable" data-cat="models"
+         data-srcs="wired-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Wired – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T11:00:00+00:00">18:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.wired.com/story/mira-murati-talks-openai-intelligent-machines-and-artificial-movie/" target="_blank" rel="noopener noreferrer">&#34;Tôi không phản bội ai cả&#34;: Mira Murati chia sẻ về việc xây dựng một đối thủ cạnh tranh với OpenAI và hình ảnh của bà được khắc họa ở Hollywood</a>
+  </h4>
+<p class="orig" lang="en">‘I Didn’t Betray Anyone’: Mira Murati on Building an OpenAI Competitor and Her Hollywood Portrayal</p>    <p class="summary">Đồng sáng lập Thinking Machines chia sẻ về nỗ lực xây dựng một trung tâm AI open-weight, những tham vọng gây quỹ khiêm tốn hơn gần đây của công ty khởi nghiệp của bà và Artificial.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">The Thinking Machines cofounder discusses her bid to build an open-weight AI powerhouse, her startup’s latest, humbler fundraising ambitions, and Artificial.</p></details>
+<p class="kw"><span>open-weight</span><span>AI</span></p></article><article class="story" id="s-161021f551" data-label="notable" data-cat="models"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-16T16:53:55+00:00">23:53 16/12</time>
+<span>· HN 217 điểm</span>  </div>
+  <h4>
+    <a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark" target="_blank" rel="noopener noreferrer">Flash DeepSeek mới đánh bại Sonnet 5.5 và Astra GPT-6 trong bài kiểm tra mã hóa benchmark của chúng tôi</a>
+  </h4>
+<p class="orig" lang="en">New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark</p><p class="kw"><span>benchmark</span></p></article><article class="story" id="s-c871c7e258" data-label="notable" data-cat="models"
+         data-srcs="techcrunch-ai verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T14:00:00+00:00">21:00 16/12</time>
+<span>· 2 nguồn</span>  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/" target="_blank" rel="noopener noreferrer">Adobe sẽ cho phép người dùng Photoshop và Lightroom tắt AI tạo sinh</a>
+  </h4>
+<p class="orig" lang="en">Adobe will let Photoshop and Lightroom users turn off generative AI</p>    <p class="summary">Cài đặt mới của Adobe sẽ tắt các tính năng như Generative Fill. Động thái này được đưa ra sau khi các nhiếp ảnh gia phàn nàn về các công cụ chỉnh sửa bằng AI và lo ngại về tính xác thực của hình ảnh của họ.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Adobe&#39;s new setting will turn off features like Generative Fill. The move follows complaints from photographers over AI editing tools and concerns about the authenticity of their images.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai" target="_blank" rel="noopener noreferrer" title="Photoshop and Lightroom will let you disable generative AI">The Verge – AI</a>  </p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-f29ed358c1" data-label="notable" data-cat="models"
+         data-srcs="ars">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Ars Technica</span>
+    <span>·</span>
+    <time datetime="2026-12-16T18:47:34+00:00">01:47 17/12</time>
+  </div>
+  <h4>
+    <a href="https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/" target="_blank" rel="noopener noreferrer">Nga lôi kéo người nước ngoài tham gia chiến đấu ở Ukraine bằng các công cụ AI của Thung lũng Silicon</a>
+  </h4>
+<p class="orig" lang="en">Russia lured foreigners to fight in Ukraine using Silicon Valley&#39;s AI tools</p>    <p class="summary">Các công ty công nghệ Mỹ phát hiện các nhà tuyển dụng Nga sử dụng công cụ AI và mạng xã hội của họ.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">US tech firms found Russian recruiters using their AI and social media tools.</p></details>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-research" data-group="research">
+  <h2>Nghiên cứu</h2>
+    <section data-group="research-nlp">
+      <h3 class="sub">Xử lý ngôn ngữ tự nhiên</h3>
+<article class="story" id="s-7f286e52ee" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 18 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.15996" target="_blank" rel="noopener noreferrer">Edge-Expert VLA: Tích hợp đa góc nhìn hiệu quả cho các mô hình thị giác-ngôn ngữ-hành động</a>
+  </h4>
+<p class="orig" lang="en">Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models</p>    <p class="summary">Các mô hình Thị giác-Ngôn ngữ-Hành động (VLA) được hưởng lợi từ các góc nhìn camera bổ sung giúp giảm thiểu tình trạng che khuất và tầm nhìn hạn chế trong thao tác robot. Tuy nhiên, việc xử lý đa góc nhìn thông thường làm tăng chi phí mã hóa hình ảnh và đưa nhiều tokens hình ảnh vào Mô hình Thị giác-Ngôn ngữ (VLM) lớn, làm tăng đáng kể lượng tính toán trong quá trình huấn luyện và suy luận.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Vision-Language-Action (VLA) models benefit from complementary camera views that mitigate occlusions and limited visibility in robotic manipulation. However, conventional multi-view processing increases visual encoding costs and introduces numerous visual tokens into the large Vision-Language Model (VLM), substantially increasing computation during training and inference. We propose Edge-Expert VLA (EE-VLA), an efficient and scalable framework that preserves the host VLA&#39;s original vision--language pathway while assigning lightweight visual experts to additional cameras. Each expert extracts a single compact token that directly conditions action generation, reducing visual encoding and action-side costs while bypassing the large VLM. These decoupled experts can operate in parallel with the host VLA&#39;s vision--language processing or be deployed near their respective cameras to further reduce central computational load. Across three manipulation benchmarks using GR00T N1.7 and π_{0.5} models, EE-VLA achieves comparable or improved performance over conventional full multi-view processing. On RoboCasa-GR1-Tabletop-Tasks, five-camera EE-VLA achieves 66.3\% success rate with GR00T N1.7…</p></details>
+<p class="kw"><span>vision-language</span><span>benchmarks</span><span>inference</span></p></article><article class="story" id="s-bab42aca15" data-label="important" data-cat="research"
+         data-srcs="openai">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>OpenAI News</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://openai.com/business/customer-stories/deutsche-telekom-iaw" target="_blank" rel="noopener noreferrer">Cách Deutsche Telekom biến cuộc trò chuyện thành sự kết nối</a>
+  </h4>
+<p class="orig" lang="en">How Deutsche Telekom turns conversation into connection</p>    <p class="summary">Khám phá cách Deutsche Telekom sử dụng các mô hình OpenAI và Codex để xây dựng tính năng dịch thuật bằng AI trong thời gian thực cho các cuộc gọi điện thoại, phá vỡ rào cản ngôn ngữ và đẩy nhanh tốc độ đổi mới.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-acf3e45f55" data-label="important" data-cat="research"
+         data-srcs="nature-mi">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Nature Machine Intelligence</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.nature.com/articles/s42256-026-01344-3" target="_blank" rel="noopener noreferrer">Từ học tập ngầm định đến các ràng buộc cấu trúc rõ ràng để mô hình hóa ngôn ngữ protein hiệu quả</a>
+  </h4>
+<p class="orig" lang="en">From implicit learning to explicit structural constraints for efficient protein language modeling</p>    <p class="summary">Nature Machine Intelligence, Đăng trực tuyến: ngày 16 tháng 12 năm 2026; doi:10.1038/s42256-026-01344-3 Lingdong Shen và các đồng tác giả giới thiệu một mô hình ngôn ngữ protein có tên là ProteinSage, tích hợp các mối quan hệ cấu trúc được dự đoán trong quá trình tiền đào tạo. Phương pháp này cải thiện các mô tả cấu trúc và hiệu quả, cho phép phát hiện các rhodopsin đã được xác nhận bằng thực nghiệm chỉ dựa trên trình tự.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Nature Machine Intelligence, Published online: 16 December 2026; doi:10.1038/s42256-026-01344-3 Lingdong Shen et al. present a protein language model called ProteinSage, which integrates predicted structural relationships during pretraining. The method improves structural representations and efficiency, enabling sequence-only discovery of experimentally validated rhodopsins.</p></details>
+</article><article class="story" id="s-1cf53a62aa" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 10 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.24502" target="_blank" rel="noopener noreferrer">TileStream: Mô hình Omni được hướng dẫn bằng codec để hiểu video ngoại tuyến và phát trực tuyến</a>
+  </h4>
+<p class="orig" lang="en">TileStream: A Codec-Guided Omni Model for Offline and Streaming Video Understanding</p>    <p class="summary">Việc hiểu video ngoại tuyến và tương tác phát trực tuyến đòi hỏi phạm vi thời gian rộng, nhưng việc mã hóa khung hình dày đặc khiến việc xử lý các video dài trở nên tốn kém. Các phương pháp dựa trên codec tận dụng khả năng dự đoán video để giảm tokens, tuy nhiên, việc lựa chọn các mảng bỏ qua các vùng không gian và các giao diện chuyển động/dư lượng lại đưa vào các bộ mã hóa chuyên dụng và các giai đoạn căn chỉnh.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Offline video understanding and streaming interaction require broad temporal coverage, but dense frame tokenization makes long videos costly to process. Codec-based methods exploit video predictability to reduce tokens, yet patch selection omits spatial regions and motion/residual interfaces introduce dedicated encoders and alignment stages. We present TileStream, a codec-based omni VLM for both offline video QA and streaming audio-visual interaction. TileStream interleaves visual tiles, aligned audio, and text in causal one-second windows, so one model handles offline QA and incremental streaming, and its language model decides when to respond and at what output rate. To keep this video input efficient, its tokenizer uses codec bitcost to set the spatial granularity of RGB observations: predictable neighboring regions are merged into coarse tiles, while regions with higher coding cost retain finer granularity. This preserves full spatial coverage of every sampled frame and reuses the pretrained RGB vision encoder, allowing a single post-training stage on approximately 10.2B tokens to adapt Qwen3.5-9B to both settings. Across six benchmarks, TileStream uses 2.5--3.5 fewer visual…</p></details>
+<p class="kw"><span>benchmarks</span><span>alignment</span></p></article><article class="story" id="s-39dac41d03" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 9 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.24625" target="_blank" rel="noopener noreferrer">CertMem: Hướng tới trí nhớ dài hạn đáng tin cậy cho LLM Agents thông qua các câu trả lời chắc chắn</a>
+  </h4>
+<p class="orig" lang="en">CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers</p>    <p class="summary">Bộ nhớ dài hạn đã nổi lên như một thành phần quan trọng của LLM agents, hoạt động với người dùng và với nhau trong nhiều tuần tương tác. Tuy nhiên, các bộ nhớ agent hiện có dựa trên một giả định ngầm rằng mọi xung đột giữa các dữ kiện được ghi nhớ đều chỉ có một bên thắng: chúng cho phép mô hình chọn một phiên bản, ghi đè các mục nhập cũ bằng các mục nhập mới hơn hoặc giải quyết xung đột tại thời điểm đọc thành một giá trị duy nhất.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Long-term memory has emerged as a critical component of LLM agents that work with users and with each other over weeks of interaction. However, existing agent memories rely on an implicit assumption that every conflict among remembered facts has a single winner: they let the model pick one version, overwrite older entries with newer ones, or resolve conflicts at read time into one value. We show that this assumption breaks whenever the evidence only partially orders the versions (a fact recorded late, an unverified report, an undated statement) or when a fact depends on another that has since changed; the memory then returns a confident but unsupported answer. To address this issue, we propose CertMem, a memory that answers with certain answers, a notion from the theory of inconsistent databases. Specifically, CertMem stores what an LLM extracts from each session as versions under key constraints, dependency rules and deletions, orders them by a partial priority derived from source and valid time, and returns a value only if it holds in every preferred repair of the memory; otherwise it reports that the answer is not determined and why. Certain answers over this memory are sound…</p></details>
+<p class="kw"><span>LLM</span></p></article><article class="story" id="s-4e4a32609a" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 7 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.24280" target="_blank" rel="noopener noreferrer">Càng nhiều Agents, càng nhiều tiếng vang: Tại sao các hệ thống LLM đa Agent lại bỏ qua những gì mà chỉ có một Agent biết</a>
+  </h4>
+<p class="orig" lang="en">More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows</p>    <p class="summary">Khi các dữ kiện ủng hộ đáp án đúng được phân tán khắp agents, trong khi các dữ kiện mà tất cả chúng đều có chung lại chỉ ra hướng khác, thì các hệ thống LLM đa agent sẽ tuân theo các dữ kiện chung, và việc thêm agents vào sẽ khiến chúng trở nên tồi tệ hơn. Tâm lý học xã hội gọi sự thất bại này của các nhóm người là bẫy hồ sơ ẩn.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">When the facts that favor the right answer are spread across agents while the facts they all share point elsewhere, LLM multi-agent systems follow the shared facts, and adding agents makes them worse. Social psychology knows this failure of human groups as the hidden-profile trap. Viewing the decision as truth discovery over the agents&#39; messages, we trace the failure to echo, a dependence among sources that the system creates itself: agents spend their messages on what recipients already hold, and each added agent repeats every shared fact once more, so shared facts gain weight as the system grows; scripted confederates confirm that repeating shared facts lowers accuracy while repeating a hidden fact raises it. Existing remedies decide what to say from the sender&#39;s side, without seeing who holds what. We introduce a back-channel that makes holdings visible, so that each fact reaches the decision once: agents broadcast 8-byte fingerprints of their facts and relay only what some recipient lacks. It needs no training and plugs into any protocol, textual or latent. Across four models, it raises accuracy from 30.0% to 93.8% with Gemma, above all ten baselines, and from 20.7% to 96.6%…</p></details>
+<p class="kw"><span>LLM</span></p></article>    </section>
+    <section data-group="research-cv">
+      <h3 class="sub">Thị giác máy tính</h3>
+<article class="story" id="s-3981d5143f" data-label="important" data-cat="research"
+         data-srcs="apple-ml">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Apple Machine Learning Research</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://machinelearning.apple.com/research/photopeel-layer-decomposition" target="_blank" rel="noopener noreferrer">PhotoPeel: Phân tách ảnh thành nhiều lớp</a>
+  </h4>
+<p class="orig" lang="en">PhotoPeel: Decomposing Photos into Multiple Layers</p>    <p class="summary">Phân tách lớp hình ảnh chuyển đổi hình ảnh thành các lớp nền trước RGBA có thể chỉnh sửa và một hình ảnh nền. Tuy nhiên, các mô hình khuếch tán được huấn luyện trước thường sử dụng VAE chỉ mã hóa hình ảnh RGB. Do đó, hầu hết các phương pháp phân tách đều huấn luyện một RGBA-VAE chuyên biệt hoặc một bộ giải mã alpha bổ sung, điều này làm phát sinh thêm một giai đoạn huấn luyện riêng biệt trước khi điều chỉnh khung chính của mô hình khuếch tán.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Image layer decomposition converts an image into editable RGBA foreground layers and a background image. However, pretrained diffusion models typically use VAEs that encode only RGB images. Most decomposition methods therefore train a specialized RGBA-VAE or an additional alpha decoder, which adds a separate training stage before adapting the diffusion backbone. We introduce PhotoPeel, which adapts a pretrained diffusion transformer for multi-layer decomposition while keeping its original RGB-VAE frozen. Representing each foreground alpha matte as a grayscale image allows the same VAE to…</p></details>
+</article><article class="story" id="s-cfa5f4c852" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 72 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.22951" target="_blank" rel="noopener noreferrer">Thế giới kịp thời: Một mô hình thế giới Agentic phát triển theo bước chân của bạn</a>
+  </h4>
+<p class="orig" lang="en">Just-in-Time Worlds: An Agentic World Model That Grows Where You Go</p>    <p class="summary">Chúng tôi hướng tới một thế giới không được tạo dựng trước mà phát triển ở bất cứ nơi nào người dùng đến. Một thế giới đúng lúc như vậy phải tạo ra các khu vực mới trước khi người dùng đến, phản ứng với các tương tác và tiếp tục phát triển bên ngoài khung cảnh hiện tại.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user&#39;s camera. The video model generates each clip from these 2D boxes…</p></details>
+<p class="kw"><span>agentic</span></p></article><article class="story" id="s-c21225034e" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 41 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.11004" target="_blank" rel="noopener noreferrer">AV-DuplexBench: Đánh giá chuẩn động lực tương tác trong đối thoại nghe nhìn song công toàn phần</a>
+  </h4>
+<p class="orig" lang="en">AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue</p>    <p class="summary">Sự tương tác tự nhiên giữa con người và AI trong các bối cảnh thực tế vốn dĩ là tương tác nghe nhìn và song công toàn phần: dù đang nói hay im lặng, một trợ lý phải liên tục tích hợp các luồng âm thanh và hình ảnh đầu vào để xác định thời điểm thay đổi hành vi và thời điểm duy trì hành vi.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it. However, existing benchmarks capture only partial interaction dynamics and lack a unified evaluation of both behavioral change and preservation across assistant states and cue modalities. To address this gap, we introduce AV-DuplexBench, a unified benchmark for full-duplex audio-visual interaction. AV-DuplexBench organizes interactions along three orthogonal dimensions: assistant state (speaking vs. silent), cue modality (audio vs. visual), and expected behavior (change vs. preserve), forming a 2x2x2 taxonomy. These eight combinations are further instantiated into nine interaction tasks across 845 curated audio-video clips. Across these tasks, our benchmark employs task-specific metrics to evaluate whether an assistant appropriately changes or preserves its behavior, and aggregates paired change-and-preservation performance via harmonic means into an overall interaction score. Comprehensive evaluations of existing…</p></details>
+<p class="kw"><span>benchmark</span><span>benchmarks</span><span>AI</span></p></article><article class="story" id="s-4008a31373" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 28 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.13532" target="_blank" rel="noopener noreferrer">Cảm giác chạm trong vòng lặp: Mô hình hành động trong thế giới thị giác - xúc giác theo thứ bậc để thao tác với nhiều tiếp xúc</a>
+  </h4>
+<p class="orig" lang="en">Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation</p>    <p class="summary">Chúng tôi xin giới thiệu TouchAtlas, một tập dữ liệu hành động ngôn ngữ – thị giác – xúc giác quy mô lớn gồm 32.081 quỹ đạo đa phương thức trên 105 nhiệm vụ và 26 hành vi tiếp xúc, ghi lại các chiến lược đa dạng trong cùng một nhiệm vụ, các hành vi tiếp xúc chung dưới các ràng buộc nhiệm vụ khác nhau và các kết quả bao gồm thành công, phục hồi, thành công một phần và thất bại.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">We introduce TouchAtlas, a large-scale vision-tactile-language-action dataset of 32,081 multimodal trajectories across 105 tasks and 26 contact behaviors, capturing diverse within-task strategies, shared contact behaviors under different task constraints, and outcomes spanning success, recovery, partial success, and failure. We further propose TouchCompass, a hierarchical visuo-tactile world action modeling paradigm that closes the tactile feedback loop at both the execution and prediction levels. Specifically, touch is integrated across three timescales. A slow visuo-tactile world action model jointly predicts future visual observations, tactile signals, and actions. A fast module corrects current actions with live touch. An intermediate module aggregates live touch and the resulting corrections into an Interaction State that modulates the ongoing denoising of the next chunk. In real-world experiments, TouchCompass achieves an average task score of 73.75, outperforming the strongest baseline by 23 points, and additional pretraining on TouchAtlas further raises it to 79.75. Experiments show robustness to contact perturbations, as well as generalization to unseen objects and…</p></details>
+<p class="kw"><span>multimodal</span><span>dataset</span></p></article><article class="story" id="s-8fe77cc20e" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 242 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.22573" target="_blank" rel="noopener noreferrer">JEPA 360°: Dự đoán tiềm ẩn là tất cả những gì bạn cần</a>
+  </h4>
+<p class="orig" lang="en">360°-JEPA: Latent Prediction Is All You Need</p>    <p class="summary">Liệu các bộ mã hóa hình ảnh được huấn luyện trước đơn thuần có thể làm chủ hình học toàn cảnh 360^circ chỉ thông qua dự đoán tiềm ẩn không? Trên một hình cầu, việc xoay camera 3D không che khuất các bề mặt cũng như không phụ thuộc vào độ sâu của cảnh: mọi hướng quan sát đều giữ nguyên đặc tính vật lý của nó trong khi trải qua sự biến dạng phi tuyến trên lưới hình chữ nhật đẳng hướng 2D.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360^circ-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective---predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions. One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that predicting already visible rays across rotated frames drives most of the gain by directly suppressing projection-induced feature drift. Without task priors or architectural customization, the same recipe improves rotated segmentation across 15 of 16 diverse pretrained backbones---and even upgrades…</p></details>
+<p class="kw"><span>GPU</span><span>inference</span></p></article><article class="story" id="s-091414cd58" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 8 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.24271" target="_blank" rel="noopener noreferrer">Từ trạng thái sang chuyển tiếp: Xem xét lại sự liên kết đại diện trong các mô hình hành động thế giới</a>
+  </h4>
+<p class="orig" lang="en">From States to Transitions: Revisiting Representation Alignment in World-Action Models</p>    <p class="summary">Các Mô hình Hành động Thế giới (WAM) điều chỉnh các trình tạo video được đào tạo trước để robot thao tác, nhưng dự đoán tương lai ở cấp độ pixel làm rối loạn các thay đổi hình ảnh do hành động gây ra với các đặc điểm cảnh không liên quan đến hành động, khiến việc điều khiển trở nên khó khăn khi có sự thay đổi phân phối hình ảnh.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">World-Action Models (WAMs) adapt pretrained video generators for robot manipulation, but pixel-level future prediction entangles action-induced visual changes with scene appearances unrelated to the action, making control brittle under visual distribution shifts. Aligning policies with future static representation, such as semantic or geometric features, offers an alternative source of supervision, but these representations may still retain irrelevant background information. We propose DRAWAM, which disentangles physical dynamics from visual appearance through Dynamic Representation Alignment. DRAWAM uses learnable action queries to predict latent action targets provided by a pretrained Unified Latent Action Model (UniLAM). UniLAM integrates semantic and geometric transitions into a single latent action space for alignment, providing the policy with comprehensive and robust dynamic guidance. Experiments show that DRAWAM achieves strong in-distribution performance on the standard LIBERO benchmark and robust zero-shot OOD generalization on LIBERO-Plus and real-world robot deployments. In particular, DRAWAM attains an 83.7% average success rate on LIBERO-Plus, improving over the…</p></details>
+<p class="kw"><span>benchmark</span><span>alignment</span></p></article><article class="story" id="s-d9faa085cd" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 9 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.21700" target="_blank" rel="noopener noreferrer">Nối các điểm: Biến các bộ sưu tập video thành các báo cáo học tập được minh họa</a>
+  </h4>
+<p class="orig" lang="en">Connecting the Dots: Turning Video Collections into Illustrated Learning Reports</p>    <p class="summary">Các hệ thống hiểu video trả lời các câu hỏi về từng video riêng lẻ và trích xuất bằng chứng từ các bộ sưu tập lớn. Việc học hỏi từ các bộ sưu tập giáo dục đòi hỏi các tài nguyên mạch lạc, có minh họa, kết nối các kiến thức rời rạc. Việc tạo ra các báo cáo như vậy đặt ra hai thách thức: sắp xếp kiến thức phân tán này và khôi phục bằng chứng trực quan chi tiết, chẳng hạn như bài giảng trên bảng và giải thích ví dụ.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Video understanding systems answer questions about individual videos and retrieve evidence across large collections. Learning from educational collections requires coherent, illustrated resources that connect dispersed knowledge. Generating such reports presents two challenges: organizing this dispersed knowledge and recovering fine-grained visual evidence, such as boardwork and example explanations. To address these challenges, we introduce Educational Video Agent (EVA), a multimodal deep research framework with two complementary agents. The Memorizer dynamically synthesizes concepts, derivations, and examples scattered across videos into a source-linked hierarchy that serves as both a knowledge memory and an evolving report outline. Guided by this memory, the Researcher generates the report while selectively revisiting original video segments and frames to recover fine-grained visual evidence missing from the memory. To evaluate this task, we introduce Video2ReportBench, comprising 240 educational video collections with independently constructed, source-localized knowledge references and exam questions. On Video2ReportBench, EVA achieves 100.0%, 90.9%, and 73.1% overall…</p></details>
+<p class="kw"><span>multimodal</span></p></article><article class="story" id="s-f3b4e4ab96" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 13 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.24835" target="_blank" rel="noopener noreferrer">Anneal: Tư thế bàn tay, quỹ đạo camera và ngôn ngữ hành động từ một mô hình thế giới duy nhất cho video vị tâm</a>
+  </h4>
+<p class="orig" lang="en">Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video</p>    <p class="summary">Để mở rộng thao tác robot khéo léo từ video góc nhìn thứ nhất của con người, cần chuyển đổi các bản ghi RGB thô thành dữ liệu giám sát được căn chỉnh theo khung hình: các tư thế 3D theo số liệu cho cả hai bàn tay và camera gắn trên đầu, kết hợp với ngôn ngữ mô tả hành động của từng bàn tay trên cùng một trục thời gian. Các quy trình đa mô hình hiện có liên kết các bộ phát hiện độc lập, SLAM, bộ ước tính độ sâu và VLM, làm trầm trọng thêm tình trạng mất dữ liệu do che khuất, sai lệch tỷ lệ và mất đồng bộ giữa các phương thức.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. We present Anneal, a unified egocentric video annotator built by parameter-efficient adaptation of a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a video clip at a time in one pass amortizes the 15.2B backbone into 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. The generation tower regresses continuous 3D hand skeletons and metric camera motion with camera-intrinsics conditioning; the understanding tower emits untimed…</p></details>
+<p class="kw"><span>GPU</span></p></article>    </section>
+    <section data-group="research-rl">
+      <h3 class="sub">Học tăng cường</h3>
+<article class="story" id="s-80b37d1f62" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 37 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.21257" target="_blank" rel="noopener noreferrer">InnovatorVL-v2: Mô hình ngôn ngữ lớn đa phương thức cho hoạt động khám phá khoa học và ứng dụng trong ngành</a>
+  </h4>
+<p class="orig" lang="en">InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry</p>    <p class="summary">Chúng tôi xin giới thiệu InnovatorVL-v2, một mô hình đa phương thức dày đặc với 9 tỷ tham số, được xây dựng trên nền tảng Qwen3.5-9B-Base. Mô hình này giúp củng cố cả khả năng hiểu biết chung lẫn hiểu biết khoa học thông qua quy trình đào tạo tập trung vào việc tuyển chọn có hệ thống các ngữ liệu đa phương thức công khai. Quy trình đào tạo kết hợp việc lựa chọn dữ liệu, tổng hợp hướng dẫn, tối ưu hóa hỗn hợp và phân bổ tín dụng cấp độ token.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">We introduce InnovatorVL-v2, a dense 9B-parameter multimodal model built on Qwen3.5-9B-Base that strengthens both general and scientific understanding through a training pipeline centred on systematic curation of public multimodal corpora. The training pipeline combines data selection, instruction synthesis, mixture optimisation, and token-level credit assignment. Recursive self-improvement guides data scoring and retention-range search for continued pre-training. For supervised fine-tuning, failure-guided synthesis creates evidence-grounded instructions for problem types identified from development-set errors. Accepted synthetic examples are combined with original instructions before joint selection using the same curation procedure. Rank-based mixture optimisation then adapts MergeMix&#39;s model-merging proxy to select proportions for the retained data using within-benchmark ranks. For reinforcement learning, we introduce Visual Evidence-Calibrated Reinforcement Learning (VEC-RL), which applies Outcome-Conditioned Visual Credit (OVC) to redistribute sequence-level advantages across tokens. Across 22 benchmarks, InnovatorVL-v2 achieves average scores of 80.18, 59.71, and 61.56 in…</p></details>
+<p class="kw"><span>large language model</span><span>multimodal</span><span>benchmark</span><span>benchmarks</span></p></article><article class="story" id="s-563e408d1a" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 12 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.20844" target="_blank" rel="noopener noreferrer">Sự chú ý Delta-Softmax: Khả năng ghi nhớ không giới hạn với xóa chọn lọc khóa và mở rộng bộ nhớ không đổi</a>
+  </h4>
+<p class="orig" lang="en">Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling</p>    <p class="summary">Lập luận trong ngữ cảnh dài phải đảm bảo các dữ kiện bền vững luôn có thể truy cập được, đồng thời loại bỏ các trạng thái bị ghi đè và các bản nháp đã đóng. Tuy nhiên, cơ chế chú ý chỉ bổ sung làm tăng bộ nhớ theo cấp số cộng, các phép lặp có kích thước cố định chạm đến giới hạn xếp hạng nghiêm ngặt, và các biến thể chú ý suy giảm làm suy yếu các dữ kiện bền vững. Chúng tôi xin giới thiệu Cơ chế chú ý Delta-Softmax, trang bị cho cơ chế chú ý toàn diện khả năng xóa chọn lọc các khóa thông qua một nhân cosin có ngưỡng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention variants weaken persistent facts. We present Delta-Softmax Attention, equipping full attention with key-selective erasure via a thresholded cosine kernel. Its interference-free erasure capacity scales exponentially with dimension while co-aged persistent facts have zero decay. Page-aligned kernels and Survival-Time RoPE convert soft decay during parallel training into physical page removal at inference, unlocking 0.0 B/tok 3{:}1 hybrids and doubling the asymptotic log-slope of test-time compute scaling. Delta-Softmax solves 8times super-rank overwriting and removes outdated pages at zero perplexity gap in native pretraining. For frozen models, Zero-LoRA self-distillation and Reinforcement Learning for Selective Erasure (RLSE) adapt Qwen3.5-9B with 0.38% added parameters, outperforming full memory on LongBench v2 (54.87% vs.\ 53.28% in 2048 MB) and compressing 262K-token state by 12.0times to 689 MB at 0.0 B/tok.</p></details>
+<p class="kw"><span>reasoning</span><span>inference</span></p></article><article class="story" id="s-cc28a62b65" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 16 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.24999" target="_blank" rel="noopener noreferrer">Học chính sách phân cấp để thao tác khéo léo: Hiện trạng và tương lai</a>
+  </h4>
+<p class="orig" lang="en">Hierarchical Policy Learning for Dexterous Manipulation: Status and Future</p>    <p class="summary">Được mô phỏng theo bàn tay con người, bàn tay khéo léo có nhiều ngón có thể trực tiếp tái sử dụng các công cụ và chiến lược thao tác được thiết kế cho bàn tay con người, và do đó được coi là bộ phận đầu cuối chính để thao tác có hình hài tổng quát, cho dù được gắn trên robot hình người hay trên cánh tay robot.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and existing surveys have rarely examined them from a system perspective. This survey divides a dexterous manipulation system into System~2 for task decision-making, System~1 for motion generation, and System~0 for contact execution. We review representative methods at each layer and the interfaces linking adjacent layers, then examine how task annotations, motion trajectories and contact data support training at each layer. On this basis, we put forward three views: a dexterous manipulation system should be layered by responsibility and feedback-loop structure, with System~1 and System~0 separated…</p></details>
+<p class="kw"><span>vision-language</span></p></article>    </section>
+    <section data-group="research-systems">
+      <h3 class="sub">Hệ thống</h3>
+<article class="story" id="s-433a7de5ce" data-label="important" data-cat="research"
+         data-srcs="cacm">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Communications of the ACM</span>
+    <span>·</span>
+    <time datetime="2026-12-16T18:33:25+00:00">01:33 17/12</time>
+  </div>
+  <h4>
+    <a href="https://doi.org/10.1145/3815123" target="_blank" rel="noopener noreferrer">Nhà máy AI: Đã đến lúc suy nghĩ lại về sự phân tách giữa đám mây và HPC</a>
+  </h4>
+<p class="orig" lang="en">AI Factories: It’s Time to Rethink the Cloud-HPC Divide</p>    <p class="summary">Các khối lượng công việc trí tuệ nhân tạo hiện nay bao gồm cả việc đào tạo mô hình quy mô lớn, liên kết chặt chẽ, cũng như các tác vụ linh hoạt, tương tác như chuẩn bị dữ liệu và suy luận. Các hệ thống điện toán hiệu năng cao (HPC) được tối ưu hóa cho các tác vụ có thể dự đoán, chạy lâu dài, yêu cầu hiệu năng cao, trong khi các nền tảng đám mây chú trọng vào tính linh hoạt, đa thuê bao và quyền truy cập theo định hướng dịch vụ.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Artificial intelligence workloads now span tightly coupled, large-scale model training as well as elastic, interactive tasks such as data preparation and inference. High-performance computing (HPC) systems are optimized for predictable, long-running, performance-critical jobs, while cloud platforms emphasize elasticity, multitenancy, and service-oriented access. As organizations build dedicated infrastructure to support the full AI lifecycle—often referred to as AI factorie s—they face a fundamental architectural challenge: how to combine the performance and efficiency of HPC with the accessibility and flexibility of cloud environments. In this article, we argue that treating these paradigms as separate silos leads to fragmentation and underutilization of expensive accelerator resources. Instead, we propose an integrated dual-stack architecture in which HPC and cloud execution models coexist over shared compute, storage, and networking resources, coordinated through hybrid scheduling and unified data services. By rethinking the traditional cloud-HPC divide, AI infrastructures can better support diverse AI workloads, improve utilization, and serve broader research and industrial…</p></details>
+<p class="kw"><span>inference</span><span>AI</span><span>artificial intelligence</span></p></article>    </section>
+    <section data-group="research-other">
+      <h3 class="sub">Lĩnh vực khác</h3>
+<article class="story" id="s-3b552952db" data-label="important" data-cat="research"
+         data-srcs="nature-mi">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Nature Machine Intelligence</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.nature.com/articles/s42256-026-01350-5" target="_blank" rel="noopener noreferrer">Tích lũy việc tạo ra kỹ năng agentic thông qua phát triển và tiến hóa tự chủ</a>
+  </h4>
+<p class="orig" lang="en">Cumulative agentic skill creation through autonomous development and evolution</p>    <p class="summary">Nature Machine Intelligence, Đăng trực tuyến: ngày 16 tháng 12 năm 2026; doi:10.1038/s42256-026-01350-5 Huang và các đồng tác giả giới thiệu CASCADE, một hệ thống đa agent tự phát triển dành cho nghiên cứu khoa học, có khả năng xây dựng và củng cố các kỹ năng thông qua việc học tập liên tục và tự suy ngẫm. Hệ thống này vượt trội hơn Claude Code, Codex và OpenClaw trong một benchmark về khoa học vật liệu và hóa học.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Nature Machine Intelligence, Published online: 16 December 2026; doi:10.1038/s42256-026-01350-5 Huang et al. present CASCADE, a self-evolving multi-agent system for scientific research that builds and consolidates skills through continuous learning and self-reflection. The system outperforms Claude Code, Codex and OpenClaw on a materials science and chemistry benchmark.</p></details>
+<p class="kw"><span>agentic</span><span>benchmark</span></p></article><article class="story" id="s-5b80d7c81e" data-label="important" data-cat="research"
+         data-srcs="nature-mi">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Nature Machine Intelligence</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.nature.com/articles/s42256-026-01355-0" target="_blank" rel="noopener noreferrer">Hướng dẫn phương pháp luận cho nghiên cứu thực nghiệm có thể tái lập với các mô hình ngôn ngữ lớn làm đối tượng nghiên cứu</a>
+  </h4>
+<p class="orig" lang="en">Methodological guidelines for reproducible empirical research with large language models as research subjects</p>    <p class="summary">Nature Machine Intelligence, Công bố trực tuyến: ngày 16 tháng 12 năm 2026; doi:10.1038/s42256-026-01355-0 Ontrup, Aksoy và các đồng nghiệp đề xuất các hướng dẫn về phương pháp luận cho nghiên cứu LLMs-as-subjects, điều chỉnh các tiêu chuẩn từ khoa học hành vi và thống kê để cải thiện khả năng tái lập và chất lượng của các suy luận.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Nature Machine Intelligence, Published online: 16 December 2026; doi:10.1038/s42256-026-01355-0 Ontrup, Aksoy and colleagues propose methodological guidelines for LLMs-as-subjects research, adapting standards from the behavioural sciences and statistics to improve reproducibility and quality of inferences.</p></details>
+<p class="kw"><span>LLMs</span><span>large language models</span></p></article><article class="story" id="s-fa3cb8f4cc" data-label="important" data-cat="research"
+         data-srcs="google-research">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Google Research</span>
+    <span>·</span>
+    <time datetime="2026-12-16T21:50:44+00:00">04:50 17/12</time>
+  </div>
+  <h4>
+    <a href="https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/" target="_blank" rel="noopener noreferrer">Xây dựng khả năng chống chịu của hành tinh trước các đợt bùng phát dịch bệnh</a>
+  </h4>
+<p class="orig" lang="en">Building planetary resilience against disease outbreaks</p>    <p class="summary">Earth AI</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Earth AI</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-171cdc1b95" data-label="important" data-cat="research"
+         data-srcs="nature-mi">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Nature Machine Intelligence</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.nature.com/articles/s42256-026-01371-0" target="_blank" rel="noopener noreferrer">Lời cảm ơn gửi đến những người giới thiệu của chúng ta</a>
+  </h4>
+<p class="orig" lang="en">A thank you to our referees</p>    <p class="summary">Nature Machine Intelligence, Đăng tải trực tuyến: ngày 16 tháng 12 năm 2026; doi:10.1038/s42256-026-01371-0 Các công cụ AI hiện được sử dụng trong hầu hết các giai đoạn của quy trình khoa học, bao gồm cả quy trình bình duyệt. Ở đây, chúng tôi suy ngẫm về giá trị lâu dài của sự phán đoán, chuyên môn và sự tham gia của cộng đồng trong việc duy trì niềm tin vào khoa học, đồng thời đưa ra hướng dẫn cho các biên tập viên của chúng tôi.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Nature Machine Intelligence, Published online: 16 December 2026; doi:10.1038/s42256-026-01371-0 AI tools are now used in most parts of the scientific process, including peer review. Here, we reflect on the enduring value of human judgement, expertise and community engagement in maintaining trust in science, and offer guidance for our referees.</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-19e31c1d63" data-label="important" data-cat="research"
+         data-srcs="hf-blog">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Blog</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:20:44+00:00">19:20 16/12</time>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/blog/huggingface/hugging-face-memo-series-security" target="_blank" rel="noopener noreferrer">Hugging Face Dòng Memo</a>
+  </h4>
+<p class="orig" lang="en">Hugging Face Memo Series</p></article><article class="story" id="s-46a0be0158" data-label="important" data-cat="research"
+         data-srcs="nature-mi">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Nature Machine Intelligence</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.nature.com/articles/s42256-026-01348-z" target="_blank" rel="noopener noreferrer">AeroACE đạt được khả năng điều khiển UAV bằng mã hóa điều khiển lực theo thời gian và mạng lưới từ điển chuyên sâu</a>
+  </h4>
+<p class="orig" lang="en">AeroACE achieves UAV control with temporal force-gated encoding and an expert dictionary network</p>    <p class="summary">Nature Machine Intelligence, Công bố trực tuyến: ngày 16 tháng 12 năm 2026; doi:10.1038/s42256-026-01348-z Zhou và cộng sự giới thiệu AeroACE, một phương pháp điều khiển phương tiện bay không người lái dựa trên mã hóa thời gian có cổng lực và một từ điển các môi trường huấn luyện với các thông số mạng tối ưu tương ứng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Nature Machine Intelligence, Published online: 16 December 2026; doi:10.1038/s42256-026-01348-z Zhou et al. present AeroACE, an unmanned aerial vehicle control method based on force-gated temporal encoding and a dictionary of training environments with the corresponding optimal network parameters.</p></details>
+</article><article class="story" id="s-9c6546f877" data-label="important" data-cat="research"
+         data-srcs="nature-mi">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Nature Machine Intelligence</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.nature.com/articles/s42256-026-01357-y" target="_blank" rel="noopener noreferrer">Robot mềm nhưng hiệu quả thông qua thiết kế đồng sáng tạo toàn diện</a>
+  </h4>
+<p class="orig" lang="en">Soft yet effective robots via holistic co-design</p>    <p class="summary">Nature Machine Intelligence, Công bố trực tuyến: ngày 16 tháng 12 năm 2026; doi:10.1038/s42256-026-01357-y Trong bài viết Quan điểm này, Stölzle và các đồng tác giả phác thảo cách thiết kế robot mềm để đạt hiệu suất tốt hơn thông qua đánh giá, tạo mẫu và đồng thiết kế.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Nature Machine Intelligence, Published online: 16 December 2026; doi:10.1038/s42256-026-01357-y In this Perspective, Stölzle et al. outline how soft robots can be designed for better performance through evaluation, prototyping and co-design.</p></details>
+</article><article class="story" id="s-4c652b4198" data-label="important" data-cat="research"
+         data-srcs="openai">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>OpenAI News</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://openai.com/business/customer-stories/brex-daybreak-security-reviews" target="_blank" rel="noopener noreferrer">Cách Brex thử nghiệm Daybreak để đẩy nhanh quy trình đánh giá bảo mật</a>
+  </h4>
+<p class="orig" lang="en">How Brex is testing Daybreak to speed up security reviews</p>    <p class="summary">Brex đang thử nghiệm Daybreak trong lĩnh vực bảo mật ứng dụng. Giám đốc bộ phận Tin cậy của công ty chia sẻ những điều các kỹ sư đã học được về việc ưu tiên các cảnh báo trong các buổi đánh giá ban đầu.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.</p></details>
+</article><article class="story" id="s-f258e33b5e" data-label="important" data-cat="research"
+         data-srcs="hf-blog">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Blog</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/blog/tokenizers-v1-release" target="_blank" rel="noopener noreferrer">tokenizers v1.0.0: Nhanh hơn. Chính xác hơn. Ở mọi nơi.</a>
+  </h4>
+<p class="orig" lang="en">tokenizers v1.0.0: Faster. Correct. Everywhere.</p></article><article class="story" id="s-652e300431" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 36 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.24800" target="_blank" rel="noopener noreferrer">Sage Evolve: Một khung phát triển tự động dựa trên quan sát động học hộp đen</a>
+  </h4>
+<p class="orig" lang="en">Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation</p>    <p class="summary">Việc duy trì khả năng tự phát triển sau đào tạo phụ thuộc ít vào việc thực hiện đào tạo hơn là vào việc liệu đánh giá có liên tục phát hiện ra những lỗ hổng thực sự về năng lực hay không, vì benchmarks tĩnh, dễ bị tổn thương sẽ nhanh chóng bão hòa và dẫn đến hiện tượng quá khớp hoặc lách luật đánh giá. Chúng tôi xin giới thiệu 1.0, một khung open-source được xây dựng trên kiến trúc vòng lặp kép, kết hợp tối ưu hóa mô hình với quan sát năng lực động.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Sustaining self-evolving post-training hinges less on training execution than on whether evaluation continuously surfaces genuine capability gaps, as static, exposed benchmarks saturate quickly and invite overfitting or rubric gaming. We present 1.0, an open-source framework built on a dual-loop architecture that pairs model optimization with dynamic capability observation. While observation continuously steers training priorities, its evaluation component, Sage Atlas, evolves independently of training feedback to prevent leakage and gaming. Specifically, Sage Atlas shifts evaluation from fixed tests to dynamic item banks, from single benchmarks to capability matrices, and from white-box exposure to black-box isolation, backed by causal consistency checks, fixed anchors, and versioned archival. On the execution side, turns diagnostics into iterative updates via experiment-tree memory, strict data gates, and cross-round skill distillation. Applied to a 35B-parameter MoE model (3B active), Sage-Evolve-35B-A3B outperforms multi-generation baselines, with gains transferring strongly to public benchmarks---reaching 97.8 on RULER 128K, 95.8 on MRCR v2 256K, and 84.2 on IFBench.</p></details>
+<p class="kw"><span>benchmarks</span></p></article><article class="story" id="s-de9ed562e8" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 22 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.23625" target="_blank" rel="noopener noreferrer">Tìm kiếm các cơ hội khoa học cho trí tuệ nhân tạo</a>
+  </h4>
+<p class="orig" lang="en">Finding scientific opportunities for artificial intelligence</p>    <p class="summary">Trí tuệ nhân tạo (AI) đã thúc đẩy sự phát triển của khoa học phần lớn bằng cách giải quyết các nhiệm vụ được xác định trước, tuy nhiên, việc xác định những lĩnh vực mà AI có thể tiếp tục thúc đẩy sự phát triển của tri thức khoa học vẫn còn là một thách thức. Chúng tôi đã phát triển AI Science Navigator để xác định các cơ hội nghiên cứu trong các tài liệu khoa học. Trong số 24.349 hồ sơ câu hỏi thuộc 24 lĩnh vực, hầu hết các kế hoạch nghiên cứu đều ưu tiên thiết lập các điều kiện để học tập và xác thực.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI Science Navigator to identify research opportunities in the scientific literature. Across 24,349 question records in 24 fields, most research plans prioritized establishing conditions for learning and validation. Among 5,261 records that met our AI readiness criteria and showed limited AI progress, 47.2% showed substantial progress when all scientific methods were considered. Most literature-supported proposals for AI addressed specific scientific subgoals. Task-specific evidence assembled by AI Science Navigator improved ratings of model-generated research plans. Studies of four questions selected from its candidate list yielded measurable performance gains. Our approach makes scientific target selection a systematic, evidence-informed step in AI-driven discovery.</p></details>
+<p class="kw"><span>AI</span><span>artificial intelligence</span></p></article><article class="story" id="s-8ec179df3d" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+<span>· HF 8 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.24370" target="_blank" rel="noopener noreferrer">AstroWM: Mô hình hóa thế giới đệ quy để dự báo hiện tượng thoáng qua thiên văn</a>
+  </h4>
+<p class="orig" lang="en">AstroWM: Recursive World Modeling for Astronomical Transient Forecasting</p>    <p class="summary">Chúng tôi xin giới thiệu AstroWM, một mô hình thế giới thiên văn học để dự báo các hiện tượng thoáng qua. Chúng tôi xây dựng một vòng lặp cập nhật-dự đoán đệ quy được điều kiện hóa dựa trên thời gian trôi qua (thời điểm quan sát) và cấu hình quan sát (cách đo lường). Để duy trì vòng lặp này khi lịch sử quan sát phát triển, chúng tôi liên tục định cấu hình lại một lớp bộ nhớ có giới hạn, có thể cập nhật.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">We present AstroWM, an astronomical world model for transient forecasting. We build a recursive update-predict loop conditioned on elapsed time (when to observe) and observing configuration (how to measure). To sustain this loop as the observation history grows, we continually reconfigure an updatable, bounded memory layer. This memory operates at two timescales: short-term buffering keeps recent contents, while long-term consolidation preserves a summary of the past. The reconfigured memory corrects the predicted state for subsequent forecasts. To explicitly regularize latent dynamics within this loop, we introduce two self-consistency principles: next-hop prediction aligns the predicted state with the next observation-updated state, while multi-hop invariance encourages direct and composed forecasts from the same initial state to agree at the same future time. To evaluate transient forecasting, we establish a benchmark using data from the Zwicky Transient Facility. Across four benchmark tasks, AstroWM achieves superior performance in comparisons involving 21 baselines. Further evaluation shows more stable and consistent latent evolution as the prediction interval increases.</p></details>
+<p class="kw"><span>benchmark</span></p></article><article class="story" id="s-a4d92262a4" data-label="notable" data-cat="research"
+         data-srcs="simonwillison hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Simon Willison’s Weblog</span>
+    <span>·</span>
+    <time datetime="2026-12-16T22:17:40+00:00">05:17 17/12</time>
+<span>· 2 nguồn</span><span>· HN 450 điểm</span>  </div>
+  <h4>
+    <a href="https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/" target="_blank" rel="noopener noreferrer">xkcd 3338: Bạn bè trên mạng</a>
+  </h4>
+<p class="orig" lang="en">xkcd 3338: Internet Friends</p>    <p class="summary">xkcd 3338: Những người bạn trên Internet xkcd hôm nay rất hay và đáng để dành thời gian đọc (nó khá dài). Nguồn: Lobste.rs Thẻ: lịch sử internet , xkcd , ai , ai-tạo-sinh , llm</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">xkcd 3338: Internet Friends Today&#39;s xkcd is beautiful, and worth spending some time with (it&#39;s a long one). Via Lobste.rs Tags: internet-history , xkcd , ai , generative-ai , llms</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://news.ycombinator.com/item?id=50924121" target="_blank" rel="noopener noreferrer" title="Internet Friends">Hacker News</a>  </p>
+</article>    </section>
+</section>
+<section id="c-software" data-group="software">
+  <h2>Phần mềm &amp; công cụ</h2>
+<article class="story" id="s-ad3a04f96b" data-label="notable" data-cat="software"
+         data-srcs="ieee-spectrum-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>IEEE Spectrum – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T16:00:02+00:00">23:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://spectrum.ieee.org/formal-verification-code" target="_blank" rel="noopener noreferrer">Giải pháp cho mã rác AI có thể là xác minh chính thức</a>
+  </h4>
+<p class="orig" lang="en">The Solution to AI Slop Code May Be Formal Verification</p>    <p class="summary">Hãy nhường chỗ cho lập trình theo cảm hứng – phần mềm đã bước vào kỷ nguyên “lập trình xác thực ”. Khi các công cụ AI tạo sinh tạo ra mã nhanh hơn, các nhà phát triển phần mềm gặp khó khăn trong việc theo kịp việc rà soát lượng mã khổng lồ do AI tạo ra. Các mô hình AI cũng đang nhanh chóng phơi bày các lỗ hổng mã ẩn , trong khi tin tặc ngày càng khai thác AI để tạo ra và phát tán các cuộc tấn công mạng được lập trình theo cảm hứng . Chưa bao giờ nhu cầu chứng minh tính chính xác và bảo mật của phần mềm lại cấp thiết đến vậy.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Step aside, vibe coding —software has entered its “ vericoding ” era. As generative AI tools produce code faster, software developers struggle to keep up with reviewing the deluge of AI-generated code . AI models are also swiftly exposing hidden code vulnerabilities , while hackers increasingly exploit AI to create and circulate vibecoded cyberattacks . The need to prove software accuracy and security has never been more vital. This is where formal verification comes in. It entails writing a mathematical proof of code to make sure it’s correct and safe. While formal verification has been around for decades and is widely deployed for hardware design , the technique has gained mainstream attention in the software realm only in the last few years—and that’s all down to AI. “It’s great that it happens in my lifetime,” says Leonardo de Moura , a scientist at Amazon Web Services (AWS) and creator and chief architect of the Lean coding language and proof assistant. “Formal verification was too expensive in the past with humans trying to do it, and AI makes it much cheaper.” While formally verifying software could result in more secure code with fewer bugs, the method isn’t quite…</p></details>
+<p class="kw"><span>hackers</span><span>AI</span></p></article><article class="story" id="s-4cbfc22323" data-label="notable" data-cat="software"
+         data-srcs="nvidia">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>NVIDIA Technical Blog</span>
+    <span>·</span>
+    <time datetime="2026-12-16T17:00:00+00:00">00:00 17/12</time>
+  </div>
+  <h4>
+    <a href="https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/" target="_blank" rel="noopener noreferrer">Tăng cường bảo mật cho việc phân phối thành phần Agentic bằng các kỹ năng có thể xác minh, được đóng gói theo OCI</a>
+  </h4>
+<p class="orig" lang="en">Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills</p>    <p class="summary">Mỗi kỹ năng hoặc plugin bạn cài đặt đều làm thay đổi những gì agent mã hóa của bạn đọc và chạy, và có thể bao gồm các tập lệnh thực thi. Trước khi một nhóm phê duyệt một plugin, nhóm đó cần phải...</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Every skill or plugin you install changes what your coding agent reads and runs, and it can include executable scripts. Before a team approves one, it needs to...</p></details>
+<p class="kw"><span>agentic</span></p></article></section>
+<section id="c-security" data-group="security">
+  <h2>Bảo mật</h2>
+<article class="story" id="s-69aa693c4a" data-label="important" data-cat="security"
+         data-srcs="krebs hackernews">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Krebs on Security</span>
+    <span>·</span>
+    <time datetime="2026-12-16T03:00:29+00:00">10:00 16/12</time>
+<span>· 2 nguồn</span><span>· HN 504 điểm</span>  </div>
+  <h4>
+    <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener noreferrer">Các công cụ tấn công AI đang tạo ra các yêu cầu bổ sung ký quỹ đối với nợ kỹ thuật</a>
+  </h4>
+<p class="orig" lang="en">AI Attack Tools are Making Margin Calls on Tech Debt</p>    <p class="summary">Sự gia tăng gần đây của các nền tảng tấn công mạng dựa trên AI dễ sử dụng đã gây ra một làn sóng vi phạm dữ liệu và sự cố công nghệ trên khắp các doanh nghiệp Mỹ và chính phủ Hoa Kỳ trong những tuần gần đây.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding rampant success with them not by exploiting novel &#34;zero-day&#34; vulnerabilities but by rapidly pinpointing where organizations have buried their infosec skeletons.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://news.ycombinator.com/item?id=50914441" target="_blank" rel="noopener noreferrer" title="AI attack tools are making margin calls on tech debt">Hacker News</a>, <a href="https://news.ycombinator.com/item?id=50921788" target="_blank" rel="noopener noreferrer" title="Allstate has been attacked almost continuously by AI tools">Hacker News #2</a>  </p>
+<p class="kw"><span>zero-day</span><span>AI</span></p></article><article class="story" id="s-2a02a15b30" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+<span>· 2 nguồn</span>  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-32793" target="_blank" rel="noopener noreferrer">CVE-2022-32793: Apple Lỗ hổng ghi ngoài giới hạn trong nhiều sản phẩm</a>
+  </h4>
+<p class="orig" lang="en">CVE-2022-32793: Apple Multiple Products Out-of-Bounds Write Vulnerability</p>    <p class="summary">Apple iOS, iPadOS, macOS, tvOS và watchOS chứa lỗ hổng ghi vượt giới hạn trong thành phần Trình điều khiển GPU, có thể cho phép một ứng dụng tiết lộ bộ nhớ hạt nhân.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2022-26771" target="_blank" rel="noopener noreferrer" title="CVE-2022-26771: Apple Multiple Products Out-of-Bounds Write Vulnerability">CISA – Known Exploited Vulnerabilities</a>  </p>
+<p class="kw"><span>GPU</span><span>CVE</span></p></article><article class="story" id="s-846f3acb0d" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157" target="_blank" rel="noopener noreferrer">CVE-2024-3157: Google Lỗ hổng ghi vượt quá giới hạn trong Chromium</a>
+  </h4>
+<p class="orig" lang="en">CVE-2024-3157: Google Chromium Out-of-Bounds Write Vulnerability</p>    <p class="summary">Google Chromium chứa lỗ hổng ghi vượt quá giới hạn trong thành phần Compositing, có thể cho phép kẻ tấn công từ xa đã xâm nhập vào quy trình GPU có khả năng thực hiện hành vi thoát khỏi hộp cát thông qua các thao tác giao diện người dùng cụ thể. Lỗ hổng này có thể ảnh hưởng đến nhiều trình duyệt web sử dụng Chromium, bao gồm nhưng không giới hạn ở Google Chrome, Microsoft Edge và Opera.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.</p></details>
+<p class="kw"><span>GPU</span><span>CVE</span></p></article><article class="story" id="s-d4855f4b06" data-label="important" data-cat="security"
+         data-srcs="cisa-kev bleepingcomputer">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+<span>· 2 nguồn</span>  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524" target="_blank" rel="noopener noreferrer">CVE-2026-131524: Lỗ hổng tràn bộ đệm dựa trên vùng nhớ heap trong phần mềm Cisco Secure Firewall Adaptive Security Appliance (ASA) và phần mềm Secure Firewall Threat Defense (FTD)</a>
+  </h4>
+<p class="orig" lang="en">CVE-2026-131524: Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability</p>    <p class="summary">Phần mềm Cisco Secure Firewall ASA và Phần mềm Secure Firewall FTD có lỗ hổng tràn bộ đệm dựa trên vùng nhớ heap, có thể cho phép kẻ tấn công từ xa, chưa được xác thực thực thi mã tùy ý trên thiết bị bị ảnh hưởng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer" title="Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks">BleepingComputer</a>  </p>
+<p class="kw"><span>actively exploited</span><span>remote code execution</span><span>CVE</span><span>hackers</span></p></article><article class="story" id="s-520c88bbbf" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120017" target="_blank" rel="noopener noreferrer">CVE-2026-120017: Lỗ hổng xác minh chữ ký mật mã không đúng cách trong SAP NetWeaver AS ABAP và ABAP Platform</a>
+  </h4>
+<p class="orig" lang="en">CVE-2026-120017: SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability</p>    <p class="summary">SAP NetWeaver AS ABAP và ABAP Platform chứa lỗ hổng xác minh chữ ký mật mã không đúng cách mà, trong một số cấu hình nhất định, có thể cho phép kẻ tấn công chưa được xác thực bỏ qua quy trình xác thực và mạo danh người dùng, bao gồm cả các tài khoản có đặc quyền. Nếu lỗ hổng này bị tấn công thành công, toàn bộ hệ thống có thể bị xâm nhập, có khả năng ảnh hưởng đến các hệ thống được kết nối.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-bb4f55c437" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29927" target="_blank" rel="noopener noreferrer">CVE-2025-29927: Lỗ hổng ủy quyền không chính xác trong Vercel Next.js</a>
+  </h4>
+<p class="orig" lang="en">CVE-2025-29927: Vercel Next.js Improper Authorization Vulnerability</p>    <p class="summary">&#34;Vercel Next.js chứa lỗ hổng xác thực không đúng cách, có thể cho phép kẻ tấn công bỏ qua các bước kiểm tra xác thực khi ứng dụng dựa vào middleware Next.js để thực thi các bước kiểm tra đó. Điều này có thể cho phép truy cập trái phép vào các tài nguyên được bảo vệ của ứng dụng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">&#34;Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-5427cf5373" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86934" target="_blank" rel="noopener noreferrer">CVE-2026-86934: Lỗ hổng cho phép bỏ qua quy trình xác thực của Claris FileMaker Server thông qua khóa do người dùng kiểm soát</a>
+  </h4>
+<p class="orig" lang="en">CVE-2026-86934: Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability</p>    <p class="summary">Claris FileMaker Server chứa lỗ hổng bỏ qua xác thực, có thể cho phép một yêu cầu chứa tiêu đề đặc quyền mở rộng bỏ qua cài đặt Custom Web Publishing with XML (Xuất bản web tùy chỉnh với XML) bị vô hiệu hóa và truy cập giao diện XML Web Publishing (Xuất bản web XML).</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-83019e2e57" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58072" target="_blank" rel="noopener noreferrer">CVE-2026-58072: Lỗ hổng vượt qua đường dẫn trong Veeam Service Provider Console</a>
+  </h4>
+<p class="orig" lang="en">CVE-2026-58072: Veeam Service Provider Console Path Traversal Vulnerability</p>    <p class="summary">Veeam Service Provider Console chứa lỗ hổng vượt quyền truy cập đường dẫn có thể cho phép kẻ tấn công ghi các tệp tùy ý vào máy chủ quản lý, có khả năng dẫn đến việc thực thi mã từ xa.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.</p></details>
+<p class="kw"><span>remote code execution</span><span>CVE</span></p></article><article class="story" id="s-4838910f91" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener noreferrer">CVE-2026-58073: Lỗ hổng bỏ qua xác thực Veeam Service Provider Console bằng cách sử dụng đường dẫn hoặc kênh thay thế</a>
+  </h4>
+<p class="orig" lang="en">CVE-2026-58073: Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</p>    <p class="summary">Veeam Service Provider Console chứa lỗ hổng bỏ qua xác thực bằng cách sử dụng đường dẫn hoặc kênh thay thế, có thể cho phép kẻ tấn công chưa được xác thực mạo danh một agent được quản lý và lấy được thông tin đăng nhập của agent đó.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-6a299b07c7" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41225" target="_blank" rel="noopener noreferrer">CVE-2026-41225: Lỗ hổng do sử dụng không chính xác các API đặc quyền trong F5 BIG-IP</a>
+  </h4>
+<p class="orig" lang="en">CVE-2026-41225: F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability</p>    <p class="summary">F5 BIG-IP chứa lỗ hổng sử dụng không chính xác các API đặc quyền trong iControl REST, có thể cho phép một kẻ tấn công được xác thực, có đặc quyền cao, ít nhất là có vai trò Quản lý, tạo ra các đối tượng cấu hình để chạy các lệnh tùy ý.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-87e85b57a7" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54249" target="_blank" rel="noopener noreferrer">CVE-2025-54249: Lỗ hổng giả mạo yêu cầu phía máy chủ trong Adobe Experience Manager</a>
+  </h4>
+<p class="orig" lang="en">CVE-2025-54249: Adobe Experience Manager Server-Side Request Forgery Vulnerability</p>    <p class="summary">Adobe Experience Manager chứa lỗ hổng giả mạo yêu cầu phía máy chủ, có thể cho phép kẻ tấn công có đặc quyền thấp thao túng các yêu cầu phía máy chủ, vượt qua các biện pháp kiểm soát bảo mật và có được quyền truy cập đọc trái phép.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-3d7fd68f46" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+<span>· 2 nguồn</span>  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4576" target="_blank" rel="noopener noreferrer">CVE-2025-4576: Lỗ hổng tấn công chèn mã độc trên nhiều trang web trong Liferay Portal và DXP</a>
+  </h4>
+<p class="orig" lang="en">CVE-2025-4576: Liferay Portal and DXP Cross-Site Scripting Vulnerability</p>    <p class="summary">Liferay Portal và Liferay DXP chứa lỗ hổng tấn công chèn mã lệnh liên trang phản xạ trong thành phần blog, có thể cho phép kẻ tấn công từ xa chưa được xác thực chèn JavaScript vào chú thích hình ảnh bìa của một mục nhập blog. Tập lệnh có thể thực thi trong trình duyệt của người dùng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry’s cover image caption. The script could execute in a user’s browser.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4388" target="_blank" rel="noopener noreferrer" title="CVE-2025-4388: Liferay Portal and DXP Cross-Site Scripting Vulnerability">CISA – Known Exploited Vulnerabilities</a>  </p>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-7da3b9434a" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4123" target="_blank" rel="noopener noreferrer">CVE-2025-4123: Lỗ hổng tấn công chèn mã độc trên nhiều trang web (Cross-Site Scripting) và chuyển hướng mở (Open Redirect) trong Grafana</a>
+  </h4>
+<p class="orig" lang="en">CVE-2025-4123: Grafana Cross-Site Scripting and Open Redirect Vulnerability</p>    <p class="summary">Grafana chứa lỗ hổng cross-site scripting liên quan đến việc duyệt đường dẫn phía máy khách và lỗ hổng chuyển hướng mở, cho phép kẻ tấn công chuyển hướng người dùng đến một trang web lưu trữ plugin giao diện người dùng độc hại, dẫn đến việc thực thi mã JavaScript tùy ý trong trình duyệt của người dùng. Nếu plugin Grafana Image Renderer được cài đặt, lỗ hổng chuyển hướng mở cũng có thể cho phép giả mạo yêu cầu phía máy chủ và đọc trái phép các tài nguyên.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser. If the Grafana Image Renderer plugin is installed, the open redirect could also enable server-side request forgery and unauthorized reading of resources.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-00ffb54b36" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-46337" target="_blank" rel="noopener noreferrer">CVE-2025-46337: Lỗ hổng chèn mã SQL ADOdb</a>
+  </h4>
+<p class="orig" lang="en">CVE-2025-46337: ADOdb SQL Injection Vulnerability</p>    <p class="summary">ADOdb chứa lỗ hổng chèn SQL có thể cho phép kẻ tấn công thực thi các lệnh SQL tùy ý khi một ứng dụng kết nối với cơ sở dữ liệu PostgreSQL và chuyển dữ liệu do người dùng cung cấp sang phương thức pg_insert_id() bị ảnh hưởng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-7359311e65" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-38474" target="_blank" rel="noopener noreferrer">CVE-2024-38474: Lỗ hổng mã hóa hoặc thoát đầu ra không đúng cách của máy chủ HTTP Apache</a>
+  </h4>
+<p class="orig" lang="en">CVE-2024-38474: Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability</p>    <p class="summary">Apache HTTP Server chứa lỗ hổng mã hóa hoặc thoát đầu ra không chính xác trong mod_rewrite, có thể cho phép kẻ tấn công thực thi các tập lệnh trong các thư mục được cấu hình máy chủ cho phép nhưng không thể truy cập trực tiếp bằng URL hoặc tiết lộ mã nguồn của các tập lệnh được thiết kế để thực thi dưới dạng CGI. Khả năng bị tấn công phụ thuộc vào các quy tắc ghi lại và cấu hình của máy chủ.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server’s rewrite rules and configuration.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-4990250770" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-25608" target="_blank" rel="noopener noreferrer">CVE-2024-25608: Lỗ hổng chuyển hướng mở trong Liferay Portal và DXP</a>
+  </h4>
+<p class="orig" lang="en">CVE-2024-25608: Liferay Portal and DXP Open Redirect Vulnerability</p>    <p class="summary">Liferay Portal và Liferay DXP chứa một lỗ hổng chuyển hướng mở có thể cho phép kẻ tấn công từ xa bỏ qua quy trình xác thực chuyển hướng và chuyển người dùng đến một URL bên ngoài tùy ý.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-14fef82b56" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-37152" target="_blank" rel="noopener noreferrer">CVE-2024-37152: Lỗ hổng xác thực không đúng cách trong Argo CD của Argo Project</a>
+  </h4>
+<p class="orig" lang="en">CVE-2024-37152: Argo Project Argo CD Improper Authentication Vulnerability</p>    <p class="summary">Argo CD chứa lỗ hổng xác thực không chính xác, có thể cho phép kẻ tấn công chưa được xác thực truy cập vào các cài đặt thông qua điểm cuối /api/v1/settings. Phản hồi bị ảnh hưởng sẽ ẩn các cài đặt nhạy cảm khác nhưng lại tiết lộ cài đặt passwordPattern.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-07d9ece68d" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-45648" target="_blank" rel="noopener noreferrer">CVE-2023-45648: Lỗ hổng do xác thực đầu vào không đúng cách trong Apache Tomcat</a>
+  </h4>
+<p class="orig" lang="en">CVE-2023-45648: Apache Tomcat Improper Input Validation Vulnerability</p>    <p class="summary">Apache Tomcat chứa lỗ hổng xác thực đầu vào không chính xác trong quá trình phân tích cú pháp các tiêu đề phần cuối HTTP. Một kẻ tấn công từ xa chưa được xác thực có thể gửi một tiêu đề trailer không hợp lệ được thiết kế đặc biệt, có thể khiến Tomcat xử lý một yêu cầu duy nhất như nhiều yêu cầu, có khả năng cho phép tấn công HTTP request smuggling khi Tomcat được triển khai phía sau một proxy ngược.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple requests, potentially enabling HTTP request smuggling when Tomcat is deployed behind a reverse proxy.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-a530433f1d" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-0342" target="_blank" rel="noopener noreferrer">CVE-2022-0342: Lỗ hổng xác thực không đúng cách trên nhiều tường lửa Zyxel</a>
+  </h4>
+<p class="orig" lang="en">CVE-2022-0342: Zyxel Multiple Firewalls Improper Authentication Vulnerability</p>    <p class="summary">Các tường lửa dòng Zyxel USG/ZyWALL, USG FLEX, ATP, VPN và NSG có lỗ hổng xác thực không đúng trong chương trình CGI do thiếu cơ chế kiểm soát truy cập phù hợp. Một kẻ tấn công từ xa chưa được xác thực có thể khai thác lỗ hổng này để vượt qua quy trình xác thực web và có được quyền truy cập quản trị vào thiết bị bị ảnh hưởng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass web authentication and obtain administrative access to an affected device.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-acb8aa5871" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383" target="_blank" rel="noopener noreferrer">CVE-2026-142383: Lỗ hổng vượt qua đường dẫn trong Fortinet FortiWeb</a>
+  </h4>
+<p class="orig" lang="en">CVE-2026-142383: Fortinet FortiWeb Path Traversal Vulnerability</p>    <p class="summary">Fortinet FortiWeb chứa lỗ hổng vượt qua đường dẫn trong GUI, có thể cho phép kẻ tấn công từ xa chưa được xác thực vượt qua quy trình xác thực và thực thi các yêu cầu với tư cách quản trị viên.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-54f4c34892" data-label="important" data-cat="security"
+         data-srcs="cisa-kev">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>CISA – Known Exploited Vulnerabilities</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705" target="_blank" rel="noopener noreferrer">CVE-2026-145705: Lỗ hổng đọc ngoài giới hạn Microsoft Windows</a>
+  </h4>
+<p class="orig" lang="en">CVE-2026-145705: Microsoft Windows Out-of-bounds Read Vulnerability</p>    <p class="summary">Microsoft Windows chứa lỗ hổng đọc ngoài phạm vi trong HTTP.sys, cho phép kẻ tấn công từ xa chưa được xác thực tiết lộ bộ nhớ nhạy cảm bằng cách gửi các yêu cầu HTTP được thiết kế đặc biệt.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.</p></details>
+<p class="kw"><span>CVE</span></p></article><article class="story" id="s-e75b2bb73f" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-16T22:32:21+00:00">05:32 17/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/" target="_blank" rel="noopener noreferrer">Hãng đồng hồ cao cấp OMEGA tiết lộ vụ vi phạm dữ liệu ảnh hưởng đến khách hàng</a>
+  </h4>
+<p class="orig" lang="en">Luxury watchmaker OMEGA discloses data breach impacting customers</p>    <p class="summary">Hãng đồng hồ Thụy Sĩ cao cấp OMEGA tiết lộ rằng tin tặc đã lợi dụng một lỗ hổng trong một thành phần của bên thứ ba để truy cập dữ liệu cá nhân của khách hàng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers&#39; personal data.</p></details>
+<p class="kw"><span>data breach</span><span>breach</span><span>hackers</span></p></article><article class="story" id="s-355b36037d" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-16T21:37:40+00:00">04:37 17/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/" target="_blank" rel="noopener noreferrer">Vụ rò rỉ dữ liệu của Hostelworld làm lộ thông tin đặt phòng của khách, thông tin liên hệ</a>
+  </h4>
+<p class="orig" lang="en">Hostelworld data breach exposes guest bookings, contact details</p>    <p class="summary">Nền tảng đặt phòng trực tuyến Hostelworld đang thông báo cho khách hàng về một vụ vi phạm dữ liệu, trong đó những kẻ tấn công đã lợi dụng một lỗ hổng trong hệ thống CNTT của họ để truy cập thông tin đặt phòng của khách.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information.</p></details>
+<p class="kw"><span>data breach</span><span>breach</span></p></article><article class="story" id="s-f2ca3f4528" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-16T20:42:34+00:00">03:42 17/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" target="_blank" rel="noopener noreferrer">Tin tặc lợi dụng lỗ hổng nghiêm trọng của FortiWeb để tạo các tài khoản quản trị giả mạo</a>
+  </h4>
+<p class="orig" lang="en">Hackers exploit critical FortiWeb flaw to create rogue admin accounts</p>    <p class="summary">Các tin tặc đang lợi dụng một lỗ hổng bỏ qua xác thực nghiêm trọng của Fortinet FortiWeb để tạo các tài khoản quản trị viên cửa hậu, đánh cắp cấu hình thiết bị và giành quyền truy cập vào các ứng dụng nội bộ.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications.</p></details>
+<p class="kw"><span>backdoor</span><span>hackers</span></p></article><article class="story" id="s-82c50b68cd" data-label="notable" data-cat="security"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-16T18:45:47+00:00">01:45 17/12</time>
+<span>· HN 318 điểm</span>  </div>
+  <h4>
+    <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">Redis xác nhận vụ vi phạm: 8,4 MB dữ liệu sao lưu từ 26 cơ sở dữ liệu của khách hàng đã bị lấy cắp</a>
+  </h4>
+<p class="orig" lang="en">Redis confirms breach: 8.4 MB of backups from 26 customer databases taken</p><p class="kw"><span>breach</span></p></article><article class="story" id="s-05adc58b25" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-16T18:15:05+00:00">01:15 17/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/" target="_blank" rel="noopener noreferrer">Lỗ hổng cơ sở dữ liệu Oracle24Shell 24 năm tuổi cho phép tin tặc từ xa chạy các lệnh</a>
+  </h4>
+<p class="orig" lang="en">24-year-old Oracle24Shell database flaw lets remote hackers run commands</p>    <p class="summary">Một lỗ hổng thực thi mã từ xa (RCE) trước xác thực nghiêm trọng đã bị che giấu trong 24 năm trong cấu hình mặc định của Oracle Database có thể cho phép kẻ tấn công thực thi các lệnh với các đặc quyền hệ thống.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">A critical pre-authentication remote code execution (RCE) vulnerability hidden for 24 years in Oracle Database&#39;s default configuration could allow attackers to execute commands with system privileges.</p></details>
+<p class="kw"><span>remote code execution</span><span>RCE</span><span>hackers</span></p></article><article class="story" id="s-b445249d8d" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-16T08:29:14+00:00">15:29 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/" target="_blank" rel="noopener noreferrer">CISA: Các băng nhóm Ransomware hiện đang lợi dụng lỗ hổng bỏ qua xác thực của VMware</a>
+  </h4>
+<p class="orig" lang="en">CISA: Ransomware gangs now exploiting VMware auth bypass flaw</p>    <p class="summary">Cơ quan An ninh Mạng và An ninh Cơ sở hạ tầng Hoa Kỳ (CISA) hôm thứ Ba đã cảnh báo rằng các băng nhóm Ransomware hiện đang tích cực lợi dụng lỗ hổng bỏ qua xác thực của VMware Tools.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday.</p></details>
+<p class="kw"><span>ransomware</span></p></article><article class="story" id="s-e49b2b19ad" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-16T07:19:18+00:00">14:19 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/" target="_blank" rel="noopener noreferrer">Tập đoàn bảo hiểm khổng lồ MetLife tiết lộ vụ vi phạm các cổng thông tin phúc lợi của tập đoàn</a>
+  </h4>
+<p class="orig" lang="en">Insurance giant MetLife discloses breach of groups benefits portals</p>    <p class="summary">MetLife, một trong những công ty dịch vụ tài chính lớn nhất thế giới, hôm thứ Ba đã xác nhận rằng họ buộc phải ngừng hoạt động một số hệ thống của mình sau khi các cổng thông tin phúc lợi tập thể tại Hoa Kỳ của họ bị xâm phạm.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">MetLife, one of the world&#39;s largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals.</p></details>
+<p class="kw"><span>breach</span></p></article></section>
+<section id="c-policy" data-group="policy">
+  <h2>Chính sách &amp; đạo đức AI</h2>
+<article class="story" id="s-7df2261b84" data-label="important" data-cat="policy"
+         data-srcs="techcrunch-ai ars verge-ai hackernews">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T17:39:53+00:00">00:39 17/12</time>
+<span>· 4 nguồn</span><span>· HN 583 điểm</span>  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/" target="_blank" rel="noopener noreferrer">Google sẽ cho phép các trường học tắt tính năng AI trong Tìm kiếm sau thỏa thuận bồi thường 1 tỷ USD với FTC</a>
+  </h4>
+<p class="orig" lang="en">Google will let schools switch off AI in Search after $1B FTC settlement</p>    <p class="summary">Google trước đây từng tuyên bố rằng AI và Tìm kiếm được tích hợp quá chặt chẽ, nên các trường học không thể tắt các tính năng AI mà không mất quyền truy cập vào Tìm kiếm.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Google previously claimed that AI and Search were too deeply integrated to allow schools to disable AI features without losing access to Search.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/" target="_blank" rel="noopener noreferrer" title="Google’s hard stance on AI search in schools just cost it $1 billion">Ars Technica</a>, <a href="https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc" target="_blank" rel="noopener noreferrer" title="Google scraps plan to force schools to allow AI summaries to use search">The Verge – AI</a>, <a href="https://news.ycombinator.com/item?id=50921426" target="_blank" rel="noopener noreferrer" title="Google to pay $1B, let schools opt out of AI mode in FTC settlement">Hacker News</a>  </p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-a8710bda1c" data-label="important" data-cat="policy"
+         data-srcs="anthropic">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Anthropic News</span>
+    <span>·</span>
+    <time datetime="2026-12-16T10:59:36.752000+00:00">17:59 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" target="_blank" rel="noopener noreferrer">Các nguyên tắc chính sách được tích hợp vào các công cụ đánh giá</a>
+  </h4>
+<p class="orig" lang="en">Policy principles embedded evaluators</p></article><article class="story" id="s-3d0c313841" data-label="notable" data-cat="policy"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-16T23:44:46+00:00">06:44 17/12</time>
+<span>· HN 971 điểm</span>  </div>
+  <h4>
+    <a href="https://news.ycombinator.com/item?id=50927980" target="_blank" rel="noopener noreferrer">Tin tức HN: Canada vừa thông qua Dự luật C-22 xâm phạm quyền riêng tư, các công ty đang rời đi</a>
+  </h4>
+<p class="orig" lang="en">Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving</p>    <p class="summary">Theo Hiệp hội Tự do Dân sự Canada, dự luật này cho phép chính phủ yêu cầu bất kỳ dịch vụ kỹ thuật số nào – các ứng dụng nhắn tin, thiết bị nhà thông minh, máy tính xách tay hoặc điện thoại của bạn – tích hợp các công cụ giám sát vào sản phẩm của họ mà không cần sự cho phép của tòa án, và các công ty có thể bị buộc phải theo dõi vị trí của từng người, họ đã tương tác với ai và họ sử dụng những ứng dụng nào, đồng thời lưu giữ tất cả thông tin đó trong tối đa 6 tháng.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">According to the Canadian Civil Liberties Association, the bill lets the government order any digital service–your messaging apps, smart home devices, your laptop or your phone–to build surveillance tools into their products without judicial authorization, and companies could be forced to track every single person’s location, who they interacted with, and what apps they use, and keep it all for up to 6 months. No judicial authorization is required, and these obligations can be imposed in secret. This comes on the same day the government advises citizens to keep cash and supplies on hand in case AI-driven cyberattacks infiltrate and take out critical businesses and infrastructure. As a response, Canadian VPN provider Windscribe announced they are not complying and pulling out of Canada. The bill was opposed by all opposing parties in Canada’s legislature. https://ccla.org/take-action/civil-liberties-alerts/bill-c-2... https://windscribe.com/blog/windscribe-is-leaving-canada/</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-57e55e4fa5" data-label="notable" data-cat="policy"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T20:48:54+00:00">03:48 17/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/" target="_blank" rel="noopener noreferrer">Các Tổng chưởng lý tiểu bang cho biết họ không cần luật mới để kiểm soát AI tiên phong</a>
+  </h4>
+<p class="orig" lang="en">State AGs say they don’t need new laws to rein in frontier AI</p>    <p class="summary">Bốn tổng chưởng lý tiểu bang đang viện dẫn các luật về sơ suất kéo dài, gây phiền toái cho công chúng và các luật khác để ngăn chặn sự phát triển AI tiên phong có khả năng gây nguy hiểm, thay vì chờ các nhà lập pháp thông qua luật an toàn mới.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Four state attorneys general are invoking long-standing negligence, public nuisance, and other laws to halt potentially dangerous frontier AI development, rather than waiting for lawmakers to pass new safety legislation.</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-6667f978ff" data-label="notable" data-cat="policy"
+         data-srcs="verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T13:13:06+00:00">20:13 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity" target="_blank" rel="noopener noreferrer">Các tiểu bang kiện các &#34;gã khổng lồ&#34; AI để ngăn chặn việc phát triển AI &#34;cực kỳ nguy hiểm&#34;</a>
+  </h4>
+<p class="orig" lang="en">States sue AI giants to halt ‘ultrahazardous’ AI development</p>    <p class="summary">Bốn tiểu bang đang kiện một số công ty AI lớn nhất thế giới, bao gồm OpenAI, Anthropic, Google, Meta và SpaceX, trong nỗ lực ngăn chặn việc phát triển các mô hình AI ngày càng mạnh mẽ mà họ cho là gây ra mối đe dọa đối với an toàn công cộng. Vụ kiện, lần đầu tiên được tờ The New York Times đưa tin, diễn ra trong bối cảnh ngày càng gia tăng lo ngại rằng các công ty AI</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Four states are suing some of the world&#39;s biggest AI companies, including OpenAI, Anthropic, Google, Meta, and SpaceX, in an attempt to stop the development of increasingly powerful AI models that they say pose a threat to public safety. The lawsuit, first reported by The New York Times, comes amid mounting concerns that AI companies</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-a629fa486f" data-label="notable" data-cat="policy"
+         data-srcs="ars">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Ars Technica</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:15:53+00:00">19:15 16/12</time>
+  </div>
+  <h4>
+    <a href="https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/" target="_blank" rel="noopener noreferrer">ChatGPT đã giúp một người đàn ông đấu tranh với Airbnb. Nhưng việc sử dụng AI có thể khiến ông phải trả giá.</a>
+  </h4>
+<p class="orig" lang="en">ChatGPT helped a man fight Airbnb. But his use of AI could cost him.</p>    <p class="summary">Người đàn ông ở Kansas đang kiện Airbnb phải đối mặt với các lệnh trừng phạt vì sử dụng AI.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Kansas man fighting Airbnb faces sanctions over his AI use.</p></details>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-business" data-group="business">
+  <h2>Kinh doanh &amp; ngành</h2>
+<article class="story" id="s-c8e5bc1811" data-label="notable" data-cat="business"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T18:00:00+00:00">01:00 17/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/" target="_blank" rel="noopener noreferrer">Cognition mua lại Zellic, thương vụ mua lại công ty an ninh mạng thứ hai trong vòng vài tháng</a>
+  </h4>
+<p class="orig" lang="en">Cognition acquires Zellic, its second cyber acquisition in as many months</p>    <p class="summary">Nhà phát triển công cụ lập trình AI agent Devin đã mua lại một công ty khởi nghiệp khác trong quá trình xây dựng các sản phẩm an ninh mạng của mình.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">The maker of the AI coding agent Devin has acquired another startup as it builds out its cybersecurity offerings.</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-07a97e6e0c" data-label="notable" data-cat="business"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T15:54:58+00:00">22:54 16/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/" target="_blank" rel="noopener noreferrer">Giá trị định giá của Ramp tăng gần gấp đôi trong 6 tháng với khoản huy động vốn 3 tỷ USD</a>
+  </h4>
+<p class="orig" lang="en">Ramp’s valuation nearly doubles in 6 months with $3B raise</p>    <p class="summary">Ramp đang huy động 3 tỷ USD với mức định giá 78 tỷ USD, đây là đợt huy động vốn thứ ba của công ty trong năm nay, nhằm mở rộng nền tảng hoạt động tài chính và bộ công cụ AI đang phát triển của công ty.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">Ramp is raising $3 billion at a $78 billion valuation, its third fundraise this year, to expand its financial operations platform and growing suite of AI tools.</p></details>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-vietnam" data-group="vietnam">
+  <h2>Việt Nam</h2>
+<article class="story" id="s-80c9b4cf68" data-label="notable" data-cat="vietnam"
+         data-srcs="vnexpress-sohoa">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>VnExpress Số hóa</span>
+    <span>·</span>
+    <time datetime="2026-12-16T07:09:30+00:00">14:09 16/12</time>
+  </div>
+  <h4>
+    <a href="https://vnexpress.net/viettel-lam-mo-hinh-ai-hieu-sau-tieng-viet-5156715.html" target="_blank" rel="noopener noreferrer">Viettel làm mô hình AI hiểu sâu tiếng Việt</a>
+  </h4>
+    <p class="summary">Viettel phát triển mô hình ngôn ngữ lớn VAI-1.3, được huấn luyện với hơn 80 tỷ token tiếng Việt và có một số điểm làm tốt hơn DeepSeek.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-cd88e12292" data-label="notable" data-cat="vietnam"
+         data-srcs="vnexpress-sohoa">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>VnExpress Số hóa</span>
+    <span>·</span>
+    <time datetime="2026-12-16T00:00:00+00:00">07:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://vnexpress.net/giam-doc-viber-chung-toi-khong-doc-tin-nhan-nguoi-dung-5156050.html" target="_blank" rel="noopener noreferrer">Giám đốc Viber: &#39;Chúng tôi không đọc tin nhắn người dùng&#39;</a>
+  </h4>
+    <p class="summary">David Tse, Giám đốc cấp cao của Rakuten Viber, cho biết nền tảng không đọc nội dung tin nhắn của người dùng và không khai thác dữ liệu hội thoại để phát triển AI.</p>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-other" data-group="other">
+  <h2>Tin khác</h2>
+<article class="story" id="s-b2d0e62c15" data-label="notable" data-cat="other"
+         data-srcs="mit-tr-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>MIT Technology Review – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T13:30:00+00:00">20:30 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/" target="_blank" rel="noopener noreferrer">Hiện đại hóa cơ sở hạ tầng doanh nghiệp cho AI</a>
+  </h4>
+<p class="orig" lang="en">Modernizing enterprise infrastructure for AI</p>    <p class="summary">Trong 15 năm, ưu tiên đám mây là phương pháp tiếp cận phổ biến đối với CNTT doanh nghiệp. Giả định là các khối lượng công việc mới thuộc về đám mây, trừ khi có một ngoại lệ thuyết phục. Nhưng ngày nay, các lãnh đạo CNTT đang đánh giá lại chiến lược đó, với nhiều người tìm cách giữ các hệ thống quan trọng then chốt của doanh nghiệp ở gần trụ sở hơn. Gartner đã gọi điện toán lai là xu hướng hàng đầu đang định hình lại…</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders are reassessing that strategy, with many seeking to keep key business-critical systems closer to home. Gartner has named hybrid computing the top trend reshaping…</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-9c6fc1342b" data-label="notable" data-cat="other"
+         data-srcs="mit-tr-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>MIT Technology Review – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T13:00:00+00:00">20:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/" target="_blank" rel="noopener noreferrer">Biến bảo mật dữ liệu thành một lợi thế trong kỷ nguyên AI</a>
+  </h4>
+<p class="orig" lang="en">Making data security an advantage in the AI era</p>    <p class="summary">Từ việc đẩy nhanh phân tích đến đào tạo các mô hình có khả năng cao hơn, trí tuệ nhân tạo hứa hẹn sẽ giúp các doanh nghiệp khai thác giá trị mới từ dữ liệu của họ. Nhưng khi các tổ chức tìm cách mở rộng việc sử dụng AI song song với các quy định về mật mã hậu lượng tử đang đến gần, họ phải đối mặt với một thách thức cơ bản về cách làm cho nhiều dữ liệu hơn có thể truy cập được mà không làm tăng nguy cơ tiết lộ thông tin nhạy cảm.…</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI alongside looming post-quantum cryptography mandates, they face a fundamental challenge in how to make more data accessible without increasing the risk of exposing sensitive information.…</p></details>
+<p class="kw"><span>AI</span><span>artificial intelligence</span></p></article><article class="story" id="s-ec96568345" data-label="notable" data-cat="other"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-16T11:02:32+00:00">18:02 16/12</time>
+<span>· HN 564 điểm</span>  </div>
+  <h4>
+    <a href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/" target="_blank" rel="noopener noreferrer">10 năm sau khi &#34;ngừng đào tạo bác sĩ X quang&#34;, AI thất bại trong 81-93% báo cáo CT đầy đủ</a>
+  </h4>
+<p class="orig" lang="en">10 years after &#34;stop training radiologists&#34;, AI fails 81-93% of full CT reports</p><p class="kw"><span>AI</span></p></article><article class="story" id="s-6e041aacb5" data-label="notable" data-cat="other"
+         data-srcs="techcrunch-ai bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-15T23:48:41+00:00">06:48 16/12</time>
+<span>· 2 nguồn</span>  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/" target="_blank" rel="noopener noreferrer">Allstate cuối cùng đã thừa nhận sự cố ngừng hoạt động công nghệ quy mô lớn là do các cuộc tấn công mạng do AI điều khiển gây ra</a>
+  </h4>
+<p class="orig" lang="en">Allstate finally admits massive tech outage was caused by AI-driven cyberattacks</p>    <p class="summary">Tập đoàn bảo hiểm khổng lồ này cho biết họ vẫn đang điều tra phạm vi và tác động của sự cố, nhưng khẳng định rằng họ không cho rằng sự cố này sẽ gây ra tác động tài chính đáng kể.</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">The insurance giant says it&#39;s still investigating the scope and impact of the incident but insists that it doesn&#39;t expect a material financial impact.</p></details>
+  <p class="also">Cùng đưa tin:
+<a href="https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/" target="_blank" rel="noopener noreferrer" title="Allstate blames service disruptions on AI-driven cyberattacks">BleepingComputer</a>  </p>
+<p class="kw"><span>AI</span><span>artificial intelligence</span></p></article><article class="story" id="s-c4a0bb4648" data-label="notable" data-cat="other"
+         data-srcs="mit-tr-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>MIT Technology Review – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T14:00:00+00:00">21:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/" target="_blank" rel="noopener noreferrer">Bot đã chiếm lĩnh internet. Dữ liệu xác nhận điều đó</a>
+  </h4>
+<p class="orig" lang="en">Bots have taken over the internet. The data confirms it</p>    <p class="summary">Internet chưa bao giờ nhộn nhịp đến thế, nhưng đồng thời, người ta lại cảm thấy vô cùng cô đơn trên đó. Điều đó có thể là do hiện nay, lần đầu tiên, số lượng bot đã vượt quá số lượng con người. Đó là phát hiện chính trong báo cáo thường niên mới nhất do công ty internet toàn cầu Cloudflare tổng hợp, có thể xem như một bản Spotify Wrapped cho toàn thế giới…</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time. That’s the headline finding from the latest yearly review pulled together by the global internet company Cloudflare, a kind of Spotify Wrapped for the entire world’s…</p></details>
+</article><article class="story" id="s-6ed63faabc" data-label="notable" data-cat="other"
+         data-srcs="verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T13:00:00+00:00">20:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on" target="_blank" rel="noopener noreferrer">Skydive của ChatGPT là một viễn cảnh đầy táo bạo về tương lai của máy tính AI</a>
+  </h4>
+<p class="orig" lang="en">ChatGPT’s Skydive is a wild vision of the AI computer future</p>    <p class="summary">Tôi thường không thích nói chuyện với công nghệ khi có một giải pháp thay thế hợp lý. Nhưng sau khi sử dụng chế độ điều khiển bằng giọng nói Skydive của ChatGPT một thời gian, tôi đang hoàn toàn suy nghĩ lại về quan điểm đó. Nó hoạt động nhanh chóng và hiệu quả đến mức gần như đáng kinh ngạc - và điều tuyệt vời nhất là nó là một trợ lý thầm lặng. Skydive là một phần của ứng dụng dành cho máy tính để bàn của ChatGPT và nó</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">I&#39;m usually averse to talking to technology when a reasonable alternative exists. But having used ChatGPT&#39;s Skydive voice control mode for a bit, I&#39;m completely rethinking that stance. It&#39;s quick and almost eerie how good it is - and best of all, it&#39;s a silent partner. Skydive is part of ChatGPT&#39;s desktop app, and it&#39;s</p></details>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-0b0b01e139" data-label="notable" data-cat="other"
+         data-srcs="verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-16T12:00:00+00:00">19:00 16/12</time>
+  </div>
+  <h4>
+    <a href="https://www.theverge.com/report/1054844/agentic-shopping-bots-blockers-capitalism" target="_blank" rel="noopener noreferrer">Mua sắm bằng AI có nhiều lỗi, lộn xộn và có thể rất tốt cho doanh nghiệp</a>
+  </h4>
+<p class="orig" lang="en">AI shopping is glitchy, messy, and maybe great for business</p>    <p class="summary">Tinh thần kinh doanh đã bừng bừng sức sống vào tháng 9 năm 1916 tại một cửa hàng tạp hóa mới ở Memphis, Tennessee. Tại đó, khi cửa hàng Piggly Wiggly đầu tiên khai trương, một cách thức mua sắm mới lạ đã được giới thiệu: Khách hàng đi dọc các lối đi, xem xét các mặt hàng của cửa hàng, rồi tự chọn và lấy các mặt hàng tạp hóa cho mình. Trước đó, việc mua sắm tạp hóa được thực hiện như sau:</p>
+    <details><summary>Xem bản gốc</summary><p lang="en">The spirit of enterprise was alive and well in September 1916 at a new grocery store in Memphis, Tennessee. There, at the opening of the first Piggly Wiggly, a novel way to shop was introduced: Customers walked the aisles, inspected the store&#39;s offerings, and selected and grabbed their own groceries. Until then, grocery shopping as</p></details>
+<p class="kw"><span>AI</span></p></article></section>
+</main>
+<footer>
+<div class="pager">
+  <span><a href="../2026/2026-12-16.html">← 16/12/2026</a></span>
+  <span></span>
+</div>
+<h2>Tình trạng nguồn</h2>
+<div class="table-scroll">
+<table class="status">
+  <thead><tr><th>Nguồn</th><th>Trạng thái</th><th class="n">Số bài</th><th>Ghi chú</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">661</td>
+      <td>bỏ 344 mục cập nhật bài cũ</td>
+    </tr>
+    <tr>
+      <td>Hugging Face Daily Papers</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">107</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Nature Machine Intelligence</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">8</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Communications of the ACM</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">50</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Quanta Magazine – Computer Science</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">5</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>MIT News – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">50</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Berkeley AI Research (BAIR)</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Stanford HAI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">1</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Google DeepMind</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Google Research</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>OpenAI News</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">1472</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Anthropic News</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">2</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Meta AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">9</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Microsoft Research</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Apple Machine Learning Research</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Hugging Face Blog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">941</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>NVIDIA Technical Blog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>MIT Technology Review – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>IEEE Spectrum – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Ars Technica</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">20</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>The Verge – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Wired – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>TechCrunch – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">20</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>GitHub Blog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>CISA – Known Exploited Vulnerabilities</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">24</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Krebs on Security</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>BleepingComputer</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">15</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Simon Willison’s Weblog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Import AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td>dùng địa chỉ dự phòng (địa chỉ chính: HTTP 403)</td>
+    </tr>
+    <tr>
+      <td>Hacker News</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">46</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>VnExpress Số hóa</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">60</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Dịch: Claude 0 · Google 0 · MyMemory 84 · dùng lại bản dịch cũ 0 · chưa dịch 0.</p>
+<p>Tạo lúc 12:59 17/12.</p>
+<p>Tạo tự động bởi <a href="https://github.com/tuankchls-blip/Tuan">ai-daily-digest</a>. Tin được tóm lược từ nguồn gốc; bấm tiêu đề để đọc bài đầy đủ.</p>
+</footer>
+</div>
+<script>
+// Bộ lọc nhanh theo nhãn, mục, nguồn. Không có JavaScript thì mọi tin vẫn hiện.
+(function () {
+  var state = { label: "all", cat: "all", src: "all" };
+  function update() {
+    var stories = document.querySelectorAll(".story[data-label]");
+    var shown = 0;
+    stories.forEach(function (el) {
+      var ok = (state.label === "all" || el.dataset.label === state.label) &&
+               (state.cat === "all" || el.dataset.cat === state.cat) &&
+               (state.src === "all" || (" " + el.dataset.srcs + " ").indexOf(" " + state.src + " ") >= 0);
+      el.hidden = !ok; if (ok) shown++;
+    });
+    document.querySelectorAll("section[data-group]").forEach(function (sec) {
+      sec.hidden = !sec.querySelector(".story:not([hidden])");
+    });
+    var c = document.getElementById("filter-count");
+    if (c) c.textContent = "Đang hiện " + shown + "/" + stories.length + " tin";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var bar = document.getElementById("filters");
+    if (!bar) return;
+    bar.hidden = false;
+    bar.querySelectorAll("[data-label-btn]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.label = b.dataset.labelBtn;
+        bar.querySelectorAll("[data-label-btn]").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        update();
+      });
+    });
+    document.getElementById("f-cat").addEventListener("change", function (e) { state.cat = e.target.value; update(); });
+    document.getElementById("f-src").addEventListener("change", function (e) { state.src = e.target.value; update(); });
+    update();
+  });
+})();</script>
+</body>
+</html>
