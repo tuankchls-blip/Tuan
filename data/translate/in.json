@@ -1,337 +1,367 @@
 [
   {
-    "id": "72262e66d48bd5f4b8710309e4b9e0bec43465e7",
-    "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
-    "summary": "AI assistants often produce on-topic responses packed with content outside a user's immediate attention, forcing users to sift for what matters. This attention misalignment creates substantial communication friction and collaborative cost. To study this problem, we formulate the User Attention Prediction task and construct a 40,375-turn real-world benchmark, testing whether models can anticipate user focus against the explicit focus in each follow-up reply. This focus falls before the end of the reply in nearly half of all turns, concentrating interaction friction while new post-focus content sees under 1% proactive uptake. Controlled multi-turn experiments further show that limiting per-turn reception degrades task success and can collapse collaboration, whereas front-loading precisely predicted focus without altering reply text cuts dialogue turns and restores completion. Yet current methods struggle to predict user focus accurately. All evaluated LLMs score below 46% in top-1 hit rate on such mid-response turns, where accuracy does not reliably scale with general capability. User profiling, long-term memory, and personal agent frameworks likewise yield limited gains. Supervised…"
+    "id": "b4321170094c0822ad75d6363530e5c8c313d941",
+    "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+    "summary": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. Consequently, the ability of current embodied policies to collaborate with humans in practice remains unclear. We introduce COOK-E (COllaborative Open Kitchen-Evaluation), an HRC benchmark comprising five long-horizon kitchen tasks designed to capture the diverse challenges of real-world collaboration, including sequential and parallel collaboration, fine-grained manipulation, time-dependent constraints, and shared-resource constraints. We develop an adaptive human partner that integrates a vision-language model (VLM) with a custom-built state engine to facilitate dynamic collaboration. Evaluations of frontier generalist embodied agents, including GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5, and Claude Fable 5.2, as well as vision-language-action (VLA) models, show that, on average, human-robot teams perform…"
   },
   {
-    "id": "3144ce15aaceaf0f45cf5d2faac01b36c9ffc0e5",
-    "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-    "summary": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requires an effective interface for coordinating execution, feedback, and recovery. We introduce PLAMI, an agentic framework that PLAns, Monitors, and Intervenes with a frozen VLA policy. It delegates subtasks to the policy and constructs structured execution reports and compact visual summaries to assess progress and diagnose failures. When execution fails, the agent decides whether to retry the policy or make targeted corrections through direct control. This enables our approach to exploit efficient learned motor skills while selectively engaging more costly agent-driven manipulation. All decisions rely solely on robot-accessible information, without privileged environment state or task success signals. We evaluate PLAMI on RoboCasa365, RoboVoLo, and a real UR5 robot. Our approach achieves state-of-the-art performance, with particularly strong gains on long-horizon tasks…"
+    "id": "2c6e940355758f3e58dd956e9d26c3cfa5c5c6d6",
+    "title": "PEAR-Go: Learning to Use Robots Efficiently",
+    "summary": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitations of the binary reward. It cannot separate failures that nearly succeed from those that make no progress. Nor can it separate successes with brief reasoning from those with long reasoning. To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs. Specifically, Atomic-Task Training addresses the first limitation by splitting demonstrations into short and verifiable tasks. The Thinking Allowance Reward addresses the second by discounting a success only for thinking beyond a per-turn allowance. At inference, we propose Action-aware Context Dropping to keep the context short by removing the reasoning and images of finished subtasks. On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to…"
   },
   {
-    "id": "57fa64c29c2fe83e3f896df6c4df5e5dbf0f8758",
-    "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
-    "summary": "We introduce PixVerse-Omni, to the best of our knowledge, the world's first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and editing from text, images, and multimodal references without task- or modality-based routing to separate specialist models. PixVerse Omni-One, our multimodal architecture, runs on the OmniCore computational engine. For spatiotemporal contexts exceeding one million tokens, Flow-Adaptive Sparse Attention controls which tokens exchange information, while Pix-MoE selects experts for each visual token. A dual-branch design preserves local detail and global coherence at up to 99% video attention sparsity. Progressive multimodal training improves compositional control, perceptual fidelity, and preference alignment. A co-designed inference stack integrates hardware-native sparse kernels, statistically calibrated NVFP4 expert execution, and overlapped sequence parallelism, reducing serving compute cost by approximately 60% relative to the full-precision baseline while maintaining audiovisual quality. PixVerse-Omni supports up to 40 shots with sub-second temporal control and accepts up to 30 images, 5 video…"
+    "id": "4a61230312307bda3574135338d23f6b070f4443",
+    "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+    "summary": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard…"
   },
   {
-    "id": "3ef6ee814e1a5ff6421fe5109d24a937544a4fcb",
-    "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
-    "summary": "In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in, (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction, (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed, and (4) in our main comparison on seven RoboMME tasks, training VLAs on full outputs from 9B and 27B planners improves success by 15 to 35 points over…"
+    "id": "14edffff12efe3d055092390bfa59f8f6cbadad7",
+    "title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction",
+    "summary": "In face-to-face conversation, unspoken meaning often surfaces through fleeting nonverbal shifts: brief visual or vocal departures from personal baselines in dyadic context. Prior paradigms treat behavior as fixed-label clip classification or generic video QA, missing dyadic interaction. We introduce Agentic Behavioral Perception, framing behavioral observation as active, context-grounded investigation over full dyadic streams. We build DyadKit, a multimodal extraction and query engine for dyadic video, and SubtleLens, a controlled testbed for harness evolution. Across cost-efficient frontier LLMs on held-out dialogues, our study reveals consistent patterns. Unguided agents agree far more with peers than with humans, missing most human shifts. Exposing all multimodal signals without guidance fails to lift attribution over video alone, while motion cues alone still keep most video timing recall. Under controlled evolution, an editor co-evolves concise guidelines and Python tools lifting both discovery and attribution. Frozen harnesses evolved on a single base model transfer zero-shot across held-out families, lifting third-person shifts and hidden private self-reports alike. Evolved…"
   },
   {
-    "id": "09d1b085e5eccc17fbb7674811fcb7ad33a56fa0",
-    "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
-    "summary": "As Embodied AI advances in perception, prediction, and control, safety evaluation becomes increasingly critical before real-world deployment. Yet existing safety evaluations primarily emphasize machine-centric safety, which focuses on robotic motion and physical constraints while overlooking that physical compliance does not guarantee real-world harmlessness and that safety depends on both the task and the environment. To address these limitations, we advocate an extension toward human-centric safety, which focuses on whether robotic behaviors cause real-world harm to humans and other stakeholders. Building on this, we propose Embodied-SafeWorld, a comprehensive benchmark for human-centric safety in embodied AI. Embodied-SafeWorld first introduces a hazardous world generation pipeline that derives hazard mechanisms from broad safety concepts and leverages them to synthesize diverse hazardous scenarios. Based on this, we construct ESW-Vista for behavior generation and ESW-Arena for simulated execution, comprising 21.6K pairs of hazardous and safe tasks across 9 risk categories and 6 task dimensions. A dynamic self-evolving red teaming module further explores model-specific…"
+    "id": "57107b47d8a24311af9039edad23f4d8e759bf62",
+    "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
+    "summary": "Answering spatial questions from monocular video requires inferring 3D relationships from a sequence of partial 2D views. The evidence for a question is scattered across time and viewpoints, so a model must identify the relevant observations and relate them in a common reference frame. Processing the entire video to gather this evidence consumes a large token budget, even though many frames add little new spatial information. We propose SceneCompiler, a training-free framework that answers spatial questions by building only the part of the scene that a question needs. Given a question, SceneCompiler selects a few frames that capture the relevant objects and their surroundings, compiles them into a simplified executable 3D scene, and renders the scene from viewpoints that expose the queried spatial relationships to a vision-language model (VLM). Across GPT, Gemini, and Qwen backbones on ReVSI and MMSI-Video-Bench, SceneCompiler achieves higher accuracy than direct video QA at roughly one third of its end-to-end inference cost. It also matches or exceeds the accuracy of the strongest training-free methods evaluated, at a fraction of their cost."
   },
   {
-    "id": "e18d50b4bca9deb7e920abe53b47f9437c48a19b",
-    "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
-    "summary": "Streaming video understanding (SVU) requires multimodal large language models (MLLMs) to answer queries over an unbounded video stream under a fixed memory budget. While most methods rely on compressing and retrieving historical information, a simple baseline using only recent frames can match these complex memory systems, questioning the effectiveness of historical memory. We revisit this issue and uncover an intrinsic conflict between past and present: retaining visual history improves long-term recall but interferes with real-time perception. Through systematic analysis, we find that compact clip captions effectively distill past event semantics without diluting attention, while raw recent frames preserve fine-grained visual cues for present perception. Such complementary input representations naturally provide two orthogonal sources of privileged information for self-improvement. To harmonize past and present, we introduce StreamDuo, a complementary on-policy self-distillation framework for streaming video understanding. Specifically, StreamDuo constructs two views of privileged information: a History teacher conditioned on compact semantic captions for explicit past recall…"
+    "id": "a6d660b2d0243940e4778461212143431905c025",
+    "title": "Can Text-LLMs Directly Read and Write Audio? A Cross-Domain Auditory Check-up for Frontier Models",
+    "summary": "Frontier large language models (LLMs) possess rich acoustic knowledge, yet can they truly read and write sound? We introduce AudioGram, a benchmark with 618 cases across 12 tasks in speech, general audio, and music. Through a unified text-only interface, LLMs read spectrograms and write executable programs to synthesize sound without additional training or specialized audio models at inference time. Our automated evaluation uses human-verified annotations for understanding and combines specialist audio evaluators with rubric-based judging to separately assess perceptual quality and instruction adherence. Among 23 frontier LLMs, GPT~6.3 Astra leads in both generation and understanding. We observe domain-dependent asymmetries in reading and writing sound. The vast majority of models perform better at speech synthesis than at speech transcription, while the opposite trend emerges in music. These asymmetries reveal a broader capability gap: LLMs exhibit promising acoustic modeling abilities yet struggle to recover semantic content. Further experiments reveal that specialized renderers improve acoustic quality but can compromise content fidelity. Surprisingly, higher-resolution…"
   },
   {
-    "id": "e7565dd661c43391f1a374ddea74576096e74009",
-    "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
-    "summary": "Frontier AI agents now excel in competition math, coding, and static visual reasoning. However, on the simplest physical interactions humans master in early childhood, they still struggle dramatically. Existing benchmarks either test passive perception without manipulation or entangle basic actions with domain knowledge, long-horizon planning, and robot embodiments, leaving basic action abilities largely undiagnosed. Grounded in early-childhood play, we separate Information Use -- recognizing visible properties (L1: Perception) and executing precise movements (L2: Control) -- from Information Acquisition -- uncovering hidden states (L3: Exploration) and inferring reusable rules from feedback (L4: Induction). We operationalize this taxonomy in Toy Challenge, 107 interactive tasks derived from real children's toys under pure visual feedback with zero textual state or reward hints. Evaluating 10 frontier models across 22 reasoning configurations initially looks strong on static cues, yet collapses once active discovery is required: even GPT-6.2 Astra drops from 100.0% on L1 to 60.5% on L4, while six of ten models score below 15% on L4. Moreover, scaling test-time reasoning improves…"
+    "id": "57dcfc464d2760de7749b4bba8cd2cca578f4b71",
+    "title": "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring",
+    "summary": "In open-ended bioinformatics research, several analyses can support defensible conclusions. Evaluating an autonomous agent therefore requires assessing how it justifies its claims, even when no single reference answer exists. We introduce Codar-Bio-Bench, a benchmark of 20 studies on public datasets (0.39 MB-16.4 GB). Agents choose and execute an analysis in a sandbox, then submit a report, figures, and source tables. A multimodal judge assesses the research and checks plots against their sources. Code aggregates grades across 347 research criteria and 62 figure units, applies error caps, and verifies quotations from execution logs. We report process scores and resource use separately. Across 15 configurations (300 runs), the spread in mean scores is 34.61 points for eight agents on DeepSeek-V4.1-Flash-1017 (44.70-79.32) and 34.68 for eight models in Codar (57.09-91.76), using unrounded means. Of 160 runs in the model comparison, 120 score at least 70, but only 95 also meet the validation requirements for a strict pass. Across agents, reproducibility trails question framing by 46.9 percentage points on average, and figure legibility trails chart selection by 29.4 percentage…"
   },
   {
-    "id": "70025ebda476f2c9d2d1f0f1755fb27631307034",
-    "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
-    "summary": "We introduce Apriel Agent Preview, an open-weight enterprise agent post-trained from google/gemma4-26B-A4B-it. Our post-training recipe strengthens enterprise performance on a modest compute budget (approximately 12,500 GPU-hours) while retaining the base model's broader capabilities. Our approach focuses on choosing the right tasks and maximizing their supervision signal. We use AutoSynthData, an agentic task generation pipeline that creates verifiable problems targeting specific capability gaps, prioritizing tasks with controlled difficulty to maximize the learnable signals. Using tasks with different difficulties, we stage training so that harder and more specialized tasks build on a shared foundation. Distillation and merging then combine specialist improvements into one model. Apriel Agent outperforms Gemma on single- and cross-application workflows, policy-governed customer service, knowledge-grounded technical support, and spreadsheet analysis. Across workflow automation, enterprise operations, and customer service benchmarks, it surpasses both a peer-sized and a much larger Western open-weight model while retaining Gemma's broader capabilities on control evaluations. We…"
+    "id": "bcb987b21cf3df3a9c846363e9ad9e6bbc9d332a",
+    "title": "DashWorld: Benchmarking Visual World Modeling on Dashboards",
+    "summary": "Interactive dashboards are critical for data analysis in healthcare, business, and other domains. To collaborate effectively in this setting, however, an AI model must do more than understand what a dashboard currently shows: it must predict the visual consequences of an interaction, such as filtering, selection, or navigation, before observing its outcome. In essence, it needs a reliable world model of the dashboard, allowing it to plan and evaluate candidate interactions without executing them. Yet whether recent vision-language models (VLMs) and instruction-based image editing (IIE) models can serve as such world models remains largely unexplored. To investigate this capability, we introduce DashWorld, a benchmark comprising 188 real-world dashboards across six categories and 12 languages. DashWorld includes five complementary tasks that require models to select, generate, or describe either the outcome of an interaction or the action behind an observed transition. Experiments on open- and closed-source VLMs and IIE models indicate that recognizing the outcome of an interaction is far easier than predicting it and establish DashWorld as a benchmark for advancing interactive…"
   },
   {
-    "id": "34647a141410c73199d6f6e0510123eafca68565",
-    "title": "Encouraging Autonomy In AI Agents",
-    "summary": "Kate Liapun suggests approval checkpoints create practical, complete results in fewer turns."
+    "id": "8f25d47ed789f1cd706c255ac2f74c6bf4fea659",
+    "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+    "summary": "Reinforcement learning (RL) offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensional space across denoising steps, action chunks, and task episodes, making useful behavioral variations difficult to discover. Guided by an inference-time study of pretrained policies, we propose PACE-GRPO (Persistent Action perturbations for Concentrated Exploration), a GRPO-based framework that structures exploration along three dimensions. Output-space perturbation injects noise into the final action output while keeping denoising deterministic. Temporally coherent perturbation applies one action offset to all the actions of a chunk and carries it over to the following chunks. Windowed exploration confines perturbations to a short interval within each episode. We evaluate PACE-GRPO with both a world action model and a vision-language-action model. It outperforms state-of-the-art methods across three simulation benchmarks (RoboCasa, LIBERO-Plus, and DexSuite) and on a real robot, with evaluations spanning grippers and dexterous hands. Ablations show contributions from each exploration component. Compared…"
   },
   {
-    "id": "5f9eac6d621aeefbfad27042b486dbfe325eaf15",
-    "title": "CVE-2026-151754: Barracuda Email Security Gateway OS Command Injection Vulnerability",
-    "summary": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance."
+    "id": "3be2180dd5b4d5495ec5f0aaa19224721e8c60b5",
+    "title": "Code Smells and Verification Gaps",
+    "summary": "Code produced by LLMs often includes hard-to-pinpoint flaws that can become long-term maintenance headaches, according to one study."
   },
   {
-    "id": "b31336a0b80f216b79c679c3d80273ff904c8469",
-    "title": "CVE-2026-154269: Drupal Core Missing Authorization Vulnerability",
-    "summary": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted."
-  },
-  {
-    "id": "549ea2e5d4c9fd717e7e72eaf15f5ccc4aa610da",
-    "title": "CVE-2026-133146: Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
-    "summary": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps."
-  },
-  {
-    "id": "4f53b7c642df2c033cdf9eba38c9d2957bf11d94",
-    "title": "To adapt an AI model to a small device, keep its training notes concise",
-    "summary": "AI models tend to write out all their calculations during training, but a new method helps them summarize those calculations, saving memory on hardware with limited computing power."
-  },
-  {
-    "id": "b49d1c1680d9ee9f22dbe30cef618a1c9c3c9d09",
-    "title": "The AI Deskilling Paradox",
-    "summary": "Gains from AI may lessen the value of individual expertise and erode the capacity of organizations—while keeping newcomers from developing expertise."
-  },
-  {
-    "id": "7379159793efdd5e636919084ef9743f2d8035a1",
-    "title": "Global post-election report",
-    "summary": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems."
-  },
-  {
-    "id": "0c76e263238ace1d53db083494b150b64ebbfe8d",
-    "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
-    "summary": "Mixture-of-Experts (MoE) models are increasingly deployed alongside Speculative Decoding (SD) to accelerate inference, but combining the two is challenging. SD improves the inference speed of dense models by verifying groups of tokens in parallel. However, the inference speedup for SD with MoEs depends heavily on the number of tokens being verified. Using more verification tokens results in more experts being transferred from DRAM to the Neural Processing Unit (NPU), which increases the memory transfer cost. This negatively impacts model runtime, as memory transfer is typically the bottleneck…"
-  },
-  {
-    "id": "2521eacaea280db2affc7cc59f5aa493ca4387da",
-    "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+    "id": "7a27617dbd7c530d06cc9d4d97aecc4728af0242",
+    "title": "When ai agents fail sentry gets them back on track",
     "summary": ""
   },
   {
-    "id": "44ea3701316ea79b5cb2f9d7e85e1102b62d5cb4",
-    "title": "Most americans who use ai chatbots say theyre benefiting",
+    "id": "cd6ee4f63cb4a1459cf2a40cce02ae7fe86aff7d",
+    "title": "CVE-2026-152070: Acronis Backup Improper Authorization Vulnerability",
+    "summary": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation."
+  },
+  {
+    "id": "79661c01de9464c0f6ed4d8e31d6921f44adfe5e",
+    "title": "CVE-2026-152079: Acronis Backup OS Command Injection Vulnerability",
+    "summary": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation."
+  },
+  {
+    "id": "a228ddf7f38658b544ab3757832dd50f6b928f6c",
+    "title": "CVE-2026-146888: Mitel MiCollab OS Command Injection Vulnerability",
+    "summary": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input."
+  },
+  {
+    "id": "a2c40dd824dcfd667cf45d08fa753e4de004fb18",
+    "title": "CVE-2026-146879: Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+    "summary": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata."
+  },
+  {
+    "id": "4c6312377439fb9dafb6505d0e2a2bf8cddb350f",
+    "title": "CVE-2026-146868: Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+    "summary": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services."
+  },
+  {
+    "id": "c07c7ad7a3f6c6bbf67d5add235a931a1b764b57",
+    "title": "CVE-2026-155117: Mitel MiCollab Untrusted Search Path Vulnerability",
+    "summary": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files."
+  },
+  {
+    "id": "815de9216eea61642776174fb372e65c72ed9ec5",
+    "title": "CVE-2026-155111: Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+    "summary": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services."
+  },
+  {
+    "id": "3aeade938fbaf241e01abdb78a72c496f2c8f83a",
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time."
+  },
+  {
+    "id": "2bce7c1a02278a90fd0955c267243b63dea956f9",
+    "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
     "summary": ""
   },
   {
-    "id": "826ff95d406e8277cea6c78a69b499fe85116cf3",
-    "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+    "id": "df62dd961a9b7dd17bac49e46a0de16161184074",
+    "title": "Sorting Through the Economics of Generative AI",
+    "summary": "Considerimg computing costs."
+  },
+  {
+    "id": "8f6c1dc47e7fdc26807130812990c4053b17700c",
+    "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+    "summary": "Health & Bioscience"
+  },
+  {
+    "id": "7937d54a3be5daec3de13cfff543576a1791928e",
+    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them."
+  },
+  {
+    "id": "e86c773126ef292af9428f79143c171dee444f14",
+    "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+    "summary": "Domain-specific workflows need decisions that reflect their own categories and criteria. Financial news, for example, can describe an earnings surprise, a..."
+  },
+  {
+    "id": "82e2ef08ecd121b59057ba02ba7c8e9b22abe595",
+    "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+    "summary": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems."
+  },
+  {
+    "id": "d89c0cd582d77935a1811798049babc5e338cea2",
+    "title": "From better models to faster inference with Etched",
+    "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling."
+  },
+  {
+    "id": "ac47286da14e469afc479fd47daaf9223961d053",
+    "title": "What will happen in ai in 2027 eight predictions from stanford hai experts",
     "summary": ""
   },
   {
-    "id": "f4110be563fa6a85d35a0073c3dc7bb10cd3e9b2",
-    "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+    "id": "d78bbcf7d262fa9ba6386d3cea9805078437c5a5",
+    "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+    "summary": "Machine Intelligence"
+  },
+  {
+    "id": "31f53144efefb1cc94b996eb08d3e865ba53f29f",
+    "title": "Mathematical proof discovery with Gemini",
+    "summary": "Algorithms & Theory"
+  },
+  {
+    "id": "af323dc25f6d5cec32ec68969d4f602dc4e2d1fa",
+    "title": "What Will Come Last, Math or Computing?",
     "summary": ""
   },
   {
-    "id": "958c7b86195caab73d730866488fffc72ff85088",
-    "title": "The First Time Software Engineering Might Shrink",
-    "summary": "Will current productivity spikes lead to the first contraction in the history of the software engineering profession?"
+    "id": "632eb9575a93c468f5b98fa136fca46ac7d3a3f8",
+    "title": "Concerto Biosciences is tapping into the power of microbial communities",
+    "summary": "The alumni-founded startup’s phone-sized chip has analyzed 75 million distinct combinations of microbes to help develop treatments and other products."
   },
   {
-    "id": "5a24afdabc98c83ae3174d62b65a560a2cfb669c",
-    "title": "A Framework for Anonymizing Unstructured Data",
-    "summary": "Anonymization of unstructured data is a hard problem for the industry to solve. At Meta, we’ve developed a set of data transformation techniques that reduce identifiability rates of unstructured text so that the possibility of re-identification, whether by an external intruder or through internal attempts to reverse the process, is very low. This blog post"
+    "id": "d7e1ba763c15f50e2e24fe5c0ae9290c412459e5",
+    "title": "How we built Intelligent UI in ChatGPT",
+    "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers."
   },
   {
-    "id": "00e6f8ce9d57842386b0f6a650e7bfa5f5fd639f",
-    "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
-    "summary": "Music search queries are often ambiguous: “red” could be a song, an album, or an artist, depending on the user’s intent. We present a relevance-gated personalization mechanism for Apple Music search. A lightweight user embedding, mean-pooled from the item embeddings in each user’s history, requires no separate user tower or additional training. A relevance-gated score combines user features with the base ranker and prevents filter bubbles. The personalization term pairs a discovery signal (taste similarity) with a historical-match signal (play-count affinity), and the mechanism degrades…"
+    "id": "d0c14dbf5a76a8492ecc510751bdeb6f4e9c8967",
+    "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+    "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%."
   },
   {
-    "id": "824bc9422260b81c3ebf7bfbefffb8c364b82747",
-    "title": "SmolSwarm: learning to collaborate through self-distillation",
+    "id": "73dd2a7b8870ab5889b15f600137bef6535e2cb3",
+    "title": "Market beyond your means",
+    "summary": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin."
+  },
+  {
+    "id": "d0dae09765d6dea1c20f0d5813eedf23354407f8",
+    "title": "Scaling Laws for Speech-Only Language Models",
+    "summary": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must jointly model multiple scales of abstraction, from local acoustics to global linguistic structure, it remains unclear how spoken LMs scale with compute or compare with text LMs. Following an IsoFLOP approach across over 50 model configurations trained from scratch on speech drawn from a 7M-hour corpus, we…"
+  },
+  {
+    "id": "97588228d67a0ab1d3d0857b57423240532160f6",
+    "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+    "summary": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages. We evaluate it on 15 public test benchmarks, plus five new Arabic, Russian and dysarthric ones. On the 15, AASIST4 reaches a pooled EER of 4.05%, four times lower than the best released detector scored on all of them (16.3%), and it is the best system on 16 of the 20 test sets. It stays below 1% EER on ten benchmarks, and even under strong noise and time stretching it is more accurate than any released system on clean audio. A study of more than 80 trained models explains why: the front-end matters most; training data, not architecture, accounts for the gap to released systems; augmentation is essential (without it, pooled EER rises by 59%); and KAN layers do not help at scale. Transfer experiments and failure analysis locate what remains hard: unseen generator families, adversarial filtering, unit selection and…"
+  },
+  {
+    "id": "331b4363070dbce31e753acc3c55f0cf268d0ab4",
+    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+    "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state…"
+  },
+  {
+    "id": "2e42b90dc685c398239a7396372444713cb76978",
+    "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+    "summary": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through…"
+  },
+  {
+    "id": "2ca744f51f82874ad08d393b6c52cb7efb4211f1",
+    "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+    "summary": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world. We present WorldAtlas, a unified benchmark with 5,000 core image-conditioned world specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos. A shared next-state protocol maps each specification to a model's native interface, records unsupported controls, and evaluates all outputs as videos, enabling capability-level comparison across paradigms. WorldAtlas measures generative quality, spatiotemporal consistency, physical plausibility, and controllability, with additional long-horizon revisitation tests for memory. We audit metrics for discriminative power, robustness, redundancy, and agreement with human judgments, and introduce complementary measures where existing metrics leave gaps. Across 44 models/variants…"
+  },
+  {
+    "id": "f30c569d122003fe0d4ccee4c389e1fc92ed9c13",
+    "title": "FEAL: The First Exam for Agentic Laboratories",
+    "summary": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked. To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely. We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories. Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help. Scientists who have run the experiments review how the instruments behave…"
+  },
+  {
+    "id": "af494d0c0b93d0dcd91ad95f3a9e1817122d91f1",
+    "title": "ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree",
+    "summary": "Recent agentic manipulation systems pair pretrained robot policies with vision-language models (VLMs) for high-level planning and failure recovery. However, even with accurate planning, execution remains bottlenecked by imprecise action proposals causing irreversible failures beyond post-hoc intervention. In this work, we propose ARISE (Action Rehearsal with Iterative Stage-wise Evolution), in which a VLM inspects each proposed tool-center-point (TCP) trajectory before execution. Using images and on-demand 3D point queries, the VLM assesses the trajectory's expected physical consequences and decides whether to execute it unchanged or revise it. To guide rehearsal, we organize natural-language instructions into a stage-structured skill tree that shares physical stage modules across tasks, specifying what to check, how to revise proposed motions, and when each stage is complete. ARISE automatically builds and evolves this tree from logged rollouts via offline recursive self-improvement (RSI), attributing failures to their causal stages, consolidating recurring corrections into shared modules, and selectively validating revisions before retaining them. After three RSI rounds, ARISE…"
+  },
+  {
+    "id": "1ac17e5a29e6c465d7b4c6763f7c9568dfc8c7f0",
+    "title": "Lies, damned lies, and AI benchmarks",
     "summary": ""
   },
   {
-    "id": "15d0c101d2fbf4d78b4ee8522dafb4e3308ae014",
-    "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
-    "summary": "World-action models (WAMs) couple future forecasting with robotic control, but their reliance on large video generators makes training costly and slows inference with iterative future synthesis. Our key insight is that the latent states that condition the generator of a video world model carry the motion priors it needs from the prompt, so a policy can exploit these states without generating videos. We therefore present Cosmos-Latent-Policy, an efficient two-stage framework that trains a lightweight latent gateway through the generator of the world model and learns to act through it, saving training resources while remaining competitive with WAMs. First, learnable queries with only about 1M parameters form the sole conditioning interface between the frozen vision-language reasoner and video generator of Cosmos3-Nano. Trained with the generator's native denoising objective on curated web, egocentric, and robot videos, this gateway matches the original model in video quality and caption following. Second, a lightweight action expert reads task semantics from the query states and spatial details from the visual states without attending to the text, and is midtrained across…"
+    "id": "22cc66b77374784b86f0b8a2e256cc838d9a7b43",
+    "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
+    "summary": "Inspired by the success of vision-language models (VLMs), vision-language-action models (VLAs) have been proposed to extend pretrained VLMs to embodied decision-making with action prediction heads by training on robot data. However, generalization remains a key challenge for VLAs, particularly under out-of-domain distribution shifts. Existing methods mainly exploit the inherited visual-language understanding ability of VLMs for object- or semantic-level generalization, but often struggle with action-related generalization, such as variations in robot initial states and camera views. We attribute this limitation to the representation gap between VLM pretraining and VLA requirements: VLMs learn object- and semantic-centric representations, while VLA tasks require action-aware representations that capture discriminative action-related information. To bridge this gap, we propose ActAlign, a method for learning action-aware representations without additional annotations. First, ActAlign leverages action embeddings as dense supervision to explicitly align VLM representations with action-aware structures through a decoder-based reconstruction objective. Second, it shares the action…"
   },
   {
-    "id": "852911b8efe345ba1859711865deaa7783c21389",
-    "title": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation",
-    "summary": "Adapting Video Large Language Models (VideoLLMs) to new domains and tasks requires large-scale training data comprising relevant videos and reliable annotations, yet manually constructing such data is labor-intensive and prohibitively expensive. Recent agentic pipelines automate video annotation using LLM-based agents, but typically rely on pre-collected video pools and fixed annotation policies for quality control rather than feedback from the target VideoLLM. To address these limitations, we propose VideoFoundry, a self-evolving agentic data engine that jointly automates video collection and annotation to construct domain-relevant training data for a target benchmark with minimal human intervention. VideoFoundry comprises a video collector that retrieves videos from YouTube using benchmark descriptions and a video annotator that generates annotations for the collected videos. The collector iteratively refines search queries based on verifier feedback, while the annotator refines annotation policies based on verifier assessments of the target VideoLLM's performance. Experiments with two backbone VideoLLMs on six benchmarks covering diverse domains, including robotics, medical…"
+    "id": "2d8626e9896437cfad8cdc68af90eea903941c49",
+    "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
+    "summary": "Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine's weights are older (weight lag) and its numerical kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by giving up exactness, while trainer-inference invariance (TII) keeps importance sampling (IS) exact by engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one loss term, a forward-KL penalty that keeps the learner close to the probabilities the engine recorded, whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove that, for bounded ratios, it bounds the variance of the importance weights, while the reward update of each token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts…"
   },
   {
-    "id": "c3b763148eccb65ef231cdde78929bfde337d662",
-    "title": "Mathes: Multi-Agent Tool Harness Framework with Evolving Strategies for Agentic Single-view 3D Reconstruction",
-    "summary": "Coding agents have demonstrated strong 3D generation capabilities, yet accurate single-view 3D scene reconstruction remains a challenge. Their reconstruction decisions primarily rely on 2D observations, leading to frequent spatial inconsistency, missing details, and physical implausibility. Specialized 3D modules can help bridge this 2D-3D gap. However, existing methods often confine coding agents to limited stages of predefined 3D pipelines, severely limiting agents' capability. To address these limitations, we propose Mathes, a multi-agent harness framework that enables coding agents to flexibly orchestrate 3D modules and improve their use through experience. Specifically, 3D subagents autonomously orchestrate standardized 3D tool bricks into executable pipelines, review their results, and return reliable 3D evidence to the main agent, reducing tool orchestration overhead. Meanwhile, we design an evolving advisor to abstract past reconstruction issues and repair outcomes into reusable strategies, guiding agents to prioritize promising repairs. Extensive experiments on Mathes-Bench demonstrate that Mathes outperforms GPT-6 Astra across multiple metrics and generalizes across…"
+    "id": "8467528618bed3284378ff5ef1d4a4955fe88d74",
+    "title": "OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation",
+    "summary": "Recent video generation models produce visually compelling videos, yet they often struggle to depict physically plausible dynamics. This challenge becomes more pronounced when multiple physical events unfold simultaneously: models may entangle distinct behaviors, assigning the effects of one event to the objects involved in another. For example, a scene depicting \"smoke rising from an incense stick and honey dripping from a spoon\" may instead show smoke emerging from the spoon. To address this, we introduce OctoPhys, a novel framework for disentangling concurrent physical events via an orthogonality objective that discourages interference between independent events and an alignment objective that promotes physically plausible dynamics for each event. Our experiments across VideoPhy2, OctoPhysBench, and Physics-IQ, covering both single and multiple physical events, show that OctoPhys substantially improves physical plausibility over the base model and outperforms existing approaches. We also release OctoPhysBench, a benchmark for evaluating the physical plausibility of generated videos depicting multiple concurrent physical events."
   },
   {
-    "id": "b5196cea99e36ed01d965861120e09797effdea8",
-    "title": "JevAgent: Bringing Decision Models into Agent Systems",
-    "summary": "Existing agent systems typically make decisions in a System 2-like manner, relying on Large Language Models to generate a chain of thought before predicting the next action, and the latency of sequential token generation restricts their applicability to tasks that demand rapid responses. To investigate whether agents can respond quickly while performing long-horizon tasks effectively, we propose JevAgent, which for the first time introduces Jev to select the next action in an interactive environment through a single forward pass, emulating System 1 decision-making. We first build Jev by replacing the vocabulary prediction head of a pretrained Vision-Language Model with a linear decision head. Then the Jev model is fine-tuned on general vision-language understanding tasks to develop preliminary decision-making capabilities, and further trained on single step decisions from expert trajectories to adapt interactive tasks. Finally, reinforcement learning is applied using task-level rewards to improve long-horizon sequential action selection, with importance sampling over decision steps to reduce the computational cost of policy updates. Extensive experiments show that JevAgent ranks…"
+    "id": "d956c71f85e932c74ef4ff2550b8828fcea75001",
+    "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+    "summary": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on..."
   },
   {
-    "id": "266d2480f847de37f5944afa5175b687629462ec",
-    "title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models",
-    "summary": "Looped language models scale test-time computation by repeatedly applying a shared block of Transformer layers. What does each loop compute in a pretrained language model? We examine the next-token predictions and hidden states of open-weight models after each loop and intervene on the hidden states. We find that loops do not generally correspond one-to-one to reasoning steps. A later loop refines an existing prediction far more often than it changes it: in every model it keeps the top-ranked token and raises its probability for 42\\% to 68\\% of generated tokens and replaces it for 3\\% to 22\\%. Gains in reasoning accuracy saturate near the default loop count, and the most likely next token stabilizes whether the hidden state converges, drifts, or cycles. Late loops still build representations for later tokens, which non-looped models build in their early layers. In our experiments, extending a chain of thought (CoT) raises reasoning accuracy more than adding loops at matched compute. Recurrence remains effective when reasoning length is constrained, and it allows the model to generate fewer tokens without losing accuracy. As predictions stabilize early, speculative decoding from…"
+    "id": "06d6426bd3ada8fee573f47cc89cca20e3daec67",
+    "title": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen",
+    "summary": "Gemini Helium outclasses Hydrogen while using fewer tokens."
   },
   {
-    "id": "460b149b75d27da14f141123b6badb428e75deba",
-    "title": "Mistral takes aim at China’s open AI dominance with two new models",
-    "summary": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier."
+    "id": "f312c33febee00b22db054591b4d30fe7474de27",
+    "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+    "summary": "Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance, but also the mechanism that produces subsequent improvements. In practice, however, this recursive effect is rarely explicit: task gains alone cannot distinguish a better system from a better improver, gains are hard to attribute when system states, tasks, and budgets vary, and feedback consumed during optimization can mask poor generalization. We introduce Recurva, an infrastructure for designing, executing, debugging, and auditing RSI algorithms. At its core is an algorithm-independent nested-loops protocol: each layer encapsulates a self-contained self-improvement loop, while an outer layer optimizes the improvement mechanism beneath it and evaluates each candidate by executing that inner loop. Recurva realizes this protocol through modular loop layers that separate method-visible feedback (X) from sealed held-out evaluation (Y), paired with cross-layer nesting policies, hierarchical resource accounting, immutable snapshots, and persistent event logs. As a case study, we instantiate Harness^2, a two-layer harness-improvement algorithm, on Recurva: it raises the reproduction…"
   },
   {
-    "id": "5601b31c5a7a6d1c0066882801eaa1d47767d967",
-    "title": "PHP fixes two critical RCE flaws in Apache mod_php",
-    "summary": "The PHP development team has released security updates for multiple vulnerabilities, including two critical flaws that could allow unauthenticated attackers to remotely execute code on Apache web servers."
+    "id": "7a08bef75eff79d804d33179e7c56265389d5524",
+    "title": "RoboForcing: Streaming Action-Conditioned World Models across Embodiments",
+    "summary": "Action-conditioned video world models offer a promising approach to simulating physical interactions for embodied AI. To support applications such as policy learning, evaluation, and planning, these models need to learn from diverse sources of physical interactions, faithfully follow commanded actions, and efficiently generate future observations. However, learning from diverse sources is challenging due to differences in their action spaces and camera configurations. We propose RoboForcing, a streaming action-conditioned video world model trained jointly on human and robot interaction videos. We represent both human and robot actions as 2D trajectories by projecting hand and gripper keypoints onto the image plane using per-frame camera poses. We train a mixture-of-experts (MoE) diffusion transformer with 30B total parameters and 2.9B active parameters per token on 7,227 hours of videos. To enable efficient streaming generation, we combine block-causal training with consistency distillation, and further optimize the generator on its own rollouts using a higher-fidelity bidirectional model as the target distribution. We evaluate video prediction across human and robot interactions…"
   },
   {
-    "id": "7e8121007e2aef5a07b9835912a0ad175c9bf75f",
-    "title": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
-    "summary": "Automated harness optimization improves agents by learning from trajectories and task feedback. Existing offline methods use reference answers to optimize harnesses for reuse on held-out tasks. However, many real-world tasks are open-ended, while long runs expose new difficulties that offline-optimized harnesses may not address. To study harness optimization in these settings, we introduce PerfRace, a benchmark for long-running performance optimization of software projects, and investigate whether agents can use task-specific experience to recursively improve their harnesses during an ongoing task. To this end, we introduce BOXBOX, which enables agent-triggered harness revision and kernel-managed hot reloading while preserving execution context. We evaluate BOXBOX on PerfRace under matched test-time budgets, comparing it with Frozen Harness, offline Harness Evolution, and Harness Scaling. BOXBOX achieves higher speedup with more efficient use of task time and model cost, reaching a Speedup@4h of 1.70x, compared with 1.54x for the strongest baseline."
+    "id": "132639c5cad4dd9d982e72a936a62e7e6a8de4ed",
+    "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+    "summary": "Flow-matching action experts in world action models (WAMs) and vision-language-action models (VLAs) typically generate action chunks through iterative denoising. Can direct prediction reduce computation while preserving control performance? We introduce DirectAct, a deterministic approach that preserves the architecture of both the conditioning backbone and the action expert. We set the projected action content embeddings to zero and directly supervise the full action chunk using robot demonstrations. DirectAct requires a single forward pass, with no noise sampling, velocity integration, or teacher distillation. We compare action generation methods in two Mixture-of-Transformers (MoT) models, Fast-WAM and a π-style VLA based on π_{0.5}. We match training data and budgets within each setting and retain the video prediction objective in Fast-WAM. On Fast-WAM/RoboTwin, both one-step integration of conventional flow matching and MeanFlow trail the ten-step baseline by over 12 percentage points in mean success rate, whereas DirectAct falls short by less than 0.25 points. On π-style VLA/LIBERO, DirectAct trails the best method by just 0.5 percentage points. With Fast-WAM, DirectAct and…"
   },
   {
-    "id": "57ae10f0d4f49f22736ed7ac01bea03f43dede93",
-    "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
-    "summary": "Recursive self-improvement (RSI) enables AI agents to revise their own configurations using feedback on their behavior, offering a path to automated improvement with less manual engineering. In industrial systems, this improvement must continue as user needs and operating conditions change. Providing high-quality feedback for such ongoing evolution can require costly human review or specialized evaluation infrastructure. A more natural choice is to leverage feedback that is generated through everyday user and system interactions and can reflect the evolving needs and conditions of the deployment environment. Yet these readily available signals are often noisy, e.g., incomplete, inconsistent, or incorrect. Although many RSI methods have demonstrated gains by repeatedly optimizing agents against reliable feedback on fixed task sets, applying the same process to noisy feedback can reward a modification for reproducing an error in the feedback that motivated it, even when it does not help on subsequent tasks. To tackle the challenge of continual improvement from noisy feedback, we introduce RoVeRSI in this work, a ROlling-VErified workflow for Recursive Self-Improvement. RoVeRSI…"
+    "id": "d9f159d8e133145ea6af866b81905d2494977810",
+    "title": "EMCoP: Efficient Multi-Task Cooperative Perception",
+    "summary": "Cooperative perception helps connected agents understand their surroundings by exchanging information from different viewpoints. Existing cooperative perception methods often optimize sharing for individual perception tasks. However, agents need to run multiple tasks simultaneously to support safety-critical decisions such as path planning and obstacle avoidance. For instance, combining a surrounding object's position, its expected movement and road layout helps an agent plan a feasible path. A naive extension of state-of-the-art frameworks would be to exchange information for all tasks independently, imposing heavy strain on shared bandwidth. However, tasks can provide overlapping information: e.g., detection and segmentation can both indicate that a region is occupied. If either provides enough information to plan around it, sharing additional features from both may improve their separate predictions without improving the path. Motivated by this insight, we introduce EMCoP, an Efficient Multi-task Cooperative Perception framework that trains a single reinforcement-learning policy to consider all tasks together when deciding how much information each task should share in the…"
   },
   {
-    "id": "53020d50b6b62a85c6e49a5e69e1f18ebb673104",
-    "title": "Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis",
-    "summary": "The variational autoencoder (VAE), a core component of latent diffusion models, is widely believed to suffer from a reconstruction-diffusability dilemma. Recent work has shown that aligning its clean latents with pretrained representations mitigates this tension. We further argue that improving the representations of noisy latents is the key to pushing the reconstruction-diffusability frontier. Guided by this insight, we design noisy semantic learning, which uses a semantic denoiser to align noisy latents with pretrained representations. We identify and overcome four obstacles (information hacking, high-noise bias, clean-target confusion, and channel imbalance), unlocking its potential to shift the trade-off. Moreover, we establish a principle for choosing and even combining representation targets: a target that excels at an understanding task (e.g., text, motion, faces, or hands) helps improve the corresponding diffusability. With these designs, our NoLA (Noisy Latent Alignment) VAEs substantially raise the reconstruction-diffusability upper bound for both images and videos against community-released VAEs. The approach also extends naturally to other modalities such as speech."
+    "id": "4a56307fe3dfb70c5291c1334d64d21942213a7f",
+    "title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
+    "summary": "Scaling embodied intelligence requires extensive interaction with the physical world, yet collecting robot experiences and repeatedly executing candidate behaviors in real environments remain costly. Generative world models offer a complementary route to scalable interaction, but extending them from localized manipulation to open-world settings requires composable control, learning from heterogeneous supervision, and persistent scene context. We introduce Pelican-Sim 2.0, a unified world model simulator that predicts the visual consequences of specified actions or instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulation. We represent global movement and local manipulation as composable visual action videos and model their coupled consequences with a three-stream diffusion transformer. A three-stage training strategy progressively adapts visual dynamics to general and embodied videos, learns factorized controls through cross-domain multi-task supervision, and models their coupled effects using jointly annotated mobile-manipulation trajectories. Our Agentic Keyframe Memory (AKM) module retrieves earlier views of relevant scenes and objects to…"
   },
   {
-    "id": "f2d5ea0f1c15ac21bab4b5ef49cb3e4ad0da7b80",
-    "title": "Digital World Models: Foresight on Cloud by Learning the Physics of Infrastructure",
-    "summary": "We introduce Digital World Models (DWMs), a family of novel world models that learn the physics of clouds. Cloud infrastructure downtime already costs hundreds of billions of dollars a year, while AI agents are increasing system failures and security breaches at machine speed, making maintenance challenging. Existing solutions rely on observability and are reactive. They detect incidents only after they happen. World models let physical AI predict consequences of actions, in the real world (e.g., robotics and self-driving cars). In the cloud, we model system load, API calls and telemetry as a dynamical system. We present two DWMs: (1) cloud-1, a latent predictive model, designed to learn how an environment responds to users and agents, predicts events ahead of time to prevent incidents and maintain systems in a healthy state. (2) cloud-g, a diffusion model that generates realistic cloud scenarios and serves as a simulator. We evaluate them, in a first study, on scenario workloads run on real infrastructure, always on environments or sessions unseen in training. Both DWMs, with 1.3M and 8.0M parameters respectively, outperform 29 forecasting models run in more than 50…"
+    "id": "90bf9525c7af8949e882ec3ff35020f900b52b12",
+    "title": "Weir: Elastic Serving of Test-Time Search under Quality-Aware SLOs",
+    "summary": "Test-time search improves an LLM's answers by running many units, each generating and judging a candidate step or solution, and aggregating completed solutions into a final answer. A larger search budget answers correctly more often but takes longer. Under a quality-aware SLO requiring correct answers by a deadline, no fixed budget fits every load. Larger budgets can improve accuracy at light load but miss deadlines at high load. Existing systems for test-time search set each search's budget without regard to the load. We present Weir, a practical serving layer that adapts every search's budget as the load changes, without changing the search program or the serving engine. As the load rises, Weir cuts each search by its program's own ranking of its units, without using judge scores as values or offline labeled calibration. It evaluates cuts by fidelity, the overlap between served answer distributions and those of the program running alone. A served answer can turn wrong only where it departs from the program's own; thus the SLO attainment that load can cost is at most the share of answers that change. Across four search programs and six policy--judge pairs, Weir attains up to…"
   },
   {
-    "id": "1ba4ec27280b8e3de10d16978827ccaf1ddcb5f9",
-    "title": "PoseSpecGS: Pose-Aligned Multimodal Gaussian Splatting with Spectrum-Response Rendering",
-    "summary": "Multimodal novel-view synthesis aims to reconstruct a unified scene representation from images acquired by sensors with distinct image-formation characteristics. However, modality-dependent appearance and inaccurate camera poses hinder learning a compact, reusable representation. We present PoseSpecGS, a pose-aligned Gaussian splatting method with spectrum-response rendering for multimodal novel-view synthesis. Inspired by sensor spectral responses, we first introduce Spectrum-Response Rendering, which synthesizes modality-specific images from alpha-composited shared Gaussian spectral features using compact modality-channel response operators. To address pose inaccuracies, we further introduce Cross-Modal Alignment, which registers auxiliary-modality cameras to an RGB structure-from-motion backbone and jointly refines their poses and scene parameters using RGB-guided reprojection consistency, without known rig extrinsics or synchronized frame correspondences. The representation supports static and time-conditioned multimodal reconstruction. Moreover, shared response operators pretrained across scenes enable zero-shot one-to-multimodal transfer under RGB-only supervision…"
+    "id": "6c5c4712fcbced05a8c6b47c8f5d1b60a4e0f4a2",
+    "title": "Benchmarking Embodied Fluid Intelligence",
+    "summary": "We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of the environment itself -- and then achieve the objective by physically manipulating the environment's mechanisms. Our experimental results indicate that embodied fluid intelligence in frontier models has undergone a dramatic transformation. The success rate of frontier models on Flint went from 25.6% for Claude Opus 4.8 (released in late May 2026) to 98.1% for Gemini 4 Neon (released in November 2026) -- a 39x reduction in failure rate in six months. In comparison, human testers solved 92.9% of Flint environments on average. We perform extensive analyses that shed light on this transformation and highlight opportunities for further advancing embodied fluid intelligence."
   },
   {
-    "id": "f3f147162c6a9760161c02ca2899b9782880dc8d",
-    "title": "AI Insiders Want to Audit Frontier Labs Using—You Guessed It—More AI",
-    "summary": "The group, which includes staffers at OpenAI and Anthropic, wants to embed trusted AI agents within companies to make sure powerful models are behaving themselves."
+    "id": "d920b52889df437babfbf6deadf78b69320da8bd",
+    "title": "What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models",
+    "summary": "In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared backbone cooperate in a closed training loop: the Proposer generates questions from visual input, and the Solver's most frequent answer serves as a self-defined \"golden label\". This avoids human labels but raises a fundamental question: how is self-evolution steered, and can its self-rewarding signal be trusted? We identify two failure modes: Proposer bias, where question rewards favor invalid or unhelpful tasks, and Solver bias, where agreement-based supervision reinforces shared errors as self-generated ground truth. Across seven checkpoints on POPE and HallusionBench, unanimous errors account for 14.5% to 76.7% of wrong majority answers, while entropy-targeted question rewards can further increase invalid questions. We propose a grounded learning curriculum that separates what to trust from what to learn. A frozen detector grounds candidate questions in visual evidence and constructs supported answer sets in place of Solver consensus. The Solver learns from the full supported set, while the Proposer earns credit only when matched trial updates yield greater Solver progress on…"
   },
   {
-    "id": "8721139f5217c200fcd474ed035382ff7dab2bff",
-    "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
-    "summary": "Over the past few months, financial institutions including Citibank, Bank of America, and JPMorgan Chase have all warned their customers: If you give an AI agent access to your account, don't come crying to us. As users begin giving agents access to just about everything in their lives, institutions are adding sections to policies specifically"
+    "id": "588c001b9638e4b92e7fb20f45a1eabadc42de14",
+    "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+    "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals."
   },
   {
-    "id": "275310601aa4c9f25ca8feb5aad026ee423c8d21",
-    "title": "TikTok fined $2 bilion in Europe over addictive design",
-    "summary": "The European Commission has fined TikTok a record €1.91 billion (approximately $2 billion) for breaching the EU's Digital Services Act (DSA) by failing to address how its addictive design affects users' well-being."
-  },
-  {
-    "id": "5305cc29dec7770cbf8b43d5fb9037f484b147fb",
-    "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
-    "summary": "My prompt \"Do some research on HUawei Atlas300i, i am curious on how to use 2 of them in a setup to run local models. 192gb VRAM should be enough for alot of things. What drivers are there on linux, what hardware is required, what speeds can be reached? And while there is the atlas350 already available.\" it flagged due to \"Frontier AI\" and sent me to opus5"
-  },
-  {
-    "id": "7f2defb0adf2267bb10d246f266ff59742073ad1",
-    "title": "US Justice Department confirms cyberattack amid AI hacking wave",
-    "summary": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability."
-  },
-  {
-    "id": "2038417edbecc9b3cc1a67141f255bb6839f4c83",
-    "title": "Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation",
-    "summary": "Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, however, can suffer from visual drift and large context requirements over long time horizons. While existing methods try to mitigate error accumulation by matching the distribution of a pretrained teacher on self-rollouts, they rely on additional distillation stages and trade sample diversity for quality. To tackle these, we introduce Causal Parallel Decoding Distillation (Causal PDD), a single-stage distillation framework that achieves superior quality and diversity by matching the chunk-wise trajectory of a causal teacher and the window-wise distribution of a bidirectional teacher. To bound the attention cost over long horizons while preserving distant details, we introduce a learnable KV compressor and selector that compress older frames and retrieve relevant history. Across text-to-video, camera-controlled image-to-video with viewpoint revisits, and depth-conditioned video-to-video generation, our method achieves state-of-the-art performance and long-horizon consistency in real time…"
-  },
-  {
-    "id": "4617322fb11f6ac4036777c1f16c2009b873a74a",
-    "title": "Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing",
-    "summary": "Consumer dual-fisheye panoramic cameras have made panoramic capture widely accessible, yet existing pipelines typically require stitching images before passing them to separate downstream models, each of which must independently handle the inherent panoramic properties (e.g., horizontal continuity and geometric distortion). Although some panoramic models support multiple tasks, they rely on stitched equirectangular projection (ERP) inputs, leaving dual-fisheye stitching as a separate step, and cover limited types of tasks. We present Lorikeet, which incorporates panoramic photography tasks like stitching, and further bridges panoramic perception and editing, making it the first multimodal model to unify 13 tasks in the panoramic community. The model unifies panoramic vision tasks through prompt-guided generation on an ERP canvas and supports panoramic language tasks through view-consistent text generation across spherical orientations. Beyond unifying these tasks, Lorikeet extends input format to camera-native, unstitched dual-fisheye views while remaining compatible with a single ERP image. All tasks and both input formats share the same framework, without task-specific output…"
-  },
-  {
-    "id": "e0b3e19d9e731bc4df99bdd035b8fc41c83acdd2",
-    "title": "Implicit Neural Tokenizers",
-    "summary": "We introduce Implicit Neural Tokenizers (INTs), neural surrogates for subword tokenizers. While training the tokenizer end-to-end alongside the language model has so far required a dedicated architecture (e.g., via latent tokenization as in DTP and H-Net), INTs are compatible with the architecture of existing subword LLMs and can act as a trainable drop-in replacement for their tokenizer. We find that end-to-end training of the tokenizer via reinforcement learning from a language modelling loss can mitigate many of the problems that arise from fixed subword tokenization. In particular, adapting the subword tokenizer of existing language models yields improvements on character understanding, long context, maths, and coding tasks when the original tokenizer is suboptimal for the domain. INTs can also subsume manual tokenizer transfer, as popularly used to improve on the LLM efficiency-capabilities Pareto front for a particular domain, by instead training the tokenizer with a combination of a language modelling loss and a compression reward. Overall, INTs provide an alternative to latent tokenization that retains the well-established advantages of subword-level LLMs in architectural…"
-  },
-  {
-    "id": "2c2075f9ba387b69b36a6bd2d542e80864c5e8d7",
-    "title": "Booking.com warns of third-party breach exposing ID verification data",
-    "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data."
-  },
-  {
-    "id": "8a351246812d9d8b69f38818efd082a1fea20de4",
-    "title": "Nvidia’s board told to testify publicly about chip smuggling next year",
-    "summary": "Exasperated lawmakers want more answers about Nvidia's role in alleged AI chip smuggling to China."
-  },
-  {
-    "id": "3e6bc1ab7c41ef74beb66423d1900a9ff0323bbb",
-    "title": "Germany sends Android device alerts to Keenadu malware victims",
-    "summary": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices."
-  },
-  {
-    "id": "d1914c6140c3ffe0259031516a559c483eb43c03",
-    "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
-    "summary": "Diffusion models power many generative visual AI applications, including text-to-image, image editing, and video restoration. When a diffusion workload runs on..."
-  },
-  {
-    "id": "dd7959584f006e0f690684cd549f27ed85e3f20e",
-    "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
-    "summary": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs."
-  },
-  {
-    "id": "dec7570421040eb31402054b2a9fb8a22e4009c6",
-    "title": "NemesIIS exploitation: From reconnaissance to ransomware",
-    "summary": "NemesIIS attacks have escalated from reconnaissance to ransomware deployment, highlighting the risks of returning compromised IIS servers to service. ThreatLocker examines how organizations can investigate potential compromises, verify patches, and limit the impact of exploitation."
-  },
-  {
-    "id": "5bda35eb4d8464279e09421cff7b202270bbd4ba",
-    "title": "Hackers now exploit max-severity SAP NetWeaver flaw in attacks",
-    "summary": "Attackers are now exploiting a maximum-severity SAP NetWeaver vulnerability that lets them bypass authentication and impersonate other users."
-  },
-  {
-    "id": "867f4f31e36a85c67c64563df247adb1e3ee12d1",
-    "title": "CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection",
+    "id": "c226ed6d151d5ba2d4593f284e60bddc2b0d201d",
+    "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
     "summary": ""
   },
   {
-    "id": "bf9c80cb95f671804d110d23945156eb6e52eb1c",
-    "title": "Could Hardwired Hardware Pause Frontier AI Development?",
-    "summary": "In 2023, an open letter calling for a six-month halt to training the most powerful AI models was published. It was signed by thousands of people, including Turing Award winner Yoshua Bengio and Apple co-founder Steve Wozniak. Nothing came of it. Since then, prominent AI researchers and industry leaders have continued to warn that the technology is advancing too quickly. But there has been little agreement on how to make a pause stick. Now, a group of more than two dozen researchers has proposed a way forward: Control the chips that train cutting-edge AI. Will Fithian and Wesley Holliday , statistics and philosophy professors, respectively, at the University of California, Berkeley, organized the paper proposing a hardwired pause . It lays out a plan to stop production of chips capable of training frontier models, count and track the ones already in the world, and gradually replace the existing stock with specialized chips that could run existing AI models but have limited capacity for training more powerful ones. “We wanted to do something a little more constructive than just worrying,” Fithian says. Their argument hinges on scale. Training a frontier model takes hundreds of…"
+    "id": "92642746f4c04ccb6fe27ac1ad4ab34b9e4929e9",
+    "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
+    "summary": ""
   },
   {
-    "id": "8bf04eadc58625fb7a0e5d5fd92743fdc7f23db7",
-    "title": "New GhostBroker Android malware uses 133 exploits to root devices",
-    "summary": "A new Android malware called GhostBroker, distributed through a fraudulent investment platform, is packing more than 100 exploits to root devices."
+    "id": "2e360d138e172f4cf4bcf03267ecf84a18cf37ec",
+    "title": "A Kill Switch for AI Chips Is a Security Nightmare",
+    "summary": "The US government is considering a mandate that would brick AI chips if they cross into blacklisted territories. Security experts (and Nvidia) hate the idea."
   },
   {
-    "id": "1f9beb9e47a27a3644d1423ea7f8e4252bcb9e69",
-    "title": "These 10 charts show what changed in AI in 2026",
-    "summary": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself. At the same time, the AI boom continues to concentrate power among a handful of countries and companies, with China quickly catching up to…"
+    "id": "390326f9b869afc380f913e90db77d40371b478c",
+    "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+    "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks."
   },
   {
-    "id": "578819d0083c56ab916161237c9cc57d85ee9b3f",
-    "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-    "summary": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own AI safety practices."
+    "id": "b122073c47e5714a8378c30187ad7dfe49de9d10",
+    "title": "Deloitte data breach exposed info of nearly 390,000 employees",
+    "summary": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack."
   },
   {
-    "id": "a5b66bbbb073f9a0952903f809a4b1d3614f65cf",
-    "title": "Magnitude-preserving Discriminators Enable Efficient GANs",
-    "summary": "GANs are appealing because they generate sharp images with a single forward execution. Recent works have stabilized GAN training, but FID may still plateau on diverse datasets like ImageNet-256 even as training remains stable. We identify severe growth of discriminator activation magnitudes as a hidden pathology accompanying this plateau. Our analysis shows that adversarial training permits the discriminator to increase empirical real-fake separation by amplifying already-discriminative responses, without necessarily improving the underlying representation. Motivated by this observation, we redesign R3GAN's network components to preserve activation magnitudes statistically. Across a roadmap of configurations, we perform diagnostic ablations showing that the gains depend primarily on the discriminator redesign. We train all generators and discriminators from scratch, without pretrained discriminator features. The resulting R3GAN2 models reach FIDs of 2.12 with 17M parameters, 1.60 with 61M, and 1.52 with 131M on class-conditional ImageNet-256. At 1 NFE, this is substantially more efficient than competing diffusion and autoregressive methods, and than prior GAN baselines too (e.g…"
+    "id": "8d546a62a97e9d74ea5eb4188a45cac8a9306857",
+    "title": "1Password links November security breach to fake job interview",
+    "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview."
   },
   {
-    "id": "8e62c7269e7def9e34d1d1cb0d2fe51e5999fd8a",
-    "title": "Why Do Feds Care About AI Researchers’ Sex Lives?",
-    "summary": "This week on “Uncanny Valley,” we unpack unexpected hurdles to security clearances, AI anxiety at the G20 Summit, and Howard Lutnick’s Senate hearing—and answer listeners’ questions."
+    "id": "e73420fba4ba76369021701dbf106c1fc1b6f003",
+    "title": "llm-openai-via-codex 0.1a1",
+    "summary": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription. Tags: openai , llm"
   },
   {
-    "id": "c235c5e15c41ff011680fad4cd2600d7f42ae9a9",
-    "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
-    "summary": "Lutnick wants to require chip makers to add software to export-controlled chips that would make the chips unusable if they wound up in banned locations."
+    "id": "1c47c6daf0b7d011a705eea5bc07b2a6fc87f471",
+    "title": "UE-Edit: Engine-Rendered High-Consistency Pairs for Instruction-Based Video Editing",
+    "summary": "Training-based instruction-guided video editing relies on paired supervision to learn the desired transformations while preserving unrelated content. However, existing data construction pipelines based on generative models may introduce unintended changes and limit the range of supported editing operations. To address these limitations, we introduce UE-Edit, a controllable data construction pipeline based on Unreal Engine. By explicitly modifying only the attributes targeted by each instruction while keeping other configurations unchanged, UE-Edit produces editing pairs with accurate visual correspondence and consistent non-target content. Its automated pipeline further enables scalable construction of UE-Edit-410K, comprising 410,445 triplets of source, instructions, and target videos across 41 UE scenes and 42 fine-grained editing types. Compared with VACE-1.3B, a representative generative model to construct paired data, UE-Edit achieves a 44.8* speedup while consuming less peak GPU memory. To bridge the appearance gap between rendered scenes and real-world videos, we propose Scene-Editing Decoupled Adaptation, which separates scene appearance modeling from shared editing…"
   },
   {
-    "id": "20727025ebf6ec1b0c2cc18e573c0c4ef5f57311",
-    "title": "LG announces \"AI sidekick\" software for its 2027 monitors",
-    "summary": "With AIbyME, the new monitors can have an area dedicated to a chatbot."
+    "id": "5d21ce2fab08b7032becf2d396a8c8c55ece54bc",
+    "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+    "summary": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him."
   },
   {
-    "id": "04a8bba1a9783d92e1099312b4b252acd90b544c",
-    "title": "You can use Claude to dictate text in other apps and websites now",
-    "summary": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over dictations from the Claude app. After turning on quick write in Claude's settings, you can click a text field in"
+    "id": "7df8069ab82b9fd1e1002e00c7960ff4432585ce",
+    "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+    "summary": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing."
   },
   {
-    "id": "c8e41075ba2c5d72ed578ba9635cb42943832c22",
-    "title": "Lovable now lets you vibe-code native iOS and Android apps",
-    "summary": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores."
+    "id": "1d8802d1273589c23cff0ff058c8f7f919d9cfae",
+    "title": "Mom sues Google, says Gemini urged teen daughter to run away",
+    "summary": "Lawsuit: Chatbot called parents “emotional vampires,” told girl to “secure your freedom.”"
   },
   {
-    "id": "0f92e16de66d1f30db5cb0386b36ee3e0b3a9ac0",
-    "title": "Anthropic Wants to Solve Biology. It Needs Scientists’ Help",
-    "summary": "A new program offers up to $100 million for scientists to pursue biology conjectures generated by Claude. But not everyone is excited about AI systems setting research priorities."
+    "id": "3b7112032653616ada408d4c2275c2d81a27b56c",
+    "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+    "summary": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models."
   },
   {
-    "id": "2c57eeb72e342099190ac5345b38488ed0f02307",
-    "title": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
-    "summary": "Today, I’m talking with Meredith Whittaker, president of the Signal Foundation, the nonprofit that oversees the encrypted messaging app Signal. Meredith is also the cofounder and chief advisor of the AI Now Institute, an independent AI research group. And until recently, her extensive work in both AI and secure messaging was relatively distinct. That’s all"
+    "id": "74d040e89206b9d4628ca3cfe770f9d695bd2694",
+    "title": "Duolingo Went ‘AI First.’ Some Power Users Are Rage-Quitting",
+    "summary": "The language-learning app went hard on AI and added more mandatory games, causing some devotees to complain of errors and time-wasting sidequests, even as its daily user base continues to grow."
   },
   {
-    "id": "1c76b56be7bd8fe72bdd7e438484a7afba881130",
-    "title": "These AI Slop Grifters Are Posting Fake Celeb Gossip—and People Are Falling for It",
-    "summary": "WIRED talked to two Nigerian students behind these fake news accounts. Here’s why they do it."
+    "id": "77279c3702141670b3ed6506e7d354e5279dcc42",
+    "title": "20 Best Books About Technology, AI, and Sci-Fi, Picked by WIRED Editors",
+    "summary": "Books force us to engage with the power conflicts of our world—and urge us to come up with ways to solve them. Judging by the current moment, we’ve got all the incentive we need to keep reading."
   },
   {
-    "id": "a59feaab7e2bf40ab5b745edaa789744ebb4ef7c",
-    "title": "These Couples Therapists Think AI Can Help Solve Your Relationship Crisis",
-    "summary": "A growing cohort of mental health practitioners believes that with the right guidance, AI can help people work through relationship issues, even as the topic remains contentious."
+    "id": "0c6972bbafa1bc11d99426153f8f60200af101db",
+    "title": "You Can Be a Polyamorous AI Researcher With a Top-Secret Clearance, Experts Say",
+    "summary": "As long as you’re honest about your polycule and don’t care if your mom finds out."
   },
   {
-    "id": "05d1211086e2e6b62a1c79d4f709c1a40c93eddf",
-    "title": "How Higgsfield built a fast-growing business around AI video",
-    "summary": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors."
+    "id": "2da4bde09f2c90fdc385776595160011068679ff",
+    "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+    "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills when utilities try to recoup the costs of building new infrastructure. The Louisiana Public Service Commission (LPSC) approved Entergy's"
+  },
+  {
+    "id": "34127d6aefbdcf025358523c1139dbb0ee710116",
+    "title": "Thinking Machines launches its real-time AI model in limited preview",
+    "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win — the real-time AI model it said was coming."
   }
 ]
