@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản tin tuần 51/2026</title>
+<meta name="description" content="125 tin Quan trọng, 313 tin trong tuần 51/2026">
+<style>
+/* Giao diện chung: nhúng thẳng vào mỗi trang HTML, không dùng CDN */
+:root {
+  --bg: #fbfaf8; --surface: #ffffff; --surface-2: #f2f0ec; --text: #1d1d1f; --muted: #5f6368;
+  --border: #e3e0da; --link: #1a56b8; --accent: #b4441f;
+  --imp-bg: #fde8e1; --imp-fg: #9a2f10; --not-bg: #e6eefb; --not-fg: #1d4f9c;
+  --warn-bg: #fff4d6; --warn-fg: #7a5600; --ok: #1e7d3a; --err: #b3261e;
+  --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1c1d20; --surface-2: #26282c; --text: #e8e6e3; --muted: #a2a5ab;
+    --border: #33363b; --link: #8ab4f8; --accent: #f28b6b;
+    --imp-bg: #4a2418; --imp-fg: #ffb59c; --not-bg: #1f2f4a; --not-fg: #a8c7fa;
+    --warn-bg: #3d3214; --warn-fg: #f5d77a; --ok: #6dd58c; --err: #f2b8b5;
+    --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1c1d20; --surface-2: #26282c; --text: #e8e6e3; --muted: #a2a5ab;
+  --border: #33363b; --link: #8ab4f8; --accent: #f28b6b;
+  --imp-bg: #4a2418; --imp-fg: #ffb59c; --not-bg: #1f2f4a; --not-fg: #a8c7fa;
+  --warn-bg: #3d3214; --warn-fg: #f5d77a; --ok: #6dd58c; --err: #f2b8b5;
+  --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 48px; }
+header.top { padding: 20px 0 8px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .9rem; }
+.topbar nav { display: flex; gap: 14px; flex-wrap: wrap; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 14px 0 4px; letter-spacing: -.01em; }
+h2 { font-size: 1.2rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+h3.sub { font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-size: .9rem; }
+.stat b { font-variant-numeric: tabular-nums; }
+button.theme {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .85rem; cursor: pointer;
+}
+.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0; padding: 0; list-style: none; font-size: .95rem; }
+.toc .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.filters {
+  position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--border);
+}
+.filters .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.filters .seg button {
+  border: 0; background: var(--surface); color: var(--text); padding: 5px 12px; font: inherit; font-size: .88rem; cursor: pointer;
+}
+.filters .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.filters select {
+  font: inherit; font-size: .88rem; padding: 5px 8px; border-radius: 8px; max-width: 100%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.filters .count { color: var(--muted); font-size: .85rem; margin-left: auto; }
+.story {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; margin: 10px 0; box-shadow: var(--shadow);
+}
+.story[hidden], section[hidden] { display: none; }
+.story h4 { font-size: 1.05rem; line-height: 1.4; margin: 6px 0 2px; overflow-wrap: anywhere; }
+.story .orig { color: var(--muted); font-size: .85rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+.story .summary { margin: 6px 0; overflow-wrap: anywhere; }
+.story details { font-size: .9rem; color: var(--muted); }
+.story details summary { cursor: pointer; color: var(--link); }
+.story details p { margin: 6px 0 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .82rem; color: var(--muted); }
+.badge { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: .75rem; font-weight: 600; letter-spacing: .01em; }
+.badge.important { background: var(--imp-bg); color: var(--imp-fg); }
+.badge.notable { background: var(--not-bg); color: var(--not-fg); }
+.badge.untranslated { background: var(--warn-bg); color: var(--warn-fg); font-weight: 500; }
+.also, .kw { font-size: .85rem; color: var(--muted); margin: 6px 0 0; }
+.kw { display: flex; flex-wrap: wrap; gap: 4px; }
+.kw span { background: var(--surface-2); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+.empty { color: var(--muted); font-style: italic; }
+table.status { width: 100%; border-collapse: collapse; font-size: .85rem; }
+table.status th, table.status td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.status td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.ok { color: var(--ok); } .err { color: var(--err); }
+.table-scroll { overflow-x: auto; }
+footer { margin-top: 36px; font-size: .85rem; color: var(--muted); }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0 8px; font-size: .95rem; }
+.archive { list-style: none; padding: 0; margin: 0; }
+.archive li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.archive .n { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+details.month > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.search input {
+  width: 100%; font: inherit; padding: 10px 12px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.search ol { padding-left: 0; list-style: none; }
+.search li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.search .when { color: var(--muted); font-size: .8rem; }
+.latest .story h4 { font-size: 1rem; }
+section[data-group] { scroll-margin-top: 64px; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.35rem; }
+  .filters { position: static; }  /* trên điện thoại thanh lọc chiếm quá nhiều chỗ nếu dính */
+  section[data-group] { scroll-margin-top: 8px; }
+  .story { padding: 12px; }
+  .filters .count { width: 100%; margin-left: 0; }
+}
+/* Bản tổng hợp: biểu đồ thanh bằng CSS, bảng chủ đề, dòng thời gian */
+.bars { list-style: none; padding: 0; margin: 8px 0; }
+.bars li { display: grid; grid-template-columns: minmax(7em, 34%) 1fr 3.2em; gap: 8px; align-items: center; padding: 3px 0; font-size: .9rem; }
+.bars .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars .track { background: var(--surface-2); border-radius: 4px; height: 10px; overflow: hidden; }
+.bars .fill { display: block; height: 100%; background: var(--link); border-radius: 4px; }
+.bars .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.up { color: var(--ok); } .down { color: var(--err); } .flat { color: var(--muted); }
+.daylink { font-size: .8rem; }
+.event { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 10px 0; }
+.event h4 { margin: 0 0 6px; font-size: 1rem; }
+.event ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+.timeline h3 { font-size: 1rem; margin: 20px 0 6px; color: var(--muted); }
+.note { color: var(--muted); font-size: .9rem; }
+@media (max-width: 520px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .bars li { grid-template-columns: minmax(8em, 50%) 1fr 2.6em; }
+}</style>
+<script>
+// Chế độ sáng/tối: Tự động -> Sáng -> Tối; nhớ lựa chọn trên trình duyệt (nếu được phép)
+(function () {
+  var KEY = "digest-theme";
+  var LABEL = { auto: "Giao diện: tự động", light: "Giao diện: sáng", dark: "Giao diện: tối" };
+  var root = document.documentElement;
+  function load() { try { return localStorage.getItem(KEY) || "auto"; } catch (e) { return "auto"; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function apply(v) {
+    if (v === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", v);
+    var b = document.getElementById("theme-btn"); if (b) b.textContent = LABEL[v];
+  }
+  var current = load(); apply(current);
+  document.addEventListener("DOMContentLoaded", function () {
+    apply(current);
+    var b = document.getElementById("theme-btn");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      current = current === "auto" ? "light" : current === "light" ? "dark" : "auto";
+      save(current); apply(current);
+    });
+  });
+})();</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="topbar">
+    <nav>
+      <a href="../index.html">Mục lục</a>
+<a href="2026-W50.html">← Tuần 50/2026</a>    </nav>
+    <button class="theme" id="theme-btn" type="button">Giao diện: tự động</button>
+  </div>
+<h1>Bản tin tuần 51/2026<br><small>14/12/2026 – 20/12/2026</small></h1>
+<div class="stats">
+  <span class="stat"><b>313</b> tin</span>
+  <span class="stat"><b>125</b> Quan trọng</span>
+  <span class="stat"><b>188</b> Đáng chú ý</span>
+  <span class="stat"><b>6</b> ngày có bản tin</span>
+</div>
+<p class="note">Thiếu bản tin của 1 ngày; số liệu chỉ tính trên các ngày có dữ liệu.</p>
+<ul class="toc">
+  <li><a href="#noi-bat">Tin nổi bật</a></li>
+<li><a href="#nhieu-ngay">Đưa tin nhiều ngày</a></li>  <li><a href="#chu-de">Chủ đề</a></li>
+<li><a href="#nghien-cuu">Nghiên cứu đáng đọc</a></li>  <li><a href="#so-lieu">Số liệu</a></li>
+</ul>
+</header>
+<main>
+
+
+<section id="noi-bat">
+  <h2>Tin nổi bật</h2>
+<article class="story" id="h-0eed3d618a">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Blog</span>
+<span>· 3 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-0eed3d618a">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model" target="_blank" rel="noopener noreferrer">NVIDIA Mô hình dự đoán ngôn ngữ bảng của Kumo-Labs mang lại khả năng học theo ngữ cảnh cho bảng LLMs</a>
+  </h4>
+<p class="orig" lang="en">NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</p><p class="summary">Các mô hình nền tảng đa dụng có thể hoạt động như agents sử dụng robot, điều khiển robot thông qua các minh họa trong ngữ cảnh mà không cần đào tạo riêng cho từng nhiệm vụ. Tuy nhiên, phải thu thập các minh họa của chuyên gia cho từng nhiệm vụ và từng robot, điều này hạn chế việc sử dụng các mô hình khi không có dữ liệu đó. Chúng tôi đề xuất phương pháp học trong ngữ cảnh tự thực hiện, trong đó agent sử dụng robot xây dựng bản trình diễn của riêng mình từ kinh nghiệm trong quá trình triển khai.</p></article><article class="story" id="h-c3a6f5e2e8">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-c3a6f5e2e8">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.21234" target="_blank" rel="noopener noreferrer">PreMortem: Dự đoán lợi ích của việc thay đổi mã Agentic</a>
+  </h4>
+<p class="orig" lang="en">PreMortem: Predicting the Payoff of Agentic Code Changes</p><p class="summary">Lập trình và nghiên cứu tự động agents cải thiện các chương trình thông qua thử nghiệm lặp, tuy nhiên hầu hết các thay đổi được đề xuất đều không cải thiện được số liệu mục tiêu. Chúng tôi nghiên cứu xem liệu các thẩm phán LLM có thể dự đoán kết quả của những thay đổi này trước khi thực hiện tốn kém hay không.</p></article><article class="story" id="h-f00a61d1be">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-f00a61d1be">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.19433" target="_blank" rel="noopener noreferrer">Báo cáo kỹ thuật OpenOCRv2: Hướng tới kỷ nguyên 2.0 của các hệ thống OCR tổng quát Open-Source</a>
+  </h4>
+<p class="orig" lang="en">OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems</p><p class="summary">Hệ thống nhận dạng ký tự quang học (OCR) thực tế cần trả về cả văn bản trong hình ảnh và vị trí của văn bản đó một cách chính xác và hiệu quả trên các cảnh, tài liệu và ngôn ngữ khác nhau. Các mô hình thị giác-ngôn ngữ (VLM) tổng quát có thể tạo ra văn bản ảo giác, gặp khó khăn với việc định vị văn bản và khó triển khai trên các thiết bị biên. Các hệ thống OCR chuyên dụng như OpenOCR thế hệ đầu tiên đọc văn bản hiệu quả hơn nhưng vẫn bị hạn chế bởi khả năng của mô hình.</p></article><article class="story" id="h-7a9113cf76">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-7a9113cf76">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.19038" target="_blank" rel="noopener noreferrer">ArcheOne-3D: Định vị bất kỳ đối tượng 3D nào trong môi trường thực tế</a>
+  </h4>
+<p class="orig" lang="en">ArcheOne-3D: Grounding Any 3D Object in the Wild</p><p class="summary">Các mô hình ngôn ngữ lớn đa phương thức (MLLM) đã thiết lập một giao diện đa dụng để hiểu ngôn ngữ thị giác, cho phép đạt hiệu suất cao trong nhiều nhiệm vụ thị giác khác nhau. Tuy nhiên, hầu hết các MLLM hiện có vẫn cơ bản tập trung vào không gian 2D. Những mô hình này là không đủ cho các hệ thống trí tuệ không gian phải tương tác với thế giới vật lý, nơi các hướng dẫn cần liên quan đến các đối tượng trong không gian 3D.</p></article><article class="story" id="h-f33ffe9324">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-f33ffe9324">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.18501" target="_blank" rel="noopener noreferrer">OpenPhysics-Bench: Đo lường nghiên cứu AI tự động ở biên giới của vật lý</a>
+  </h4>
+<p class="orig" lang="en">OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</p><p class="summary">Liệu AI tự trị agents có thể đạt được những tiến bộ có thể kiểm chứng đối với các bài toán mở trong lĩnh vực vật lý không? Để trả lời câu hỏi này, cần phải đo lường tiến bộ khoa học khi chưa biết giải pháp tối ưu. Chúng tôi xin giới thiệu OpenPhysics-Bench, một benchmark gồm 50 nhiệm vụ nghiên cứu thuộc bảy lĩnh vực con của vật lý, trong đó có 41 bài toán nghiên cứu chưa có lời giải.</p></article><article class="story" id="h-80b37d1f62">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-17.html#s-80b37d1f62">bản ngày 17/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.21257" target="_blank" rel="noopener noreferrer">InnovatorVL-v2: Mô hình ngôn ngữ lớn đa phương thức cho hoạt động khám phá khoa học và ứng dụng trong ngành</a>
+  </h4>
+<p class="orig" lang="en">InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry</p><p class="summary">Chúng tôi xin giới thiệu InnovatorVL-v2, một mô hình đa phương thức dày đặc với 9 tỷ tham số, được xây dựng trên nền tảng Qwen3.5-9B-Base. Mô hình này giúp củng cố cả khả năng hiểu biết chung lẫn hiểu biết khoa học thông qua quy trình đào tạo tập trung vào việc tuyển chọn có hệ thống các ngữ liệu đa phương thức công khai. Quy trình đào tạo kết hợp việc lựa chọn dữ liệu, tổng hợp hướng dẫn, tối ưu hóa hỗn hợp và phân bổ tín dụng cấp độ token.</p></article><article class="story" id="h-3144ce15aa">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-18.html#s-3144ce15aa">bản ngày 18/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.19034" target="_blank" rel="noopener noreferrer" lang="en">PLAMI: Efficient Robot Agents for Long-Horizon Manipulation</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article><article class="story" id="h-72262e66d4">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-18.html#s-72262e66d4">bản ngày 18/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.11568" target="_blank" rel="noopener noreferrer" lang="en">What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article><article class="story" id="h-23695ecd0b">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Google DeepMind</span>
+<span>· 3 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-17.html#s-23695ecd0b">bản ngày 17/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/" target="_blank" rel="noopener noreferrer">Nâng tầm phòng thủ mạng tiên phong với Gemini Titanium</a>
+  </h4>
+<p class="orig" lang="en">Advancing frontier cyber defense with Gemini Titanium</p><p class="summary">Công ty cho biết mô hình mạng tiên phong chuyên dụng đầu tiên của Google có các khả năng đáng kể và đã được sử dụng để giúp các nhà nghiên cứu phát hiện zero-day lỗ hổng trong các hệ thống quan trọng.</p></article><article class="story" id="h-0ccf764b09">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-0ccf764b09">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.22658" target="_blank" rel="noopener noreferrer">ScaleMore: Mở rộng các biểu diễn chuyển động của đối tượng cho thao tác robot</a>
+  </h4>
+<p class="orig" lang="en">ScaleMore: Scaling Object Motion Representations for Robotic Manipulation</p><p class="summary">Các mô hình hành động trong thế giới thường gặp khó khăn trong việc tổng hợp các pixel dư thừa thay vì mô hình hóa động lực học vật lý của đối tượng. Để giải quyết vấn đề này, chúng tôi giới thiệu ScaleMore, một khung mới chuyển trọng tâm từ việc tạo pixel sang việc tạo chuyển động theo không gian-thời gian, lấy đối tượng làm trung tâm.</p></article><article class="story" id="h-344720415c">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-344720415c">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.21487" target="_blank" rel="noopener noreferrer">Cảm ơn vì đã thất bại: Tìm kiếm tốt hơn trong thời gian kiểm tra từ những lần thử không thành công</a>
+  </h4>
+<p class="orig" lang="en">Thanks for Failing: Better Test-Time Search from Wrong Attempts</p><p class="summary">Các phương pháp điều chỉnh quy mô thời gian kiểm thử (TTS) đóng vai trò trung tâm trong cả quy trình đánh giá LLM và quy trình sau đào tạo. Các phương pháp này không chỉ cải thiện độ chính xác trong thời gian suy luận mà còn hỗ trợ lấy mẫu loại bỏ và tạo quỹ đạo được hướng dẫn bởi tìm kiếm hoặc bộ xác minh cho học tăng cường. Đối với việc tạo ra các chuỗi hành động, các phương pháp TTS thường bao gồm hai yếu tố cơ bản: lấy mẫu độc lập từ một ngữ cảnh chung và lấy mẫu tuần tự dựa trên các lần thử trước đó.</p></article><article class="story" id="h-415067569b">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-415067569b">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.22396" target="_blank" rel="noopener noreferrer">Video HiDream: Phát triển trí tuệ vật lý và trí tuệ nhân quả từ thế hệ bản địa đến các thế giới Agentic, có thể lập trình và tương tác</a>
+  </h4>
+<p class="orig" lang="en">HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds</p><p class="summary">Trí tuệ tạo video không chỉ phụ thuộc vào độ chân thực về mặt hình ảnh, mà còn phụ thuộc vào sự chân thực của động lực học vật lý và các hệ quả nhân quả. Báo cáo này giới thiệu một loạt các mô hình HiDream Video, cụ thể là \textbf{HiDream-O1-Video} và \textbf{HiDream-A1}, như những lộ trình bổ trợ để hướng tới mục tiêu này.</p></article><article class="story" id="h-4c594982b4">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-4c594982b4">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.20551" target="_blank" rel="noopener noreferrer">SENS: LLM tự phát triển thông qua OPD để tổng hợp dựa trên nhu cầu</a>
+  </h4>
+<p class="orig" lang="en">SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis</p><p class="summary">Sự tự phát triển bền vững của LLM phụ thuộc vào việc liên tục tạo ra dữ liệu đào tạo phù hợp với trạng thái hiện tại của mô hình, thay vì dựa vào các ngữ liệu tĩnh hoặc tự tay tăng độ phức tạp bề mặt.</p></article><article class="story" id="h-a1bca4abed">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-a1bca4abed">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.06439" target="_blank" rel="noopener noreferrer">Flux học viết</a>
+  </h4>
+<p class="orig" lang="en">Flux Learns to Write</p><p class="summary">Mô hình khuếch tán đa phương thức Transformers (MM-DiT) cùng xử lý hình ảnh và văn bản tokens, đưa ra phản hồi từ hình ảnh sang văn bản và ngữ nghĩa dựa trên hình ảnh ngầm định, khiến chúng trở nên đầy hứa hẹn cho việc hiểu và tạo ra nội dung một cách thống nhất.</p></article><article class="story" id="h-3ef6ee814e">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-18.html#s-3ef6ee814e">bản ngày 18/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.23105" target="_blank" rel="noopener noreferrer" lang="en">What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article><article class="story" id="h-57fa64c29c">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-18.html#s-57fa64c29c">bản ngày 18/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.25958" target="_blank" rel="noopener noreferrer" lang="en">Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article><article class="story" id="h-2c6e940355">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-19.html#s-2c6e940355">bản ngày 19/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.29072" target="_blank" rel="noopener noreferrer">PEAR-Go: Học cách sử dụng robot hiệu quả</a>
+  </h4>
+<p class="orig" lang="en">PEAR-Go: Learning to Use Robots Efficiently</p><p class="summary">Robot-use agents (RUA) điều khiển robot bằng các mô hình suy luận đa dụng. Học tăng cường với phần thưởng thành công nhị phân đào tạo chúng tốt nhưng với chi phí cao. Chúng tôi cho rằng chi phí này xuất phát từ hai hạn chế của phần thưởng nhị phân. Nó không thể phân biệt được những lần thất bại suýt thành công với những lần không có tiến triển. Nó cũng không thể phân biệt được những thành công có quá trình suy luận ngắn với những thành công có quá trình suy luận dài.</p></article><article class="story" id="h-4a61230312">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-19.html#s-4a61230312">bản ngày 19/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.29408" target="_blank" rel="noopener noreferrer">AutoCV-Bench: Các mô hình tiên phong có thể tự động giải quyết các vấn đề về thị giác máy tính không?</a>
+  </h4>
+<p class="orig" lang="en">AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?</p><p class="summary">Các mô hình tiên tiến thể hiện khả năng hiểu ngữ nghĩa mạnh mẽ, nhưng suy luận trực quan trực tiếp vẫn không đáng tin cậy đối với các nhiệm vụ đòi hỏi độ chính xác cao và tốn kém khi áp dụng ở quy mô lớn. Thay vì sử dụng chúng làm công cụ dự đoán, chúng tôi nghiên cứu kỹ thuật thị giác máy tính tự động, trong đó các mô hình tiên tiến xây dựng các hệ thống thị giác có thể triển khai.</p></article><article class="story" id="h-b432117009">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-19.html#s-b432117009">bản ngày 19/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.27404" target="_blank" rel="noopener noreferrer">COOK-E: Vượt ra ngoài các nhiệm vụ đơn lẻ, hướng tới sự hợp tác giữa con người và robot trong các nhiệm vụ nhà bếp dài hạn</a>
+  </h4>
+<p class="orig" lang="en">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</p><p class="summary">Các chính sách được hiện thực hóa hiện tại đã sẵn sàng để cộng tác với con người thực chưa? Mặc dù sự hợp tác đáng tin cậy giữa con người và robot (HRC) đòi hỏi phải đánh giá chung về khả năng thao tác, lập kế hoạch, giao tiếp và độ trễ của robot, nhưng các benchmarks hiện có thường đánh giá những khả năng này trong môi trường không có con người, với các đối tác được lập trình sẵn hoặc trong các thiết lập đơn giản hóa, và chúng bỏ qua độ trễ suy luận.</p></article><article class="story" id="h-7df2261b84">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>TechCrunch – AI</span>
+<span>· 4 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-17.html#s-7df2261b84">bản ngày 17/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/" target="_blank" rel="noopener noreferrer">Google sẽ cho phép các trường học tắt tính năng AI trong Tìm kiếm sau thỏa thuận bồi thường 1 tỷ USD với FTC</a>
+  </h4>
+<p class="orig" lang="en">Google will let schools switch off AI in Search after $1B FTC settlement</p><p class="summary">Google trước đây từng tuyên bố rằng AI và Tìm kiếm được tích hợp quá chặt chẽ, nên các trường học không thể tắt các tính năng AI mà không mất quyền truy cập vào Tìm kiếm.</p></article><article class="story" id="h-7eeea3425c">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-7eeea3425c">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.20313" target="_blank" rel="noopener noreferrer">NexTron: Công cụ đào tạo thế hệ tiếp theo cho các mô hình tiên phong</a>
+  </h4>
+<p class="orig" lang="en">NexTron: Next-Generation Training Engine for Frontier Models</p><p class="summary">Chi phí để phát triển trí tuệ tiên tiến phụ thuộc vào phần mềm nhiều như phụ thuộc vào phần cứng. Chúng tôi xin giới thiệu NexTron, công cụ đào tạo không phụ thuộc vào GPU của Physion Labs, mang đến một mô hình mới cho việc đào tạo mô hình bằng cách phá vỡ sự phụ thuộc truyền thống của quy mô mô hình và hiệu quả đào tạo vào dung lượng bộ nhớ GPU thông qua kiến trúc lấy RAM làm trung tâm: các trạng thái mô hình bền vững nằm trong RAM của máy chủ, trong khi bộ nhớ băng thông cao (HBM) GPU chỉ chứa tập hợp làm việc…</p></article><article class="story" id="h-69aa693c4a">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Krebs on Security</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-17.html#s-69aa693c4a">bản ngày 17/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener noreferrer">Các công cụ tấn công AI đang tạo ra các yêu cầu bổ sung ký quỹ đối với nợ kỹ thuật</a>
+  </h4>
+<p class="orig" lang="en">AI Attack Tools are Making Margin Calls on Tech Debt</p><p class="summary">Sự gia tăng gần đây của các nền tảng tấn công mạng dựa trên AI dễ sử dụng đã gây ra một làn sóng vi phạm dữ liệu và sự cố công nghệ trên khắp các doanh nghiệp Mỹ và chính phủ Hoa Kỳ trong những tuần gần đây.</p></article><article class="story" id="h-7f286e52ee">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-17.html#s-7f286e52ee">bản ngày 17/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.15996" target="_blank" rel="noopener noreferrer">Edge-Expert VLA: Tích hợp đa góc nhìn hiệu quả cho các mô hình thị giác-ngôn ngữ-hành động</a>
+  </h4>
+<p class="orig" lang="en">Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models</p><p class="summary">Các mô hình Thị giác-Ngôn ngữ-Hành động (VLA) được hưởng lợi từ các góc nhìn camera bổ sung giúp giảm thiểu tình trạng che khuất và tầm nhìn hạn chế trong thao tác robot. Tuy nhiên, việc xử lý đa góc nhìn thông thường làm tăng chi phí mã hóa hình ảnh và đưa nhiều tokens hình ảnh vào Mô hình Thị giác-Ngôn ngữ (VLM) lớn, làm tăng đáng kể lượng tính toán trong quá trình huấn luyện và suy luận.</p></article><article class="story" id="h-09d1b085e5">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-18.html#s-09d1b085e5">bản ngày 18/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.21936" target="_blank" rel="noopener noreferrer" lang="en">Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article><article class="story" id="h-70025ebda4">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-18.html#s-70025ebda4">bản ngày 18/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.25636" target="_blank" rel="noopener noreferrer" lang="en">Apriel Agent Preview: Efficient Post-Training for Enterprise Agents</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article></section>
+
+<section id="nhieu-ngay">
+  <h2>Sự kiện được đưa tin nhiều ngày</h2>
+  <div class="event">
+    <h4>ASR tiếng Ả Rập với NVIDIA Nemotron 3.5 Transcribe: Tại sao Prompt ngôn ngữ lại quan trọng</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-16.html#s-5bd7598faf">16/12/2026</a>:
+        NVIDIA Nemotron 3.5 Decision mang lại các quyết định nhanh chóng, chính xác cho AI Agents <span class="note">(NVIDIA Technical Blog)</span></li>
+      <li><a href="../daily/2026/2026-12-18.html#s-b5196cea99">18/12/2026</a>:
+        JevAgent: Bringing Decision Models into Agent Systems <span class="note">(Hugging Face Daily Papers)</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-e86c773126">19/12/2026</a>:
+        ASR tiếng Ả Rập với NVIDIA Nemotron 3.5 Transcribe: Tại sao Prompt ngôn ngữ lại quan trọng <span class="note">(Hugging Face Blog)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Yêu cầu lớn nhất của người dùng Claude là sự an toàn của AI</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-14.html#s-009ee34a54">14/12/2026</a>:
+        Yêu cầu lớn nhất của người dùng Claude là sự an toàn của AI <span class="note">(TechCrunch – AI)</span></li>
+      <li><a href="../daily/2026/2026-12-18.html#s-dd7959584f">18/12/2026</a>:
+        Frontier labs aren’t opening up AI chatbots for user safety testing <span class="note">(TechCrunch – AI)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>OpenPhysics-Bench: Đo lường nghiên cứu AI tự động ở biên giới của vật lý</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-16.html#s-f33ffe9324">16/12/2026</a>:
+        OpenPhysics-Bench: Đo lường nghiên cứu AI tự động ở biên giới của vật lý <span class="note">(Hugging Face Daily Papers)</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-7937d54a3b">19/12/2026</a>:
+        Luôn cập nhật thông tin: Đo lường sự giám sát của con người đối với nghiên cứu AI có sự hỗ trợ của agent <span class="note">(OpenAI News)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Video HiDream: Phát triển trí tuệ vật lý và trí tuệ nhân quả từ thế hệ bản địa đến các thế giới Agentic, có thể lập trình và tương tác</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-16.html#s-415067569b">16/12/2026</a>:
+        Video HiDream: Phát triển trí tuệ vật lý và trí tuệ nhân quả từ thế hệ bản địa đến các thế giới Agentic, có thể lập trình và tương tác <span class="note">(arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR))</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-2ca744f51f">19/12/2026</a>:
+        WorldAtlas: Một Benchmark quy mô lớn thống nhất để tạo ra thế giới hướng tới trí tuệ thế giới <span class="note">(Hugging Face Daily Papers)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Giới thiệu GPT-Live-1.2 với tính năng video song công toàn phần</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-16.html#s-1c1029e3ac">16/12/2026</a>:
+        Giới thiệu Diffusers.js: Tạo hình ảnh, video và nhạc cục bộ trong trình duyệt của bạn <span class="note">(Hugging Face Blog)</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-3aeade938f">19/12/2026</a>:
+        Giới thiệu GPT-Live-1.2 với tính năng video song công toàn phần <span class="note">(OpenAI News)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Claude hiện cho phép bạn tạo các tiện ích trên iOS và Android</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-16.html#s-9eb48f9693">16/12/2026</a>:
+        Claude hiện cho phép bạn tạo các tiện ích trên iOS và Android <span class="note">(TechCrunch – AI)</span></li>
+      <li><a href="../daily/2026/2026-12-18.html#s-c8e41075ba">18/12/2026</a>:
+        Lovable now lets you vibe-code native iOS and Android apps <span class="note">(TechCrunch – AI)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Tin tặc tự động hóa việc khai thác lỗ hổng NemesIIS bằng mã độc tự phát tán malware</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-16.html#s-621cf94f88">16/12/2026</a>:
+        Tin tặc tự động hóa việc khai thác lỗ hổng NemesIIS bằng mã độc tự phát tán malware <span class="note">(BleepingComputer)</span></li>
+      <li><a href="../daily/2026/2026-12-18.html#s-dec7570421">18/12/2026</a>:
+        NemesIIS exploitation: From reconnaissance to ransomware <span class="note">(BleepingComputer)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Nền tảng giao dịch mới của Public được xây dựng dựa trên AI</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-16.html#s-4444941c65">16/12/2026</a>:
+        Nền tảng giao dịch mới của Public được xây dựng dựa trên AI <span class="note">(The Verge – AI)</span></li>
+      <li><a href="../daily/2026/2026-12-18.html#s-05d1211086">18/12/2026</a>:
+        How Higgsfield built a fast-growing business around AI video <span class="note">(TechCrunch – AI)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>CVE-2025-29927: Lỗ hổng ủy quyền không chính xác trong Vercel Next.js</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-17.html#s-bb4f55c437">17/12/2026</a>:
+        CVE-2025-29927: Lỗ hổng ủy quyền không chính xác trong Vercel Next.js <span class="note">(CISA – Known Exploited Vulnerabilities)</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-cd6ee4f63c">19/12/2026</a>:
+        CVE-2026-152070: Lỗ hổng ủy quyền không đúng cách trong Acronis Backup <span class="note">(CISA – Known Exploited Vulnerabilities)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Dấu hiệu cảnh báo trong mã nguồn và lỗ hổng xác minh</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-17.html#s-ad3a04f96b">17/12/2026</a>:
+        Giải pháp cho mã rác AI có thể là xác minh chính thức <span class="note">(IEEE Spectrum – AI)</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-3be2180dd5">19/12/2026</a>:
+        Dấu hiệu cảnh báo trong mã nguồn và lỗ hổng xác minh <span class="note">(Communications of the ACM)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Từ trạng thái sang chuyển tiếp: Xem xét lại sự liên kết đại diện trong các mô hình hành động thế giới</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-17.html#s-091414cd58">17/12/2026</a>:
+        Từ trạng thái sang chuyển tiếp: Xem xét lại sự liên kết đại diện trong các mô hình hành động thế giới <span class="note">(Hugging Face Daily Papers)</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-22cc66b773">19/12/2026</a>:
+        ActAlign: Căn chỉnh biểu diễn nhận biết hành động cho các mô hình thị giác-ngôn ngữ-hành động có khả năng tổng quát hóa <span class="note">(Hugging Face Daily Papers)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Tin tặc lợi dụng lỗ hổng nghiêm trọng của FortiWeb để tạo các tài khoản quản trị giả mạo</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-17.html#s-f2ca3f4528">17/12/2026</a>:
+        Tin tặc lợi dụng lỗ hổng nghiêm trọng của FortiWeb để tạo các tài khoản quản trị giả mạo <span class="note">(BleepingComputer)</span></li>
+      <li><a href="../daily/2026/2026-12-18.html#s-5bda35eb4d">18/12/2026</a>:
+        Hackers now exploit max-severity SAP NetWeaver flaw in attacks <span class="note">(BleepingComputer)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-18.html#s-09d1b085e5">18/12/2026</a>:
+        Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI <span class="note">(Hugging Face Daily Papers)</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-6c5c4712fc">19/12/2026</a>:
+        Đánh giá so sánh trí thông minh lưu động gắn liền với cơ thể <span class="note">(Hugging Face Daily Papers)</span></li>
+    </ul>
+  </div>
+  <div class="event">
+    <h4>CVE-2026-151754: Barracuda Email Security Gateway OS Command Injection Vulnerability</h4>
+    <ul>
+      <li><a href="../daily/2026/2026-12-18.html#s-5f9eac6d62">18/12/2026</a>:
+        CVE-2026-151754: Barracuda Email Security Gateway OS Command Injection Vulnerability <span class="note">(CISA – Known Exploited Vulnerabilities)</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-79661c01de">19/12/2026</a>:
+        CVE-2026-152079: Lỗ hổng chèn lệnh hệ điều hành trong Acronis Backup <span class="note">(CISA – Known Exploited Vulnerabilities)</span></li>
+      <li><a href="../daily/2026/2026-12-19.html#s-a228ddf7f3">19/12/2026</a>:
+        CVE-2026-146888: Lỗ hổng chèn lệnh hệ điều hành Mitel MiCollab <span class="note">(CISA – Known Exploited Vulnerabilities)</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="chu-de">
+  <h2>Chủ đề so với tuần 50/2026</h2>
+  <div class="table-scroll">
+  <table class="status">
+    <thead><tr><th>Chủ đề</th><th class="n">Kỳ này</th><th class="n">Kỳ trước</th><th class="n">Thay đổi</th></tr></thead>
+    <tbody>
+      <tr><td>Bảo mật</td><td class="n">64</td><td class="n">50</td>
+        <td class="n up">▲ +14</td></tr>
+      <tr><td>An toàn AI</td><td class="n">14</td><td class="n">11</td>
+        <td class="n up">▲ +3</td></tr>
+      <tr><td>Hạ tầng</td><td class="n">37</td><td class="n">38</td>
+        <td class="n down">▼ -1</td></tr>
+      <tr><td>Đa phương thức &amp; thị giác</td><td class="n">31</td><td class="n">38</td>
+        <td class="n down">▼ -7</td></tr>
+      <tr><td>Dữ liệu</td><td class="n">6</td><td class="n">20</td>
+        <td class="n down">▼ -14</td></tr>
+      <tr><td>AI nói chung</td><td class="n">123</td><td class="n">139</td>
+        <td class="n down">▼ -16</td></tr>
+      <tr><td>Mô hình mở &amp; đánh giá</td><td class="n">46</td><td class="n">72</td>
+        <td class="n down">▼ -26</td></tr>
+      <tr><td>Mô hình ngôn ngữ</td><td class="n">58</td><td class="n">86</td>
+        <td class="n down">▼ -28</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="nghien-cuu">
+  <h2>Nghiên cứu đáng đọc</h2>
+<article class="story" id="h-c3a6f5e2e8">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-c3a6f5e2e8">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.21234" target="_blank" rel="noopener noreferrer">PreMortem: Dự đoán lợi ích của việc thay đổi mã Agentic</a>
+  </h4>
+<p class="orig" lang="en">PreMortem: Predicting the Payoff of Agentic Code Changes</p><p class="summary">Lập trình và nghiên cứu tự động agents cải thiện các chương trình thông qua thử nghiệm lặp, tuy nhiên hầu hết các thay đổi được đề xuất đều không cải thiện được số liệu mục tiêu. Chúng tôi nghiên cứu xem liệu các thẩm phán LLM có thể dự đoán kết quả của những thay đổi này trước khi thực hiện tốn kém hay không.</p></article><article class="story" id="h-f00a61d1be">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-f00a61d1be">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.19433" target="_blank" rel="noopener noreferrer">Báo cáo kỹ thuật OpenOCRv2: Hướng tới kỷ nguyên 2.0 của các hệ thống OCR tổng quát Open-Source</a>
+  </h4>
+<p class="orig" lang="en">OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems</p><p class="summary">Hệ thống nhận dạng ký tự quang học (OCR) thực tế cần trả về cả văn bản trong hình ảnh và vị trí của văn bản đó một cách chính xác và hiệu quả trên các cảnh, tài liệu và ngôn ngữ khác nhau. Các mô hình thị giác-ngôn ngữ (VLM) tổng quát có thể tạo ra văn bản ảo giác, gặp khó khăn với việc định vị văn bản và khó triển khai trên các thiết bị biên. Các hệ thống OCR chuyên dụng như OpenOCR thế hệ đầu tiên đọc văn bản hiệu quả hơn nhưng vẫn bị hạn chế bởi khả năng của mô hình.</p></article><article class="story" id="h-7a9113cf76">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-7a9113cf76">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.19038" target="_blank" rel="noopener noreferrer">ArcheOne-3D: Định vị bất kỳ đối tượng 3D nào trong môi trường thực tế</a>
+  </h4>
+<p class="orig" lang="en">ArcheOne-3D: Grounding Any 3D Object in the Wild</p><p class="summary">Các mô hình ngôn ngữ lớn đa phương thức (MLLM) đã thiết lập một giao diện đa dụng để hiểu ngôn ngữ thị giác, cho phép đạt hiệu suất cao trong nhiều nhiệm vụ thị giác khác nhau. Tuy nhiên, hầu hết các MLLM hiện có vẫn cơ bản tập trung vào không gian 2D. Những mô hình này là không đủ cho các hệ thống trí tuệ không gian phải tương tác với thế giới vật lý, nơi các hướng dẫn cần liên quan đến các đối tượng trong không gian 3D.</p></article><article class="story" id="h-f33ffe9324">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-f33ffe9324">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.18501" target="_blank" rel="noopener noreferrer">OpenPhysics-Bench: Đo lường nghiên cứu AI tự động ở biên giới của vật lý</a>
+  </h4>
+<p class="orig" lang="en">OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</p><p class="summary">Liệu AI tự trị agents có thể đạt được những tiến bộ có thể kiểm chứng đối với các bài toán mở trong lĩnh vực vật lý không? Để trả lời câu hỏi này, cần phải đo lường tiến bộ khoa học khi chưa biết giải pháp tối ưu. Chúng tôi xin giới thiệu OpenPhysics-Bench, một benchmark gồm 50 nhiệm vụ nghiên cứu thuộc bảy lĩnh vực con của vật lý, trong đó có 41 bài toán nghiên cứu chưa có lời giải.</p></article><article class="story" id="h-80b37d1f62">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-17.html#s-80b37d1f62">bản ngày 17/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.21257" target="_blank" rel="noopener noreferrer">InnovatorVL-v2: Mô hình ngôn ngữ lớn đa phương thức cho hoạt động khám phá khoa học và ứng dụng trong ngành</a>
+  </h4>
+<p class="orig" lang="en">InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry</p><p class="summary">Chúng tôi xin giới thiệu InnovatorVL-v2, một mô hình đa phương thức dày đặc với 9 tỷ tham số, được xây dựng trên nền tảng Qwen3.5-9B-Base. Mô hình này giúp củng cố cả khả năng hiểu biết chung lẫn hiểu biết khoa học thông qua quy trình đào tạo tập trung vào việc tuyển chọn có hệ thống các ngữ liệu đa phương thức công khai. Quy trình đào tạo kết hợp việc lựa chọn dữ liệu, tổng hợp hướng dẫn, tối ưu hóa hỗn hợp và phân bổ tín dụng cấp độ token.</p></article><article class="story" id="h-3144ce15aa">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-18.html#s-3144ce15aa">bản ngày 18/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.19034" target="_blank" rel="noopener noreferrer" lang="en">PLAMI: Efficient Robot Agents for Long-Horizon Manipulation</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article><article class="story" id="h-72262e66d4">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-18.html#s-72262e66d4">bản ngày 18/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.11568" target="_blank" rel="noopener noreferrer" lang="en">What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article><article class="story" id="h-0ccf764b09">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-0ccf764b09">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.22658" target="_blank" rel="noopener noreferrer">ScaleMore: Mở rộng các biểu diễn chuyển động của đối tượng cho thao tác robot</a>
+  </h4>
+<p class="orig" lang="en">ScaleMore: Scaling Object Motion Representations for Robotic Manipulation</p><p class="summary">Các mô hình hành động trong thế giới thường gặp khó khăn trong việc tổng hợp các pixel dư thừa thay vì mô hình hóa động lực học vật lý của đối tượng. Để giải quyết vấn đề này, chúng tôi giới thiệu ScaleMore, một khung mới chuyển trọng tâm từ việc tạo pixel sang việc tạo chuyển động theo không gian-thời gian, lấy đối tượng làm trung tâm.</p></article><article class="story" id="h-344720415c">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-344720415c">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.21487" target="_blank" rel="noopener noreferrer">Cảm ơn vì đã thất bại: Tìm kiếm tốt hơn trong thời gian kiểm tra từ những lần thử không thành công</a>
+  </h4>
+<p class="orig" lang="en">Thanks for Failing: Better Test-Time Search from Wrong Attempts</p><p class="summary">Các phương pháp điều chỉnh quy mô thời gian kiểm thử (TTS) đóng vai trò trung tâm trong cả quy trình đánh giá LLM và quy trình sau đào tạo. Các phương pháp này không chỉ cải thiện độ chính xác trong thời gian suy luận mà còn hỗ trợ lấy mẫu loại bỏ và tạo quỹ đạo được hướng dẫn bởi tìm kiếm hoặc bộ xác minh cho học tăng cường. Đối với việc tạo ra các chuỗi hành động, các phương pháp TTS thường bao gồm hai yếu tố cơ bản: lấy mẫu độc lập từ một ngữ cảnh chung và lấy mẫu tuần tự dựa trên các lần thử trước đó.</p></article><article class="story" id="h-415067569b">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+<span>· 2 nguồn</span>    <span>·</span>
+    <a class="daylink" href="../daily/2026/2026-12-16.html#s-415067569b">bản ngày 16/12/2026</a>
+  </div>
+  <h4>
+    <a href="https://arxiv.org/abs/2612.22396" target="_blank" rel="noopener noreferrer">Video HiDream: Phát triển trí tuệ vật lý và trí tuệ nhân quả từ thế hệ bản địa đến các thế giới Agentic, có thể lập trình và tương tác</a>
+  </h4>
+<p class="orig" lang="en">HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds</p><p class="summary">Trí tuệ tạo video không chỉ phụ thuộc vào độ chân thực về mặt hình ảnh, mà còn phụ thuộc vào sự chân thực của động lực học vật lý và các hệ quả nhân quả. Báo cáo này giới thiệu một loạt các mô hình HiDream Video, cụ thể là \textbf{HiDream-O1-Video} và \textbf{HiDream-A1}, như những lộ trình bổ trợ để hướng tới mục tiêu này.</p></article></section>
+
+
+<section id="so-lieu">
+  <h2>Số liệu</h2>
+  <div class="grid2">
+    <div>
+      <h3 class="sub">Theo mục</h3>
+<ul class="bars">
+  <li><span class="name" title="Nghiên cứu">Nghiên cứu</span>
+      <span class="track"><span class="fill" style="width: 100.0%"></span></span>
+      <span class="n">135</span></li>
+  <li><span class="name" title="Bảo mật">Bảo mật</span>
+      <span class="track"><span class="fill" style="width: 43.7%"></span></span>
+      <span class="n">59</span></li>
+  <li><span class="name" title="Mô hình &amp; hệ thống AI mới">Mô hình &amp; hệ thống AI mới</span>
+      <span class="track"><span class="fill" style="width: 24.4%"></span></span>
+      <span class="n">33</span></li>
+  <li><span class="name" title="Tin khác">Tin khác</span>
+      <span class="track"><span class="fill" style="width: 24.4%"></span></span>
+      <span class="n">33</span></li>
+  <li><span class="name" title="Việt Nam">Việt Nam</span>
+      <span class="track"><span class="fill" style="width: 11.9%"></span></span>
+      <span class="n">16</span></li>
+  <li><span class="name" title="Chính sách &amp; đạo đức AI">Chính sách &amp; đạo đức AI</span>
+      <span class="track"><span class="fill" style="width: 8.9%"></span></span>
+      <span class="n">12</span></li>
+  <li><span class="name" title="Phần mềm &amp; công cụ">Phần mềm &amp; công cụ</span>
+      <span class="track"><span class="fill" style="width: 7.4%"></span></span>
+      <span class="n">10</span></li>
+  <li><span class="name" title="Hạ tầng &amp; phần cứng">Hạ tầng &amp; phần cứng</span>
+      <span class="track"><span class="fill" style="width: 6.7%"></span></span>
+      <span class="n">9</span></li>
+  <li><span class="name" title="Kinh doanh &amp; ngành">Kinh doanh &amp; ngành</span>
+      <span class="track"><span class="fill" style="width: 4.4%"></span></span>
+      <span class="n">6</span></li>
+</ul>    </div>
+    <div>
+      <h3 class="sub">Theo nguồn gốc</h3>
+<ul class="bars">
+  <li><span class="name" title="Hugging Face Daily Papers">Hugging Face Daily Papers</span>
+      <span class="track"><span class="fill" style="width: 100.0%"></span></span>
+      <span class="n">74</span></li>
+  <li><span class="name" title="CISA – Known Exploited Vulnerabilities">CISA – Known Exploited Vulnerabilities</span>
+      <span class="track"><span class="fill" style="width: 43.2%"></span></span>
+      <span class="n">32</span></li>
+  <li><span class="name" title="TechCrunch – AI">TechCrunch – AI</span>
+      <span class="track"><span class="fill" style="width: 35.1%"></span></span>
+      <span class="n">26</span></li>
+  <li><span class="name" title="BleepingComputer">BleepingComputer</span>
+      <span class="track"><span class="fill" style="width: 31.1%"></span></span>
+      <span class="n">23</span></li>
+  <li><span class="name" title="The Verge – AI">The Verge – AI</span>
+      <span class="track"><span class="fill" style="width: 23.0%"></span></span>
+      <span class="n">17</span></li>
+  <li><span class="name" title="VnExpress Số hóa">VnExpress Số hóa</span>
+      <span class="track"><span class="fill" style="width: 21.6%"></span></span>
+      <span class="n">16</span></li>
+  <li><span class="name" title="arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)">arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</span>
+      <span class="track"><span class="fill" style="width: 20.3%"></span></span>
+      <span class="n">15</span></li>
+  <li><span class="name" title="OpenAI News">OpenAI News</span>
+      <span class="track"><span class="fill" style="width: 18.9%"></span></span>
+      <span class="n">14</span></li>
+  <li><span class="name" title="Wired – AI">Wired – AI</span>
+      <span class="track"><span class="fill" style="width: 17.6%"></span></span>
+      <span class="n">13</span></li>
+  <li><span class="name" title="Hugging Face Blog">Hugging Face Blog</span>
+      <span class="track"><span class="fill" style="width: 17.6%"></span></span>
+      <span class="n">13</span></li>
+  <li><span class="name" title="Hacker News">Hacker News</span>
+      <span class="track"><span class="fill" style="width: 14.9%"></span></span>
+      <span class="n">11</span></li>
+  <li><span class="name" title="Communications of the ACM">Communications of the ACM</span>
+      <span class="track"><span class="fill" style="width: 9.5%"></span></span>
+      <span class="n">7</span></li>
+  <li><span class="name" title="Ars Technica">Ars Technica</span>
+      <span class="track"><span class="fill" style="width: 8.1%"></span></span>
+      <span class="n">6</span></li>
+  <li><span class="name" title="Nature Machine Intelligence">Nature Machine Intelligence</span>
+      <span class="track"><span class="fill" style="width: 8.1%"></span></span>
+      <span class="n">6</span></li>
+  <li><span class="name" title="MIT Technology Review – AI">MIT Technology Review – AI</span>
+      <span class="track"><span class="fill" style="width: 6.8%"></span></span>
+      <span class="n">5</span></li>
+</ul>    </div>
+  </div>
+  <h3 class="sub">Từ khóa xuất hiện nhiều</h3>
+  <p class="kw"><span>AI · 121</span><span>CVE · 34</span><span>benchmark · 25</span><span>inference · 23</span><span>benchmarks · 19</span><span>agentic · 19</span><span>vision-language · 15</span><span>multimodal · 15</span><span>reasoning · 14</span><span>breach · 13</span><span>LLM · 12</span><span>AI agents · 11</span><span>GPU · 10</span><span>alignment · 10</span><span>hackers · 10</span></p>
+</section>
+</main>
+<footer>
+<div class="pager">
+  <span><a href="2026-W50.html">← Tuần 50/2026</a></span>
+  <span></span>
+</div>
+<p>Số liệu tính từ các bản ngày trong kỳ. Tạo lúc 12:49 21/12.</p>
+<p>Tạo tự động bởi <a href="https://github.com/tuankchls-blip/Tuan">ai-daily-digest</a>. Tin được tóm lược từ nguồn gốc; bấm tiêu đề để đọc bài đầy đủ.</p>
+</footer>
+</div>
+</body>
+</html>
