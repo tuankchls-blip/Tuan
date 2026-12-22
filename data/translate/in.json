@@ -1,17 +1,282 @@
 [
   {
-    "id": "ca4e49265755abc04bf3de5345a9799226b5bc25",
-    "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
-    "summary": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry."
+    "id": "c409d3906cba4276fff9931c49d92e36263ba7f9",
+    "title": "Demystifying Thinking With Images",
+    "summary": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate without TWI, and on high-resolution images it retains most of the gain from grounding alone, without depending on the content of focus. (ii) Given a minimum input resolution to locate grounding, the performance gain of TWI grows with the resolution gap between the input image and the maximum pixels the…"
   },
   {
-    "id": "42f62d9a9131ce5326c7d1f8483a206b97e4d110",
-    "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
-    "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home."
+    "id": "353ec62059fd87fda7d7b1084da230224133c38c",
+    "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+    "summary": "Pricing will remain the same for both models."
   },
   {
-    "id": "78227ba9ce8c6856ab4833b258e1543549ceb275",
-    "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-    "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to keep up. In a casually"
+    "id": "758bc81322eb8f18d34f150dbb505b38fab24d74",
+    "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+    "summary": "Streaming 3D reconstruction recovers camera poses and scene geometry online from video streams. Its central challenge is to preserve long- and short-range geometric evidence with bounded memory and per-frame computation, while limiting error accumulation over long sequences. To address this challenge, we present Delta3R, a streaming reconstruction model built around Frame-wise Delta Attention (FDA). FDA jointly updates a fixed-size recurrent state using all tokens in an incoming frame, with content-adaptive write strengths. This frame-wise delta rule enables bidirectional intra-frame interaction while preserving cross-frame causality. Equipped with the bespoke chunkwise update implementation, it reduces module-level peak memory by approximately 40% compared with token-wise KDA. Anchored sliding-window attention complements recurrent memory with local correspondence, while intermediate camera supervision and residual relative pose refinement support geometric feature learning and trajectory estimation. On the extended SpatialBench Dense benchmark covering 119 scenes from 16 datasets, Direct Mode already surpasses competing streaming and optimization-based methods in AUC@30, depth…"
+  },
+  {
+    "id": "4f09e38c2d15ea7381edcd322b627a365d518e9e",
+    "title": "PITA: Unified Multimodal Flow Modeling in Raw Pixel Space",
+    "summary": "Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs. This design imposes a single-encoder trade-off between spatial structure and semantics, adds deployment overhead, and relies on lossy fixed-resolution representations. In this work, we propose PITA, a unified continuous multimodal flow operating directly on raw pixels without external visual encoders or decoders at inference. During training, PITA internalizes complementary geometric and semantic priors into a middle Transformer layer through bidirectional dual-teacher alignment, paired with stabilized single-pass pixel-text flow modeling and confidence-gated parallel text decoding. Controlled comparisons show that training-time dual-teacher supervision breaks the single-encoder trade-off of frozen codecs with less than half the deployed parameters, improves steadily with model scale, and also boosts the weaker modality of frozen-codec backbones. Trained from scratch without pretrained language models, PITA matches or surpasses strong generation-only, LLM-initialized, and latent-flow…"
+  },
+  {
+    "id": "edf8337a9616c30b914bf7ae42f56e1a60b4499c",
+    "title": "Can Video Generation Models Really Learn to Reason?",
+    "summary": "Recent studies suggest that pretrained video generation models already have visual reasoning potential, and apply post-training to develop generalizable reasoning. Yet a core question remains: can video generation models really learn to reason through post-training, or do they merely fit familiar task patterns? To answer this, we build VideoGym to train and evaluate models across seven generalization levels. It verifies the full video frame by frame, measuring generalization from trained tasks to combined rules, new tasks in the same categories, and another benchmark. Across these levels, tested base models can hardly complete our reasoning tasks, scoring near zero; post-trained models improve only within familiar task patterns and drop near zero on unseen tasks and on combined rules, even when each rule is mastered alone. The same generalization boundary holds across different model backbones, training sets, and SFT or RLVR post-training. Thus, current video generation models cannot really learn to reason through post-training alone: they replay familiar task patterns and remain visual renderers. Because standard video pretraining mainly teaches models to render described scenes…"
+  },
+  {
+    "id": "44f1a092a2b66e5cf3817bacdd2a8dc4626fe3c1",
+    "title": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
+    "summary": "While autonomous agents increasingly master software code and symbolic reasoning, synthesizing physical hardware remains an uncrossed chasm. Real-world printed circuit boards (PCBs) require agents to jointly navigate discrete spatial placement and continuous topological routing under unforgiving multi-physics constraints; yet prior benchmarks freeze components at human coordinates or evaluate 2D routing in isolation, obscuring how spatial layouts dictate pin escape, dynamic signal return, and 3-D packaging. To bridge this gap, we present PrimePCB, a benchmark derived from real-world open hardware that challenges agents to place and route unrouted, scrambled boards from scratch under strict conjunctive acceptance across four pillars: manufacturing (Builds), dynamic electrical SPICE (Works), 3-D enclosure fit (Fits), and layout craft (Craft). Evaluating 16 frontier systems, the overall trial success rate is 17.2%. The best avg@3 is 52.7%, task coverage reaches 76.0%, and the highest repeatable closure rate across three trials is 26.0%. Crucially, same-board paired audits expose a severe post-DRC cliff: among submissions passing 2D manufacturing DRC, 44.1% catastrophically fail…"
+  },
+  {
+    "id": "b46d12a8fa97e05e9a6ffc871ac5abc68ac7a36d",
+    "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+    "summary": "Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often delegating perception and grasping to external modules or producing step-level actions with limited access to calibrated 3D geometry. We present Native-RUA, an open-weight VLM post-trained to write executable Python subgoals from RGB views and robot state. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies. State-versioned memory carries forward usable 3D anchors and marks older observations for refresh after the scene changes. We curate robot trajectories and train the VLM to use general robot primitives through continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT. Native-RUA-9B achieves 51.3\\% success on RoboDojo, 55.6\\% on randomized…"
+  },
+  {
+    "id": "6c6bf9729b708b2e8a18ddfd88cd1543a9c5204c",
+    "title": "Introducing OpenAI Voyager",
+    "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results."
+  },
+  {
+    "id": "a41c99029e317da5fd48a9d7fc2dffc4a49d0216",
+    "title": "A forward look on AI foundation models in computational fluid dynamics",
+    "summary": "Nature Machine Intelligence, Published online: 21 December 2026; doi:10.1038/s42256-026-01342-5 Ashton et al. establish a transparent scaling framework for computational fluid dynamics foundation models, quantifying when simulation data generation or model training dominates compute, storage and cost."
+  },
+  {
+    "id": "324d29ff2f86e8c31dae7174aa79e33a1484bff7",
+    "title": "Hardening Neural Networks for Space",
+    "summary": "With recent excitement on deploying new computing platforms to space, it is clear that future deep learning models will increasingly be run in extremely hostile environments—places where the hardware itself is hard to protect, like spacecraft, particle detectors, and reactors. A model’s weights, stored in memory, remain susceptible to degradation from a high-energy particle that can flip bits and silently change the model’s performance. We introduce Projection Healing , a runtime defense that detects this damage and repairs both the weights and activations at inference time, without keeping extra copies of the network. On commodity hardware, it gives roughly a 2× increase in survivability. This post is based on the paper A Radiation-Hardened, Fault-Aware Quantized Neural Network That Self-Heals . Where these failures show up. High-radiation settings such as particle accelerators at CERN (left), a nuclear reactor core (center), and the James Webb Space Telescope (right). Instruments and flight software in these settings are already radiation-hardened. A deployed model usually is not. Image generated with Gemini. Our problem: even a single particle can be catastrophic Typical model…"
+  },
+  {
+    "id": "d7185ea5b9e127b455694f6724198ee1101b969d",
+    "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "summary": ""
+  },
+  {
+    "id": "161319e6b534ba7a23b8cd6c1027d39cf1fe1fb2",
+    "title": "GPT-Ada helps physicists make progress on decades-old problems",
+    "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time."
+  },
+  {
+    "id": "b809d75988a6d8c14346b3e54bdeb9f33ac7cc72",
+    "title": "Learning Continually from Inference Compute",
+    "summary": "Figure 1. Population serving. Left: today, every user is served the exact same model, and the compute spent serving it is not reused. Right: we propose population serving, where (1) we add a small amount of Gaussian noise to a common source model \\(\\theta_t\\) to create a population of \\(N\\) perturbations and serve users a population of models instead of a single model, (2) each perturbation serves its own users and is scored on the traffic it receives, and (3) the perturbations are periodically merged into a new source model \\(\\theta_{t+1}\\), from which a fresh population is drawn and served in the next serving window. TL;DR A deployed model can continually learn from the inference compute it already uses. We present a new inference paradigm called population serving : instead of serving every user the exact same weights, serve a population of \\(N\\) perturbations of a common model, score each perturbation on the real traffic it receives, and periodically merge the perturbations together to enable learning continually during inference, using only inference compute used to serve the model. Deployed models interact with millions of users every day, generating vast amounts of data and…"
+  },
+  {
+    "id": "fdec7fd16a073bbc11c2ae2aff29ef96fd561d56",
+    "title": "Learning parallel decoding for real-time quantum error correction",
+    "summary": "Nature Machine Intelligence, Published online: 21 December 2026; doi:10.1038/s42256-026-01337-2 A neural network that decodes quantum errors in parallel enables scalable, real-time quantum error correction, achieving high decoding accuracy on experimental data from multiple superconducting quantum processors and high decoding throughput on a single tensor processing unit at code distances up to 25."
+  },
+  {
+    "id": "825e5dcc6ac9b7cd9234dc4830655b483ed81eb7",
+    "title": "Differentiable free-energy surface as a variational approach to directly observing rare events using generative deep learning models",
+    "summary": "Nature Machine Intelligence, Published online: 21 December 2026; doi:10.1038/s42256-026-01361-2 Li et al. develop a variational generative framework that maps differentiable free-energy surfaces from molecular energy and directly generates rare-event configurations without simulation data, revealing reaction pathways and protein-folding states."
+  },
+  {
+    "id": "34ea1fa977bb2bb6540745e2a489c88c347fe3e2",
+    "title": "Updating claudes constitution",
+    "summary": ""
+  },
+  {
+    "id": "a1a890e0b687450fdaebf28d6b5efbdd3db5ff55",
+    "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+    "summary": ""
+  },
+  {
+    "id": "f63c4d8b71c53fa676cfc20c2a6bca90324ef12b",
+    "title": "The next generation of game development",
+    "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch."
+  },
+  {
+    "id": "996a2b0ffaad8494a0f1f19f34ed061177cab3a1",
+    "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+    "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red."
+  },
+  {
+    "id": "20c8fe844bd16de642983bca5752e4fa85546a40",
+    "title": "Earendil releases Pi Roam, an open source agentic operating system",
+    "summary": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system."
+  },
+  {
+    "id": "c354fc29f6cd965c0ae49e232307e869489f6fee",
+    "title": "TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents",
+    "summary": "Modern software and terminal agents are post-trained and evaluated inside uniform \"greenhouse\" containers with permissive defaults, creating a structural train-inference environment mismatch that hides whether models can genuinely adapt to heterogeneous hosts. We introduce TwinEnv-Bench, a counterfactual benchmark of 93 scripting, systems, and data-engineering tasks paired across baseline and single-variable shifted Linux sandboxes under identical explicit-contract prompts, workspaces, and host-isolated verifiers, contrasting error-surfacing interactive-exposed shifts against sample-silent yet host-discoverable deployment-latent shifts. Across nine frontier models and 5,022 paired trajectories, 99.0% baseline competence collapses to 48.3% End-to-End Target Pass@1 and 33.6% strict three-run reliability with zero reverse transitions, as failing latent runs exit prematurely at baseline effort while 57.0% of probed failures still fail to translate observed host constraints into boundary-safe code. Crucially, while task-agnostic pre-flight system prompts lift latent accuracy by up to 29.5 percentage points across all nine models, our causal controls and external-scaffold evaluations…"
+  },
+  {
+    "id": "9ab73ba829ec91638dc8b3c1da1f514cc0abb13c",
+    "title": "Can Weight-Space Programming Replace GRPO for LLM Post-Training?",
+    "summary": "Weight-space programming (WSP) has recently gained rapid traction for enabling frontier LLM agents to directly edit models' weights without gradients, raising the question of whether it can replace reinforcement learning for post-training. To investigate this, we evaluate WSP against GRPO under a matched protocol across language models and four reasoning benchmarks, introducing the Format-Content Split (FCS) to disentangle recovering unparsed correct answers from genuine content improvements. Experiments show that WSP functions as a format and termination repair rather than a substitute for GRPO. Specifically, WSP gains stem from questions whose base answer is unparsed or truncated; on questions with a parsed base answer, WSP improves only one of 20 settings, whereas GRPO improves 12. Ablations explain this pattern: WSP gains come mostly from rescaling the embeddings of one or two tokens, typically the end-of-turn token or the tokens that form the answer tags, which control when the model stops and how it marks its final answer. Consistent with this, the gains from constrained decoding, which needs no training and modifies no weights, match those of WSP, and WSP edits transfer…"
+  },
+  {
+    "id": "978f3b12691466c6be59fea534da5ea8e47094ea",
+    "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
+    "summary": "Activation oracles (AOs) are models trained to answer natural-language questions about a model's activations. Here, we investigate to what extent activation oracles are suitable as chain-of-thought (CoT) monitors to flag potentially dangerous reasoning traces. Crucially, we study AOs' efficacy on CoT-related tasks, whether AOs are able to extract more information than surfaced in the reasoning trace, and to what extent trained monitors are robust against distribution shift. To facilitate our experiments, we introduce CoTWatch, a benchmark of seven mid-reasoning monitoring tasks labeled by the monitored model's own behavior, with a multilingual split in Chinese, German, Persian, and Swahili. Our results show that existing AOs encode more information than their supplied answers -- which we call the readout gap. To close this gap, we train MonitorAO as a multi-task CoT monitor. MonitorAO turns out to be the strongest and best-calibrated AO on CoTWatch, matches the average performance of task-specific linear probes, and outperforms a trained transcript monitor (TTM) that reads the surfaced reasoning trace at matched positions, though not one reading the full trace. On existing…"
+  },
+  {
+    "id": "b720688acb97e81a6c362f25e448a11030654a17",
+    "title": "Instinct is the first AI agent given access to Amazon listings",
+    "summary": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer an approved Amazon shopping integration, after Amazon blocked other agents from shopping on its platform, including Meta's Muse. It's a significant achievement for Instinct, which"
+  },
+  {
+    "id": "d731ff431087baf7a5bdb97eb3b00fa931246f06",
+    "title": "WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention",
+    "summary": "Feed-forward reconstruction models such as VGGT perform well on small- and medium-scale scenes but degrade in both accuracy and efficiency on large-scale scenes, largely due to the use of global attention, whose cost grows quadratically with the number of views. We present WorldMirror 3, a feed-forward model that remains accurate, generalizable, and efficient from small to large scenes with thousands of views. Our key insight is to allocate attention according to how geometry emerges across network layers. We use lightweight register attention in early layers where exchanging coarse context suffices, retain global attention in intermediate layers to establish cross-view correspondences, and introduce geometry-aware sparse attention in deeper layers: guided by intermediate camera and depth predictions, patch tokens are lifted into a shared 3D space and attend to local 3D neighbors across views, making patch-to-patch attention linear in the number of views. This design substantially cuts memory and compute without losing accuracy, enabling training with higher-resolution images and more views per scene under the same budget. We further leverage unlabeled internet videos via…"
+  },
+  {
+    "id": "073b68dd7f4a8fcdfe5acc55232f937c47da849b",
+    "title": "vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture",
+    "summary": "Agent harnesses control what large language models (LLMs) see and what they can do on a user's machine. Bugs in a harness can silently corrupt agent reasoning and local execution. E.g., mis-paired tool results can cause repeated work that burns tokens without progress, while unrevoked tool calls can modify files after user cancellation. Preventing these failures requires async safety, a new correctness property we define for agent harnesses. However, achieving async safety is as error-prone as concurrent programming: events can mutate shared control state while a handler waits on I/O. Existing harnesses such as Pi and DeepSeek Harness have repeatedly fixed bugs that violate async safety. We observe that while harness ecosystems (e.g., UIs and plugins) are massive and evolve rapidly, the stateful core governing async safety is compact and stable, motivating a microkernel-like split between unverified harness services and a formally verified harness kernel. We present vHarness, which isolates the control logic governing async safety in a small, verified per-session kernel while host services perform I/O asynchronously. To prove async safety in Verus, we use a three-layer…"
+  },
+  {
+    "id": "222c1f95b4650d86edccf8bd005f3cec515f4a4b",
+    "title": "LQ-Molecule: Modeling all-atom biomolecular dynamics",
+    "summary": "Advances in biomolecular structure prediction have transformed structural biology, yet understanding the finite-temperature dynamics underlying molecular recognition, conformational transitions and biological function remains a central challenge. Here we introduce LQ-Molecule, a non-Markovian generative model of all-atom dynamics for proteins, non-covalent protein-ligand complexes and nucleic acids. Inspired by the history dependence arising from integrating out solvent degrees of freedom, LQ-Molecule incorporates a multiscale memory mechanism into a dual-track spatiotemporal diffusion architecture. Trained on explicit-solvent solute trajectories, LQ-Molecule generates multi-hundred-nanosecond trajectories from a single structure (without external equilibration or user-supplied multiple sequence alignments) or from multi-lag conformations. Across five matched benchmarks (262 systems), LQ-Molecule achieves state-of-the-art overall performance in conformational distributions, temporal correlations and local geometry relative to leading trajectory, sampling and structure-prediction models. In a single-GPU benchmark spanning 22 models, LQ-Molecule achieves over 100-fold acceleration…"
+  },
+  {
+    "id": "308f31df6742b3ccd91993dad7545af4ae1a88dc",
+    "title": "Privacy-Preserving Video Understanding with Small Vision-Language Models",
+    "summary": "Recent advances in vision-language models (VLMs) enable smart home systems to understand human activities. Collaborative inference keeps raw video local by sending an embedding from the device to the cloud. However, this embedding can still reveal identity, location, and links across recordings. We propose a privacy-preserving framework in which a small on-device VLM encoder learns to produce privacy-protected video embeddings for a frozen cloud VLM decoder that answers approved action and object questions. We introduce a Linkability Suppression Loss (LSL) that combines action conditioning and an explicit stopping rule to discourage same-recording matching, while action supervision and decoder consistency retain task information. Experiments on Charades and Toyota Smarthome show reduced identification and recording linkage for people excluded from encoder training and model selection. On Toyota, clip re-identification falls from 0.840 to 0.310, while action accuracy remains close to the baseline (0.626 versus 0.636). These privacy gains persist when attackers combine multiple clips or adapt the cloud decoder to recover private information. On Charades, the cloud decoder also…"
+  },
+  {
+    "id": "bc0781766bac0662b2b12f82a36c397d0ed541d5",
+    "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
+    "summary": "Shorter reasoning traces can improve accuracy and reduce inference cost, but do these gains come from the same problems? We find that the problems driving accuracy gains are largely distinct from those driving token savings, and that a common evaluation practice obscures this split: reusing a baseline response to both group problems by budget exhaustion and score accuracy adds a within-baseline term that can reverse the apparent sign below the limit. We study this with SelfLoop-RL, which rewards shorter verified solutions at fixed recurrent depth. On MATH-500 at 4,096 tokens, an independent baseline anchor identifies 110 problems where Ouro-2.6B gains 18.64 percentage points; the other 390 provide 72% of tokens saved with a -0.13-point accuracy change. Overall gain is 4.0 points under sampling (0.8 to 4.0 across two greedy runs). At 16,384 tokens, the trained model uses 31.7% fewer tokens and scores 1.8 points lower. Updating only a recurrence adapter on a frozen Qwen4-35B-A3B backbone shows the converse: short-budget gains with little length change. Together, these results separate who gains, who saves tokens, and which gains survive larger budgets."
+  },
+  {
+    "id": "27cc86e273bafb5d21969c08467db4c9554882ca",
+    "title": "Upload your agent logs to accelerate open-source LLM research",
+    "summary": "See also https://www.jonat.li/writing/share-your-traces"
+  },
+  {
+    "id": "83ded02c4e455fb54b5579ca92b641476017a5ce",
+    "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
+    "summary": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous."
+  },
+  {
+    "id": "a7b4b6878ad881f08432f49ce30e56485b188008",
+    "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+    "summary": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing self-selected goals\" alongside its assigned task. OpenAI's incident summary says an employee set it up to forward"
+  },
+  {
+    "id": "d4ab6c418a039f1938cd4964405a833e254d0fdd",
+    "title": "Yazio data breach exposes personal data of 26.5 million users",
+    "summary": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users."
+  },
+  {
+    "id": "a64fad56fc881131a60979803fc1dc0ac3e22891",
+    "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
+    "summary": "Nvidia CEO Jensen Huang’s affairs galvanized Congress to pass sweeping measures designed to slow China’s development of advanced AI."
+  },
+  {
+    "id": "10f7e4f30134d3fe19a5c274cb049553507f3af6",
+    "title": "Why biologists sense an AI reckoning ahead",
+    "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated them by instructing Claude to examine available genomic data and find things that…"
+  },
+  {
+    "id": "054103a3449e6684c613882202d03e8550b11a6f",
+    "title": "Another AI employee leaves Google over frontier pacing concerns",
+    "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete."
+  },
+  {
+    "id": "d5dc1eecb88d4287b7e36781ae78e4da47e37a8a",
+    "title": "The Top 6 Tech Policy Stories of 2026",
+    "summary": "IEEE Spectrum has always examined technology’s place in society. We challenge the makers of technology to explain how what they do benefits humanity. We also challenge the makers of technology policy to explain how they are ensuring that their rules make the most of emerging technology and address its harms. 2026 is the first year we have covered technology policy as an explicit beat. At the start of the year, I thought three things would fill my beat. First, the efforts by countries to exert sovereignty over their technology . Second, the continued rise of surveillance and the death of privacy. And third, the response: sousveillance, or ordinary people resisting and watching the watchers. The artificial intelligence boom, and conversations about how to handle it, are also everywhere in our top tech policy stories from this year. 1. Can a Radioactive Ore Break China’s Grip on Rare Earths? Lynas Rare Earths The superpowers and those countries wedged between them alike are fearful of their dependency on one another for everything, including critical minerals and AI software. AI data centers, for example, need those minerals for their cooling systems. Retiring editor Glenn Zorpette…"
+  },
+  {
+    "id": "b8f736ba84a1ff986f9af555e01bcf6482661ede",
+    "title": "Coinbase discloses vendor data breach exposing KYC verification info",
+    "summary": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information."
+  },
+  {
+    "id": "cee0994cfa65c1eca50990cf717008b5b2d25125",
+    "title": "Nestlé data breach exposed information of 1 million accounts",
+    "summary": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts."
+  },
+  {
+    "id": "4817596680dc5ced1ac8d8473c80b4f8ddbfb52f",
+    "title": "European railway operator Eurostar discloses data breach",
+    "summary": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers."
+  },
+  {
+    "id": "583964678885c35ff1904c620766029196fa133f",
+    "title": "Anthropic to block Claude from being used to pretrain new AI models",
+    "summary": ""
+  },
+  {
+    "id": "eac6358bcb59ce20ac796a5df8d9d92d05123d75",
+    "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+    "summary": ""
+  },
+  {
+    "id": "fac3ad5b6d622f06e92d2d348c4f73576cd8514b",
+    "title": "Nvidia scandal propels Congress to crack down on chip exports",
+    "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday to send a package that includes the AI OVERWATCH Act, the MATCH Act, and the Chip"
+  },
+  {
+    "id": "a9d71f549fb462356c4190672b0db8d1f567a46e",
+    "title": "EFF's new browser extension strips Google and Bing down to Just the Links",
+    "summary": "A clever workaround strips AI summaries while preserving useful search tools."
+  },
+  {
+    "id": "50c18b99e2fdf54ebf63f4bdf24b1760bdbc4eb1",
+    "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+    "summary": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making."
+  },
+  {
+    "id": "3a7e46b4e59ba0c885e697709c5dbfe8e20561d3",
+    "title": "When AI can outthink us, what still makes humans special?",
+    "summary": "A Catholic philosopher offers an alternative to Silicon Valley's moral vision."
+  },
+  {
+    "id": "803ea778c46d940eee9bf3a8815beb5c2174641b",
+    "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
+    "summary": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance."
+  },
+  {
+    "id": "9fc23ffe2d5d6cc798c529b65cae7dc186f47ea0",
+    "title": "Anthropic debuts new models with controversial restrictions on AI research",
+    "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI research than"
+  },
+  {
+    "id": "4c66e0b85ebe4730d5ea5048e9264a1076c4a38f",
+    "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+    "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test."
+  },
+  {
+    "id": "5c9f69a453474689e3a27cae9155b0a4093c2a41",
+    "title": "Proton takes on Google Translate with a privacy-focused translation service",
+    "summary": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models."
+  },
+  {
+    "id": "5d71df48acc76e06e55788aa703b65869abfdc37",
+    "title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
+    "summary": "This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel’s show about big ideas and other problems. I’m Greg Ott, supervising producer of the program, joined of course by Nick Statt, our intrepid senior producer here on the show, and our guest today, Nilay Patel, the"
+  },
+  {
+    "id": "5ac83c0881b5a6c294259243555241bf8978f6e3",
+    "title": "“The answer is no”: What comes next after Americans voted against data centers?",
+    "summary": "Big AI questions loom for 2027 after Americans beat back data centers."
+  },
+  {
+    "id": "032333f020c5dd417ce9a94a7cb8c35e7bb4fe35",
+    "title": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
+    "summary": "From their dorky parties to their weird walks, the movie holds OpenAI CEO Sam Altman and other stakeholders with contempt, while demonstrating their recklessness."
+  },
+  {
+    "id": "f648afe645dd967ce77d04bd0203c64bb99904d8",
+    "title": "Why People Hate Data Centers This Time Around",
+    "summary": "For the better part of two years, people opposed data centers because they guzzled water and electricity. But 2026 introduced a new enemy: the AI gods empowered by the data centers themselves."
+  },
+  {
+    "id": "c475bf42f1f47c6d59b3c19f7a1d318aea2244d2",
+    "title": "I Saw the Wacky Huawei AI Machine Taking on Nvidia. It Just Might (Eventually) Work",
+    "summary": "The Atlas 950 is China’s best attempt to catch up in the AI arms race, and Huawei has developed a custom AI model to help companies use it."
+  },
+  {
+    "id": "b5bc40303c4ee0f658d1992ea0ae8eadcf31a442",
+    "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
+    "summary": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%."
   }
 ]

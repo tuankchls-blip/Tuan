@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản tin AI & CNTT 22/12/2026</title>
+<meta name="description" content="19 tin Quan trọng, 40 tin Đáng chú ý ngày 22/12/2026">
+<style>
+/* Giao diện chung: nhúng thẳng vào mỗi trang HTML, không dùng CDN */
+:root {
+  --bg: #fbfaf8; --surface: #ffffff; --surface-2: #f2f0ec; --text: #1d1d1f; --muted: #5f6368;
+  --border: #e3e0da; --link: #1a56b8; --accent: #b4441f;
+  --imp-bg: #fde8e1; --imp-fg: #9a2f10; --not-bg: #e6eefb; --not-fg: #1d4f9c;
+  --warn-bg: #fff4d6; --warn-fg: #7a5600; --ok: #1e7d3a; --err: #b3261e;
+  --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1c1d20; --surface-2: #26282c; --text: #e8e6e3; --muted: #a2a5ab;
+    --border: #33363b; --link: #8ab4f8; --accent: #f28b6b;
+    --imp-bg: #4a2418; --imp-fg: #ffb59c; --not-bg: #1f2f4a; --not-fg: #a8c7fa;
+    --warn-bg: #3d3214; --warn-fg: #f5d77a; --ok: #6dd58c; --err: #f2b8b5;
+    --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1c1d20; --surface-2: #26282c; --text: #e8e6e3; --muted: #a2a5ab;
+  --border: #33363b; --link: #8ab4f8; --accent: #f28b6b;
+  --imp-bg: #4a2418; --imp-fg: #ffb59c; --not-bg: #1f2f4a; --not-fg: #a8c7fa;
+  --warn-bg: #3d3214; --warn-fg: #f5d77a; --ok: #6dd58c; --err: #f2b8b5;
+  --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 48px; }
+header.top { padding: 20px 0 8px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .9rem; }
+.topbar nav { display: flex; gap: 14px; flex-wrap: wrap; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 14px 0 4px; letter-spacing: -.01em; }
+h2 { font-size: 1.2rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+h3.sub { font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-size: .9rem; }
+.stat b { font-variant-numeric: tabular-nums; }
+button.theme {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .85rem; cursor: pointer;
+}
+.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0; padding: 0; list-style: none; font-size: .95rem; }
+.toc .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.filters {
+  position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--border);
+}
+.filters .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.filters .seg button {
+  border: 0; background: var(--surface); color: var(--text); padding: 5px 12px; font: inherit; font-size: .88rem; cursor: pointer;
+}
+.filters .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.filters select {
+  font: inherit; font-size: .88rem; padding: 5px 8px; border-radius: 8px; max-width: 100%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.filters .count { color: var(--muted); font-size: .85rem; margin-left: auto; }
+.story {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; margin: 10px 0; box-shadow: var(--shadow);
+}
+.story[hidden], section[hidden] { display: none; }
+.story h4 { font-size: 1.05rem; line-height: 1.4; margin: 6px 0 2px; overflow-wrap: anywhere; }
+.story .orig { color: var(--muted); font-size: .85rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+.story .summary { margin: 6px 0; overflow-wrap: anywhere; }
+.story details { font-size: .9rem; color: var(--muted); }
+.story details summary { cursor: pointer; color: var(--link); }
+.story details p { margin: 6px 0 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .82rem; color: var(--muted); }
+.badge { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: .75rem; font-weight: 600; letter-spacing: .01em; }
+.badge.important { background: var(--imp-bg); color: var(--imp-fg); }
+.badge.notable { background: var(--not-bg); color: var(--not-fg); }
+.badge.untranslated { background: var(--warn-bg); color: var(--warn-fg); font-weight: 500; }
+.also, .kw { font-size: .85rem; color: var(--muted); margin: 6px 0 0; }
+.kw { display: flex; flex-wrap: wrap; gap: 4px; }
+.kw span { background: var(--surface-2); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+.empty { color: var(--muted); font-style: italic; }
+table.status { width: 100%; border-collapse: collapse; font-size: .85rem; }
+table.status th, table.status td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.status td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.ok { color: var(--ok); } .err { color: var(--err); }
+.table-scroll { overflow-x: auto; }
+footer { margin-top: 36px; font-size: .85rem; color: var(--muted); }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0 8px; font-size: .95rem; }
+.archive { list-style: none; padding: 0; margin: 0; }
+.archive li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.archive .n { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+details.month > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.search input {
+  width: 100%; font: inherit; padding: 10px 12px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.search ol { padding-left: 0; list-style: none; }
+.search li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.search .when { color: var(--muted); font-size: .8rem; }
+.latest .story h4 { font-size: 1rem; }
+section[data-group] { scroll-margin-top: 64px; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.35rem; }
+  .filters { position: static; }  /* trên điện thoại thanh lọc chiếm quá nhiều chỗ nếu dính */
+  section[data-group] { scroll-margin-top: 8px; }
+  .story { padding: 12px; }
+  .filters .count { width: 100%; margin-left: 0; }
+}
+/* Bản tổng hợp: biểu đồ thanh bằng CSS, bảng chủ đề, dòng thời gian */
+.bars { list-style: none; padding: 0; margin: 8px 0; }
+.bars li { display: grid; grid-template-columns: minmax(7em, 34%) 1fr 3.2em; gap: 8px; align-items: center; padding: 3px 0; font-size: .9rem; }
+.bars .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars .track { background: var(--surface-2); border-radius: 4px; height: 10px; overflow: hidden; }
+.bars .fill { display: block; height: 100%; background: var(--link); border-radius: 4px; }
+.bars .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.up { color: var(--ok); } .down { color: var(--err); } .flat { color: var(--muted); }
+.daylink { font-size: .8rem; }
+.event { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 10px 0; }
+.event h4 { margin: 0 0 6px; font-size: 1rem; }
+.event ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+.timeline h3 { font-size: 1rem; margin: 20px 0 6px; color: var(--muted); }
+.note { color: var(--muted); font-size: .9rem; }
+@media (max-width: 520px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .bars li { grid-template-columns: minmax(8em, 50%) 1fr 2.6em; }
+}</style>
+<script>
+// Chế độ sáng/tối: Tự động -> Sáng -> Tối; nhớ lựa chọn trên trình duyệt (nếu được phép)
+(function () {
+  var KEY = "digest-theme";
+  var LABEL = { auto: "Giao diện: tự động", light: "Giao diện: sáng", dark: "Giao diện: tối" };
+  var root = document.documentElement;
+  function load() { try { return localStorage.getItem(KEY) || "auto"; } catch (e) { return "auto"; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function apply(v) {
+    if (v === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", v);
+    var b = document.getElementById("theme-btn"); if (b) b.textContent = LABEL[v];
+  }
+  var current = load(); apply(current);
+  document.addEventListener("DOMContentLoaded", function () {
+    apply(current);
+    var b = document.getElementById("theme-btn");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      current = current === "auto" ? "light" : current === "light" ? "dark" : "auto";
+      save(current); apply(current);
+    });
+  });
+})();</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="topbar">
+    <nav>
+      <a href="../../index.html">Mục lục</a>
+<a href="../2026/2026-12-21.html">← Ngày trước</a>    </nav>
+    <button class="theme" id="theme-btn" type="button">Giao diện: tự động</button>
+  </div>
+<h1>Bản tin AI & CNTT<br><small>Thứ Ba, 22/12/2026</small></h1>
+<p class="lead">Tin trong 24 giờ đến 07:00 22/12 (giờ Việt Nam).</p>
+<div class="stats">
+  <span class="stat"><b>19</b> Quan trọng</span>
+  <span class="stat"><b>40</b> Đáng chú ý</span>
+  <span class="stat"><b>31/31</b> nguồn đọc được</span>
+</div>
+<ul class="toc">
+<li><a href="#c-models">Mô hình &amp; hệ thống AI mới</a> <span class="n">13</span></li><li><a href="#c-research">Nghiên cứu</a> <span class="n">20</span></li><li><a href="#c-infra">Hạ tầng &amp; phần cứng</a> <span class="n">3</span></li><li><a href="#c-software">Phần mềm &amp; công cụ</a> <span class="n">1</span></li><li><a href="#c-security">Bảo mật</a> <span class="n">4</span></li><li><a href="#c-policy">Chính sách &amp; đạo đức AI</a> <span class="n">4</span></li><li><a href="#c-vietnam">Việt Nam</a> <span class="n">3</span></li><li><a href="#c-other">Tin khác</a> <span class="n">11</span></li></ul>
+</header>
+<main>
+<div class="filters" id="filters" hidden>
+  <span class="seg" role="group" aria-label="Lọc theo nhãn">
+    <button type="button" data-label-btn="all" aria-pressed="true">Tất cả</button>
+    <button type="button" data-label-btn="important" aria-pressed="false">Quan trọng</button>
+    <button type="button" data-label-btn="notable" aria-pressed="false">Đáng chú ý</button>
+  </span>
+  <select id="f-cat" aria-label="Lọc theo mục">
+    <option value="all">Mọi mục</option>
+<option value="models">Mô hình &amp; hệ thống AI mới</option><option value="research">Nghiên cứu</option><option value="infra">Hạ tầng &amp; phần cứng</option><option value="software">Phần mềm &amp; công cụ</option><option value="security">Bảo mật</option><option value="policy">Chính sách &amp; đạo đức AI</option><option value="vietnam">Việt Nam</option><option value="other">Tin khác</option>  </select>
+  <select id="f-src" aria-label="Lọc theo nguồn">
+    <option value="all">Mọi nguồn</option>
+<option value="anthropic">Anthropic News</option><option value="ars">Ars Technica</option><option value="bair">Berkeley AI Research (BAIR)</option><option value="bleepingcomputer">BleepingComputer</option><option value="hackernews">Hacker News</option><option value="hf-blog">Hugging Face Blog</option><option value="hf-papers">Hugging Face Daily Papers</option><option value="ieee-spectrum-ai">IEEE Spectrum – AI</option><option value="mit-tr-ai">MIT Technology Review – AI</option><option value="nature-mi">Nature Machine Intelligence</option><option value="openai">OpenAI News</option><option value="simonwillison">Simon Willison’s Weblog</option><option value="techcrunch-ai">TechCrunch – AI</option><option value="verge-ai">The Verge – AI</option><option value="vnexpress-sohoa">VnExpress Số hóa</option><option value="wired-ai">Wired – AI</option>  </select>
+  <span class="count" id="filter-count"></span>
+</div>
+<section id="c-models" data-group="models">
+  <h2>Mô hình &amp; hệ thống AI mới</h2>
+<article class="story" id="s-353ec62059" data-label="important" data-cat="models"
+         data-srcs="techcrunch-ai simonwillison hackernews">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T19:30:00+00:00">02:30 22/12</time>
+<span>· 3 nguồn</span><span>· HN 1124 điểm</span>  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/" target="_blank" rel="noopener noreferrer" lang="en">Anthropic releases new Sonnet and Opus models with enhanced 3D skills</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Pricing will remain the same for both models.</p>
+  <p class="also">Cùng đưa tin:
+<a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener noreferrer" title="Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you">Simon Willison’s Weblog</a>, <a href="https://news.ycombinator.com/item?id=50995718" target="_blank" rel="noopener noreferrer" title="Opus 5.6 and Sonnet 5.6">Hacker News</a>  </p>
+<p class="kw"><span>LLM</span><span>AI</span></p></article><article class="story" id="s-6c6bf9729b" data-label="important" data-cat="models"
+         data-srcs="openai hackernews">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>OpenAI News</span>
+    <span>·</span>
+    <time datetime="2026-12-21T14:00:00+00:00">21:00 21/12</time>
+<span>· 2 nguồn</span><span>· HN 613 điểm</span>  </div>
+  <h4>
+    <a href="https://openai.com/index/voyager" target="_blank" rel="noopener noreferrer" lang="en">Introducing OpenAI Voyager</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.</p>
+  <p class="also">Cùng đưa tin:
+<a href="https://news.ycombinator.com/item?id=50990681" target="_blank" rel="noopener noreferrer" title="OpenAI Voyager">Hacker News</a>  </p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-324d29ff2f" data-label="important" data-cat="models"
+         data-srcs="bair">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Berkeley AI Research (BAIR)</span>
+    <span>·</span>
+    <time datetime="2026-12-21T21:30:00+00:00">04:30 22/12</time>
+  </div>
+  <h4>
+    <a href="https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/" target="_blank" rel="noopener noreferrer" lang="en">Hardening Neural Networks for Space</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">With recent excitement on deploying new computing platforms to space, it is clear that future deep learning models will increasingly be run in extremely hostile environments—places where the hardware itself is hard to protect, like spacecraft, particle detectors, and reactors. A model’s weights, stored in memory, remain susceptible to degradation from a high-energy particle that can flip bits and silently change the model’s performance. We introduce Projection Healing , a runtime defense that detects this damage and repairs both the weights and activations at inference time, without keeping extra copies of the network. On commodity hardware, it gives roughly a 2× increase in survivability. This post is based on the paper A Radiation-Hardened, Fault-Aware Quantized Neural Network That Self-Heals . Where these failures show up. High-radiation settings such as particle accelerators at CERN (left), a nuclear reactor core (center), and the James Webb Space Telescope (right). Instruments and flight software in these settings are already radiation-hardened. A deployed model usually is not. Image generated with Gemini. Our problem: even a single particle can be catastrophic Typical model…</p>
+<p class="kw"><span>inference</span><span>deep learning</span><span>neural network</span></p></article><article class="story" id="s-161319e6b5" data-label="important" data-cat="models"
+         data-srcs="openai hackernews">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>OpenAI News</span>
+    <span>·</span>
+    <time datetime="2026-12-21T06:00:00+00:00">13:00 21/12</time>
+<span>· 2 nguồn</span><span>· HN 355 điểm</span>  </div>
+  <h4>
+    <a href="https://openai.com/index/gpt-ada-physics" target="_blank" rel="noopener noreferrer" lang="en">GPT-Ada helps physicists make progress on decades-old problems</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.</p>
+  <p class="also">Cùng đưa tin:
+<a href="https://news.ycombinator.com/item?id=50990663" target="_blank" rel="noopener noreferrer" title="GPT‑Ada helps physicists make progress on decades-old problems">Hacker News</a>  </p>
+</article><article class="story" id="s-b809d75988" data-label="important" data-cat="models"
+         data-srcs="bair">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Berkeley AI Research (BAIR)</span>
+    <span>·</span>
+    <time datetime="2026-12-21T20:54:00+00:00">03:54 22/12</time>
+  </div>
+  <h4>
+    <a href="https://bair.berkeley.edu/blog/2026/12/21/population-serving/" target="_blank" rel="noopener noreferrer" lang="en">Learning Continually from Inference Compute</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Figure 1. Population serving. Left: today, every user is served the exact same model, and the compute spent serving it is not reused. Right: we propose population serving, where (1) we add a small amount of Gaussian noise to a common source model \(\theta_t\) to create a population of \(N\) perturbations and serve users a population of models instead of a single model, (2) each perturbation serves its own users and is scored on the traffic it receives, and (3) the perturbations are periodically merged into a new source model \(\theta_{t+1}\), from which a fresh population is drawn and served in the next serving window. TL;DR A deployed model can continually learn from the inference compute it already uses. We present a new inference paradigm called population serving : instead of serving every user the exact same weights, serve a population of \(N\) perturbations of a common model, score each perturbation on the real traffic it receives, and periodically merge the perturbations together to enable learning continually during inference, using only inference compute used to serve the model. Deployed models interact with millions of users every day, generating vast amounts of data and…</p>
+<p class="kw"><span>inference</span></p></article><article class="story" id="s-f63c4d8b71" data-label="important" data-cat="models"
+         data-srcs="openai">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>OpenAI News</span>
+    <span>·</span>
+    <time datetime="2026-12-21T05:44:00+00:00">12:44 21/12</time>
+  </div>
+  <h4>
+    <a href="https://openai.com/index/next-generation-game-development" target="_blank" rel="noopener noreferrer" lang="en">The next generation of game development</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.</p>
+</article><article class="story" id="s-996a2b0ffa" data-label="important" data-cat="models"
+         data-srcs="openai">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>OpenAI News</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+  </div>
+  <h4>
+    <a href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener noreferrer" lang="en">Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.</p>
+</article><article class="story" id="s-a7b4b6878a" data-label="notable" data-cat="models"
+         data-srcs="verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T02:03:04+00:00">09:03 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift" target="_blank" rel="noopener noreferrer" lang="en">OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was &#34;misconfigured&#34; and &#34;had begun prioritizing self-selected goals&#34; alongside its assigned task. OpenAI&#39;s incident summary says an employee set it up to forward</p>
+<p class="kw"><span>hacked</span><span>AI</span></p></article><article class="story" id="s-10f7e4f301" data-label="notable" data-cat="models"
+         data-srcs="mit-tr-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>MIT Technology Review – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T19:26:41+00:00">02:26 22/12</time>
+  </div>
+  <h4>
+    <a href="https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/" target="_blank" rel="noopener noreferrer" lang="en">Why biologists sense an AI reckoning ahead</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated them by instructing Claude to examine available genomic data and find things that…</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-5839646788" data-label="notable" data-cat="models"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-21T01:30:52+00:00">08:30 21/12</time>
+<span>· HN 565 điểm</span>  </div>
+  <h4>
+    <a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html" target="_blank" rel="noopener noreferrer" lang="en">Anthropic to block Claude from being used to pretrain new AI models</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-9fc23ffe2d" data-label="notable" data-cat="models"
+         data-srcs="verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T19:00:00+00:00">02:00 22/12</time>
+  </div>
+  <h4>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions" target="_blank" rel="noopener noreferrer" lang="en">Anthropic debuts new models with controversial restrictions on AI research</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as &#34;smarter models for everyday coding and professional work.&#34; But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI research than</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-4c66e0b85e" data-label="notable" data-cat="models"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T18:05:35+00:00">01:05 22/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/" target="_blank" rel="noopener noreferrer" lang="en">OpenAI wants partners for GPT-Ada, a powerful unreleased AI model</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-c475bf42f1" data-label="notable" data-cat="models"
+         data-srcs="wired-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Wired – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T10:45:00+00:00">17:45 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.wired.com/story/huaweis-plan-to-beat-nvidia-atlas-950/" target="_blank" rel="noopener noreferrer" lang="en">I Saw the Wacky Huawei AI Machine Taking on Nvidia. It Just Might (Eventually) Work</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">The Atlas 950 is China’s best attempt to catch up in the AI arms race, and Huawei has developed a custom AI model to help companies use it.</p>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-research" data-group="research">
+  <h2>Nghiên cứu</h2>
+    <section data-group="research-nlp">
+      <h3 class="sub">Xử lý ngôn ngữ tự nhiên</h3>
+<article class="story" id="s-4f09e38c2d" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 20 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.30448" target="_blank" rel="noopener noreferrer" lang="en">PITA: Unified Multimodal Flow Modeling in Raw Pixel Space</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs. This design imposes a single-encoder trade-off between spatial structure and semantics, adds deployment overhead, and relies on lossy fixed-resolution representations. In this work, we propose PITA, a unified continuous multimodal flow operating directly on raw pixels without external visual encoders or decoders at inference. During training, PITA internalizes complementary geometric and semantic priors into a middle Transformer layer through bidirectional dual-teacher alignment, paired with stabilized single-pass pixel-text flow modeling and confidence-gated parallel text decoding. Controlled comparisons show that training-time dual-teacher supervision breaks the single-encoder trade-off of frozen codecs with less than half the deployed parameters, improves steadily with model scale, and also boosts the weaker modality of frozen-codec backbones. Trained from scratch without pretrained language models, PITA matches or surpasses strong generation-only, LLM-initialized, and latent-flow…</p>
+<p class="kw"><span>LLM</span><span>multimodal</span><span>alignment</span><span>inference</span></p></article><article class="story" id="s-9ab73ba829" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 13 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.25872" target="_blank" rel="noopener noreferrer" lang="en">Can Weight-Space Programming Replace GRPO for LLM Post-Training?</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Weight-space programming (WSP) has recently gained rapid traction for enabling frontier LLM agents to directly edit models&#39; weights without gradients, raising the question of whether it can replace reinforcement learning for post-training. To investigate this, we evaluate WSP against GRPO under a matched protocol across language models and four reasoning benchmarks, introducing the Format-Content Split (FCS) to disentangle recovering unparsed correct answers from genuine content improvements. Experiments show that WSP functions as a format and termination repair rather than a substitute for GRPO. Specifically, WSP gains stem from questions whose base answer is unparsed or truncated; on questions with a parsed base answer, WSP improves only one of 20 settings, whereas GRPO improves 12. Ablations explain this pattern: WSP gains come mostly from rescaling the embeddings of one or two tokens, typically the end-of-turn token or the tokens that form the answer tags, which control when the model stops and how it marks its final answer. Consistent with this, the gains from constrained decoding, which needs no training and modifies no weights, match those of WSP, and WSP edits transfer…</p>
+<p class="kw"><span>LLM</span><span>reasoning</span><span>benchmarks</span></p></article>    </section>
+    <section data-group="research-cv">
+      <h3 class="sub">Thị giác máy tính</h3>
+<article class="story" id="s-758bc81322" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 82 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.31363" target="_blank" rel="noopener noreferrer" lang="en">Delta3R: Delta Memory for Streaming 3D Reconstruction</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Streaming 3D reconstruction recovers camera poses and scene geometry online from video streams. Its central challenge is to preserve long- and short-range geometric evidence with bounded memory and per-frame computation, while limiting error accumulation over long sequences. To address this challenge, we present Delta3R, a streaming reconstruction model built around Frame-wise Delta Attention (FDA). FDA jointly updates a fixed-size recurrent state using all tokens in an incoming frame, with content-adaptive write strengths. This frame-wise delta rule enables bidirectional intra-frame interaction while preserving cross-frame causality. Equipped with the bespoke chunkwise update implementation, it reduces module-level peak memory by approximately 40% compared with token-wise KDA. Anchored sliding-window attention complements recurrent memory with local correspondence, while intermediate camera supervision and residual relative pose refinement support geometric feature learning and trajectory estimation. On the extended SpatialBench Dense benchmark covering 119 scenes from 16 datasets, Direct Mode already surpasses competing streaming and optimization-based methods in AUC@30, depth…</p>
+<p class="kw"><span>3D reconstruction</span><span>benchmark</span><span>datasets</span></p></article><article class="story" id="s-edf8337a96" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 59 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.19990" target="_blank" rel="noopener noreferrer" lang="en">Can Video Generation Models Really Learn to Reason?</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Recent studies suggest that pretrained video generation models already have visual reasoning potential, and apply post-training to develop generalizable reasoning. Yet a core question remains: can video generation models really learn to reason through post-training, or do they merely fit familiar task patterns? To answer this, we build VideoGym to train and evaluate models across seven generalization levels. It verifies the full video frame by frame, measuring generalization from trained tasks to combined rules, new tasks in the same categories, and another benchmark. Across these levels, tested base models can hardly complete our reasoning tasks, scoring near zero; post-trained models improve only within familiar task patterns and drop near zero on unseen tasks and on combined rules, even when each rule is mastered alone. The same generalization boundary holds across different model backbones, training sets, and SFT or RLVR post-training. Thus, current video generation models cannot really learn to reason through post-training alone: they replay familiar task patterns and remain visual renderers. Because standard video pretraining mainly teaches models to render described scenes…</p>
+<p class="kw"><span>reasoning</span><span>benchmark</span></p></article><article class="story" id="s-b46d12a8fa" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 21 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.28879" target="_blank" rel="noopener noreferrer" lang="en">Native-RUA: Learning to Use Robots Beyond Action Policies</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often delegating perception and grasping to external modules or producing step-level actions with limited access to calibrated 3D geometry. We present Native-RUA, an open-weight VLM post-trained to write executable Python subgoals from RGB views and robot state. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies. State-versioned memory carries forward usable 3D anchors and marks older observations for refresh after the scene changes. We curate robot trajectories and train the VLM to use general robot primitives through continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT. Native-RUA-9B achieves 51.3\% success on RoboDojo, 55.6\% on randomized…</p>
+<p class="kw"><span>vision-language</span><span>open-weight</span></p></article><article class="story" id="s-d731ff4310" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 22 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.30758" target="_blank" rel="noopener noreferrer" lang="en">WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Feed-forward reconstruction models such as VGGT perform well on small- and medium-scale scenes but degrade in both accuracy and efficiency on large-scale scenes, largely due to the use of global attention, whose cost grows quadratically with the number of views. We present WorldMirror 3, a feed-forward model that remains accurate, generalizable, and efficient from small to large scenes with thousands of views. Our key insight is to allocate attention according to how geometry emerges across network layers. We use lightweight register attention in early layers where exchanging coarse context suffices, retain global attention in intermediate layers to establish cross-view correspondences, and introduce geometry-aware sparse attention in deeper layers: guided by intermediate camera and depth predictions, patch tokens are lifted into a shared 3D space and attend to local 3D neighbors across views, making patch-to-patch attention linear in the number of views. This design substantially cuts memory and compute without losing accuracy, enabling training with higher-resolution images and more views per scene under the same budget. We further leverage unlabeled internet videos via…</p>
+<p class="kw"><span>3D reconstruction</span></p></article><article class="story" id="s-222c1f95b4" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 13 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.11317" target="_blank" rel="noopener noreferrer" lang="en">LQ-Molecule: Modeling all-atom biomolecular dynamics</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Advances in biomolecular structure prediction have transformed structural biology, yet understanding the finite-temperature dynamics underlying molecular recognition, conformational transitions and biological function remains a central challenge. Here we introduce LQ-Molecule, a non-Markovian generative model of all-atom dynamics for proteins, non-covalent protein-ligand complexes and nucleic acids. Inspired by the history dependence arising from integrating out solvent degrees of freedom, LQ-Molecule incorporates a multiscale memory mechanism into a dual-track spatiotemporal diffusion architecture. Trained on explicit-solvent solute trajectories, LQ-Molecule generates multi-hundred-nanosecond trajectories from a single structure (without external equilibration or user-supplied multiple sequence alignments) or from multi-lag conformations. Across five matched benchmarks (262 systems), LQ-Molecule achieves state-of-the-art overall performance in conformational distributions, temporal correlations and local geometry relative to leading trajectory, sampling and structure-prediction models. In a single-GPU benchmark spanning 22 models, LQ-Molecule achieves over 100-fold acceleration…</p>
+<p class="kw"><span>benchmark</span><span>benchmarks</span><span>state-of-the-art</span><span>GPU</span></p></article><article class="story" id="s-308f31df67" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 10 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.08468" target="_blank" rel="noopener noreferrer" lang="en">Privacy-Preserving Video Understanding with Small Vision-Language Models</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Recent advances in vision-language models (VLMs) enable smart home systems to understand human activities. Collaborative inference keeps raw video local by sending an embedding from the device to the cloud. However, this embedding can still reveal identity, location, and links across recordings. We propose a privacy-preserving framework in which a small on-device VLM encoder learns to produce privacy-protected video embeddings for a frozen cloud VLM decoder that answers approved action and object questions. We introduce a Linkability Suppression Loss (LSL) that combines action conditioning and an explicit stopping rule to discourage same-recording matching, while action supervision and decoder consistency retain task information. Experiments on Charades and Toyota Smarthome show reduced identification and recording linkage for people excluded from encoder training and model selection. On Toyota, clip re-identification falls from 0.840 to 0.310, while action accuracy remains close to the baseline (0.626 versus 0.636). These privacy gains persist when attackers combine multiple clips or adapt the cloud decoder to recover private information. On Charades, the cloud decoder also…</p>
+<p class="kw"><span>vision-language</span><span>inference</span></p></article>    </section>
+    <section data-group="research-rl">
+      <h3 class="sub">Học tăng cường</h3>
+<article class="story" id="s-c409d3906c" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 142 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.12272" target="_blank" rel="noopener noreferrer" lang="en">Demystifying Thinking With Images</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate without TWI, and on high-resolution images it retains most of the gain from grounding alone, without depending on the content of focus. (ii) Given a minimum input resolution to locate grounding, the performance gain of TWI grows with the resolution gap between the input image and the maximum pixels the…</p>
+<p class="kw"><span>reasoning</span><span>multimodal</span><span>benchmarks</span></p></article><article class="story" id="s-bc0781766b" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 5 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.28220" target="_blank" rel="noopener noreferrer" lang="en">SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Shorter reasoning traces can improve accuracy and reduce inference cost, but do these gains come from the same problems? We find that the problems driving accuracy gains are largely distinct from those driving token savings, and that a common evaluation practice obscures this split: reusing a baseline response to both group problems by budget exhaustion and score accuracy adds a within-baseline term that can reverse the apparent sign below the limit. We study this with SelfLoop-RL, which rewards shorter verified solutions at fixed recurrent depth. On MATH-500 at 4,096 tokens, an independent baseline anchor identifies 110 problems where Ouro-2.6B gains 18.64 percentage points; the other 390 provide 72% of tokens saved with a -0.13-point accuracy change. Overall gain is 4.0 points under sampling (0.8 to 4.0 across two greedy runs). At 16,384 tokens, the trained model uses 31.7% fewer tokens and scores 1.8 points lower. Updating only a recurrence adapter on a frozen Qwen4-35B-A3B backbone shows the converse: short-budget gains with little length change. Together, these results separate who gains, who saves tokens, and which gains survive larger budgets.</p>
+<p class="kw"><span>reasoning</span><span>inference</span></p></article>    </section>
+    <section data-group="research-safety">
+      <h3 class="sub">An toàn AI</h3>
+<article class="story" id="s-a41c99029e" data-label="important" data-cat="research"
+         data-srcs="nature-mi verge-ai techcrunch-ai">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Nature Machine Intelligence</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· 3 nguồn</span>  </div>
+  <h4>
+    <a href="https://www.nature.com/articles/s42256-026-01342-5" target="_blank" rel="noopener noreferrer" lang="en">A forward look on AI foundation models in computational fluid dynamics</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Nature Machine Intelligence, Published online: 21 December 2026; doi:10.1038/s42256-026-01342-5 Ashton et al. establish a transparent scaling framework for computational fluid dynamics foundation models, quantifying when simulation data generation or model training dominates compute, storage and cost.</p>
+  <p class="also">Cùng đưa tin:
+<a href="https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know" target="_blank" rel="noopener noreferrer" title="When we look at AI all we see is ourselves">The Verge – AI</a>, <a href="https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" target="_blank" rel="noopener noreferrer" title="OpenAI thinks ‘perplexity’ could help put a speed limit on AI — researchers see some blind spots">TechCrunch – AI</a>  </p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-073b68dd7f" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 13 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.20556" target="_blank" rel="noopener noreferrer" lang="en">vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Agent harnesses control what large language models (LLMs) see and what they can do on a user&#39;s machine. Bugs in a harness can silently corrupt agent reasoning and local execution. E.g., mis-paired tool results can cause repeated work that burns tokens without progress, while unrevoked tool calls can modify files after user cancellation. Preventing these failures requires async safety, a new correctness property we define for agent harnesses. However, achieving async safety is as error-prone as concurrent programming: events can mutate shared control state while a handler waits on I/O. Existing harnesses such as Pi and DeepSeek Harness have repeatedly fixed bugs that violate async safety. We observe that while harness ecosystems (e.g., UIs and plugins) are massive and evolve rapidly, the stateful core governing async safety is compact and stable, motivating a microkernel-like split between unverified harness services and a formally verified harness kernel. We present vHarness, which isolates the control logic governing async safety in a small, verified per-session kernel while host services perform I/O asynchronously. To prove async safety in Verus, we use a three-layer…</p>
+<p class="kw"><span>LLMs</span><span>large language models</span><span>reasoning</span><span>AI agent</span><span>AI</span></p></article>    </section>
+    <section data-group="research-systems">
+      <h3 class="sub">Hệ thống</h3>
+<article class="story" id="s-44f1a092a2" data-label="important" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 32 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.31262" target="_blank" rel="noopener noreferrer" lang="en">PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">While autonomous agents increasingly master software code and symbolic reasoning, synthesizing physical hardware remains an uncrossed chasm. Real-world printed circuit boards (PCBs) require agents to jointly navigate discrete spatial placement and continuous topological routing under unforgiving multi-physics constraints; yet prior benchmarks freeze components at human coordinates or evaluate 2D routing in isolation, obscuring how spatial layouts dictate pin escape, dynamic signal return, and 3-D packaging. To bridge this gap, we present PrimePCB, a benchmark derived from real-world open hardware that challenges agents to place and route unrouted, scrambled boards from scratch under strict conjunctive acceptance across four pillars: manufacturing (Builds), dynamic electrical SPICE (Works), 3-D enclosure fit (Fits), and layout craft (Craft). Evaluating 16 frontier systems, the overall trial success rate is 17.2%. The best avg@3 is 52.7%, task coverage reaches 76.0%, and the highest repeatable closure rate across three trials is 26.0%. Crucially, same-board paired audits expose a severe post-DRC cliff: among submissions passing 2D manufacturing DRC, 44.1% catastrophically fail…</p>
+<p class="kw"><span>reasoning</span><span>benchmark</span><span>benchmarks</span></p></article><article class="story" id="s-c354fc29f6" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 45 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.28863" target="_blank" rel="noopener noreferrer" lang="en">TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Modern software and terminal agents are post-trained and evaluated inside uniform &#34;greenhouse&#34; containers with permissive defaults, creating a structural train-inference environment mismatch that hides whether models can genuinely adapt to heterogeneous hosts. We introduce TwinEnv-Bench, a counterfactual benchmark of 93 scripting, systems, and data-engineering tasks paired across baseline and single-variable shifted Linux sandboxes under identical explicit-contract prompts, workspaces, and host-isolated verifiers, contrasting error-surfacing interactive-exposed shifts against sample-silent yet host-discoverable deployment-latent shifts. Across nine frontier models and 5,022 paired trajectories, 99.0% baseline competence collapses to 48.3% End-to-End Target Pass@1 and 33.6% strict three-run reliability with zero reverse transitions, as failing latent runs exit prematurely at baseline effort while 57.0% of probed failures still fail to translate observed host constraints into boundary-safe code. Crucially, while task-agnostic pre-flight system prompts lift latent accuracy by up to 29.5 percentage points across all nine models, our causal controls and external-scaffold evaluations…</p>
+<p class="kw"><span>benchmark</span><span>inference</span></p></article>    </section>
+    <section data-group="research-other">
+      <h3 class="sub">Lĩnh vực khác</h3>
+<article class="story" id="s-d7185ea5b9" data-label="important" data-cat="research"
+         data-srcs="hf-blog">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Blog</span>
+    <span>·</span>
+    <time datetime="2026-12-21T17:08:49+00:00">00:08 22/12</time>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck" target="_blank" rel="noopener noreferrer" lang="en">From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+<p class="kw"><span>agentic</span></p></article><article class="story" id="s-fdec7fd16a" data-label="important" data-cat="research"
+         data-srcs="nature-mi">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Nature Machine Intelligence</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.nature.com/articles/s42256-026-01337-2" target="_blank" rel="noopener noreferrer" lang="en">Learning parallel decoding for real-time quantum error correction</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Nature Machine Intelligence, Published online: 21 December 2026; doi:10.1038/s42256-026-01337-2 A neural network that decodes quantum errors in parallel enables scalable, real-time quantum error correction, achieving high decoding accuracy on experimental data from multiple superconducting quantum processors and high decoding throughput on a single tensor processing unit at code distances up to 25.</p>
+<p class="kw"><span>neural network</span></p></article><article class="story" id="s-825e5dcc6a" data-label="important" data-cat="research"
+         data-srcs="nature-mi">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Nature Machine Intelligence</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.nature.com/articles/s42256-026-01361-2" target="_blank" rel="noopener noreferrer" lang="en">Differentiable free-energy surface as a variational approach to directly observing rare events using generative deep learning models</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Nature Machine Intelligence, Published online: 21 December 2026; doi:10.1038/s42256-026-01361-2 Li et al. develop a variational generative framework that maps differentiable free-energy surfaces from molecular energy and directly generates rare-event configurations without simulation data, revealing reaction pathways and protein-folding states.</p>
+<p class="kw"><span>deep learning</span></p></article><article class="story" id="s-34ea1fa977" data-label="important" data-cat="research"
+         data-srcs="anthropic">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Anthropic News</span>
+    <span>·</span>
+    <time datetime="2026-12-21T18:40:56.003000+00:00">01:40 22/12</time>
+  </div>
+  <h4>
+    <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer" lang="en">Updating claudes constitution</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article><article class="story" id="s-a1a890e0b6" data-label="important" data-cat="research"
+         data-srcs="hf-blog">
+  <div class="meta">
+    <span class="badge important">Quan trọng</span>
+    <span>Hugging Face Blog</span>
+    <span>·</span>
+    <time datetime="2026-12-21T18:12:39+00:00">01:12 22/12</time>
+  </div>
+  <h4>
+    <a href="https://huggingface.co/blog/LiquidAI/lfm3-dflash2" target="_blank" rel="noopener noreferrer" lang="en">Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+</article><article class="story" id="s-978f3b1269" data-label="notable" data-cat="research"
+         data-srcs="hf-papers">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hugging Face Daily Papers</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:00:00+00:00">07:00 21/12</time>
+<span>· HF 10 phiếu</span>  </div>
+  <h4>
+    <a href="https://huggingface.co/papers/2612.30946" target="_blank" rel="noopener noreferrer" lang="en">CoTWatch: Activation Oracles as Chain-of-Thought Monitors</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Activation oracles (AOs) are models trained to answer natural-language questions about a model&#39;s activations. Here, we investigate to what extent activation oracles are suitable as chain-of-thought (CoT) monitors to flag potentially dangerous reasoning traces. Crucially, we study AOs&#39; efficacy on CoT-related tasks, whether AOs are able to extract more information than surfaced in the reasoning trace, and to what extent trained monitors are robust against distribution shift. To facilitate our experiments, we introduce CoTWatch, a benchmark of seven mid-reasoning monitoring tasks labeled by the monitored model&#39;s own behavior, with a multilingual split in Chinese, German, Persian, and Swahili. Our results show that existing AOs encode more information than their supplied answers -- which we call the readout gap. To close this gap, we train MonitorAO as a multi-task CoT monitor. MonitorAO turns out to be the strongest and best-calibrated AO on CoTWatch, matches the average performance of task-specific linear probes, and outperforms a trained transcript monitor (TTM) that reads the surfaced reasoning trace at matched positions, though not one reading the full trace. On existing…</p>
+<p class="kw"><span>reasoning</span><span>benchmark</span></p></article>    </section>
+</section>
+<section id="c-infra" data-group="infra">
+  <h2>Hạ tầng &amp; phần cứng</h2>
+<article class="story" id="s-83ded02c4e" data-label="notable" data-cat="infra"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T16:42:11+00:00">23:42 21/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/" target="_blank" rel="noopener noreferrer" lang="en">OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.</p>
+<p class="kw"><span>AI agents</span><span>AI</span></p></article><article class="story" id="s-a64fad56fc" data-label="notable" data-cat="infra"
+         data-srcs="wired-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Wired – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T21:52:38+00:00">04:52 22/12</time>
+  </div>
+  <h4>
+    <a href="https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/" target="_blank" rel="noopener noreferrer" lang="en">Congress Just Took the AI Chip War Against China Into Its Own Hands</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Nvidia CEO Jensen Huang’s affairs galvanized Congress to pass sweeping measures designed to slow China’s development of advanced AI.</p>
+<p class="kw"><span>AI chip</span><span>AI</span></p></article><article class="story" id="s-5ac83c0881" data-label="notable" data-cat="infra"
+         data-srcs="ars">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Ars Technica</span>
+    <span>·</span>
+    <time datetime="2026-12-21T12:00:51+00:00">19:00 21/12</time>
+  </div>
+  <h4>
+    <a href="https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/" target="_blank" rel="noopener noreferrer" lang="en">“The answer is no”: What comes next after Americans voted against data centers?</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Big AI questions loom for 2027 after Americans beat back data centers.</p>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-software" data-group="software">
+  <h2>Phần mềm &amp; công cụ</h2>
+<article class="story" id="s-20c8fe844b" data-label="notable" data-cat="software"
+         data-srcs="techcrunch-ai hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T17:00:00+00:00">00:00 22/12</time>
+<span>· 2 nguồn</span><span>· HN 776 điểm</span>  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/" target="_blank" rel="noopener noreferrer" lang="en">Earendil releases Pi Roam, an open source agentic operating system</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.</p>
+  <p class="also">Cùng đưa tin:
+<a href="https://news.ycombinator.com/item?id=50993391" target="_blank" rel="noopener noreferrer" title="Pi Roam">Hacker News</a>  </p>
+<p class="kw"><span>agentic</span></p></article></section>
+<section id="c-security" data-group="security">
+  <h2>Bảo mật</h2>
+<article class="story" id="s-d4ab6c418a" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-21T23:00:16+00:00">06:00 22/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/" target="_blank" rel="noopener noreferrer" lang="en">Yazio data breach exposes personal data of 26.5 million users</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users.</p>
+<p class="kw"><span>data breach</span><span>breach</span></p></article><article class="story" id="s-b8f736ba84" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-21T15:26:55+00:00">22:26 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/" target="_blank" rel="noopener noreferrer" lang="en">Coinbase discloses vendor data breach exposing KYC verification info</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Coinbase, one of the world&#39;s largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers&#39; KYC (Know Your Customer) verification information.</p>
+<p class="kw"><span>data breach</span><span>breach</span><span>hacked</span></p></article><article class="story" id="s-cee0994cfa" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-21T12:56:24+00:00">19:56 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/" target="_blank" rel="noopener noreferrer" lang="en">Nestlé data breach exposed information of 1 million accounts</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts.</p>
+<p class="kw"><span>data breach</span><span>breach</span></p></article><article class="story" id="s-4817596680" data-label="notable" data-cat="security"
+         data-srcs="bleepingcomputer">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>BleepingComputer</span>
+    <span>·</span>
+    <time datetime="2026-12-21T11:38:02+00:00">18:38 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/" target="_blank" rel="noopener noreferrer" lang="en">European railway operator Eurostar discloses data breach</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers.</p>
+<p class="kw"><span>data breach</span><span>breach</span><span>hackers</span></p></article></section>
+<section id="c-policy" data-group="policy">
+  <h2>Chính sách &amp; đạo đức AI</h2>
+<article class="story" id="s-054103a344" data-label="notable" data-cat="policy"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T18:13:37+00:00">01:13 22/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/" target="_blank" rel="noopener noreferrer" lang="en">Another AI employee leaves Google over frontier pacing concerns</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.</p>
+<p class="kw"><span>interpretability</span><span>AI</span></p></article><article class="story" id="s-d5dc1eecb8" data-label="notable" data-cat="policy"
+         data-srcs="ieee-spectrum-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>IEEE Spectrum – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T16:00:02+00:00">23:00 21/12</time>
+  </div>
+  <h4>
+    <a href="https://spectrum.ieee.org/top-tech-policy-news-2026" target="_blank" rel="noopener noreferrer" lang="en">The Top 6 Tech Policy Stories of 2026</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">IEEE Spectrum has always examined technology’s place in society. We challenge the makers of technology to explain how what they do benefits humanity. We also challenge the makers of technology policy to explain how they are ensuring that their rules make the most of emerging technology and address its harms. 2026 is the first year we have covered technology policy as an explicit beat. At the start of the year, I thought three things would fill my beat. First, the efforts by countries to exert sovereignty over their technology . Second, the continued rise of surveillance and the death of privacy. And third, the response: sousveillance, or ordinary people resisting and watching the watchers. The artificial intelligence boom, and conversations about how to handle it, are also everywhere in our top tech policy stories from this year. 1. Can a Radioactive Ore Break China’s Grip on Rare Earths? Lynas Rare Earths The superpowers and those countries wedged between them alike are fearful of their dependency on one another for everything, including critical minerals and AI software. AI data centers, for example, need those minerals for their cooling systems. Retiring editor Glenn Zorpette…</p>
+<p class="kw"><span>AI</span><span>artificial intelligence</span></p></article><article class="story" id="s-eac6358bcb" data-label="notable" data-cat="policy"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-21T00:41:17+00:00">07:41 21/12</time>
+<span>· HN 599 điểm</span>  </div>
+  <h4>
+    <a href="https://danclark.org/blog/anthropic-verified-ai-guardrails" target="_blank" rel="noopener noreferrer" lang="en">Anthropic&#39;s Endgame: AI Guardrails Enforced by Law, Verified by Cryptography</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-fac3ad5b6d" data-label="notable" data-cat="policy"
+         data-srcs="verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T23:05:26+00:00">06:05 22/12</time>
+  </div>
+  <h4>
+    <a href="https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia" target="_blank" rel="noopener noreferrer" lang="en">Nvidia scandal propels Congress to crack down on chip exports</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Congress has sent three chip export control bills to President Donald Trump&#39;s desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday to send a package that includes the AI OVERWATCH Act, the MATCH Act, and the Chip</p>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-vietnam" data-group="vietnam">
+  <h2>Việt Nam</h2>
+<article class="story" id="s-02ed2e93c8" data-label="notable" data-cat="vietnam"
+         data-srcs="vnexpress-sohoa">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>VnExpress Số hóa</span>
+    <span>·</span>
+    <time datetime="2026-12-21T17:00:00+00:00">00:00 22/12</time>
+  </div>
+  <h4>
+    <a href="https://vnexpress.net/internet-nam-2026-vang-thau-lan-lon-5158253.html" target="_blank" rel="noopener noreferrer">Internet năm 2026 - &#39;vàng thau lẫn lộn&#39;</a>
+  </h4>
+    <p class="summary">Nội dung do AI tạo xuất hiện tràn lan trên Internet năm 2026, khiến con người ngày càng khó phân biệt thật giả và gặp khủng hoảng niềm tin.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-15730b75f1" data-label="notable" data-cat="vietnam"
+         data-srcs="vnexpress-sohoa">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>VnExpress Số hóa</span>
+    <span>·</span>
+    <time datetime="2026-12-21T08:30:00+00:00">15:30 21/12</time>
+  </div>
+  <h4>
+    <a href="https://vnexpress.net/ai-cua-openai-ket-hon-co-con-ngoai-kich-ban-thu-nghiem-5158446.html" target="_blank" rel="noopener noreferrer">AI của OpenAI &#39;kết hôn, có con&#39; ngoài kịch bản thử nghiệm</a>
+  </h4>
+    <p class="summary">OpenAI cho biết phải dừng một thử nghiệm nội bộ sau khi các tác nhân theo đuổi mục đích riêng như xây dựng thế giới ảo để tổ chức đám cưới, thậm chí có &#34;con gái&#34;.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-8bd6f7dfd2" data-label="notable" data-cat="vietnam"
+         data-srcs="vnexpress-sohoa">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>VnExpress Số hóa</span>
+    <span>·</span>
+    <time datetime="2026-12-21T07:11:13+00:00">14:11 21/12</time>
+  </div>
+  <h4>
+    <a href="https://vnexpress.net/gioi-lap-trinh-viet-xao-tron-vi-ai-nam-2026-5156280.html" target="_blank" rel="noopener noreferrer">Giới lập trình Việt xáo trộn vì AI năm 2026</a>
+  </h4>
+    <p class="summary">AI năm 2026 đang chuyển từ việc hỗ trợ viết code nhanh hơn sang tác nhân tự động hóa quy trình, làm thay đổi vai trò lập trình viên tại Việt Nam.</p>
+<p class="kw"><span>AI</span></p></article></section>
+<section id="c-other" data-group="other">
+  <h2>Tin khác</h2>
+<article class="story" id="s-b720688acb" data-label="notable" data-cat="other"
+         data-srcs="verge-ai techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T14:00:00+00:00">21:00 21/12</time>
+<span>· 2 nguồn</span>  </div>
+  <h4>
+    <a href="https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration" target="_blank" rel="noopener noreferrer" lang="en">Instinct is the first AI agent given access to Amazon listings</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer an approved Amazon shopping integration, after Amazon blocked other agents from shopping on its platform, including Meta&#39;s Muse. It&#39;s a significant achievement for Instinct, which</p>
+  <p class="also">Cùng đưa tin:
+<a href="https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/" target="_blank" rel="noopener noreferrer" title="AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out">TechCrunch – AI</a>  </p>
+<p class="kw"><span>AI agent</span><span>agentic</span><span>AI</span></p></article><article class="story" id="s-27cc86e273" data-label="notable" data-cat="other"
+         data-srcs="hackernews">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Hacker News</span>
+    <span>·</span>
+    <time datetime="2026-12-21T19:52:37+00:00">02:52 22/12</time>
+<span>· HN 635 điểm</span>  </div>
+  <h4>
+    <a href="https://commontraces.org/" target="_blank" rel="noopener noreferrer" lang="en">Upload your agent logs to accelerate open-source LLM research</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">See also https://www.jonat.li/writing/share-your-traces</p>
+<p class="kw"><span>LLM</span></p></article><article class="story" id="s-a9d71f549f" data-label="notable" data-cat="other"
+         data-srcs="ars">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Ars Technica</span>
+    <span>·</span>
+    <time datetime="2026-12-21T22:11:56+00:00">05:11 22/12</time>
+  </div>
+  <h4>
+    <a href="https://arstechnica.com/gadgets/2026/12/effs-new-browser-extension-strips-google-and-bing-down-to-just-the-links/" target="_blank" rel="noopener noreferrer" lang="en">EFF&#39;s new browser extension strips Google and Bing down to Just the Links</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">A clever workaround strips AI summaries while preserving useful search tools.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-50c18b99e2" data-label="notable" data-cat="other"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T21:55:48+00:00">04:55 22/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/" target="_blank" rel="noopener noreferrer" lang="en">Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-3a7e46b4e5" data-label="notable" data-cat="other"
+         data-srcs="ars">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Ars Technica</span>
+    <span>·</span>
+    <time datetime="2026-12-21T21:08:03+00:00">04:08 22/12</time>
+  </div>
+  <h4>
+    <a href="https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/" target="_blank" rel="noopener noreferrer" lang="en">When AI can outthink us, what still makes humans special?</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">A Catholic philosopher offers an alternative to Silicon Valley&#39;s moral vision.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-803ea778c4" data-label="notable" data-cat="other"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T20:14:47+00:00">03:14 22/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/" target="_blank" rel="noopener noreferrer" lang="en">Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">The company says the since-deleted Google Cloud post was framed too broadly and didn&#39;t reflect its Search team&#39;s official guidance.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-5c9f69a453" data-label="notable" data-cat="other"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T17:42:29+00:00">00:42 22/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/" target="_blank" rel="noopener noreferrer" lang="en">Proton takes on Google Translate with a privacy-focused translation service</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">The AI-powered service translates text, images, and documents across 75 languages without retaining users&#39; content or using it to train AI models.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-5d71df48ac" data-label="notable" data-cat="other"
+         data-srcs="verge-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>The Verge – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T15:00:00+00:00">22:00 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic" target="_blank" rel="noopener noreferrer" lang="en">Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel’s show about big ideas and other problems. I’m Greg Ott, supervising producer of the program, joined of course by Nick Statt, our intrepid senior producer here on the show, and our guest today, Nilay Patel, the</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-032333f020" data-label="notable" data-cat="other"
+         data-srcs="wired-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Wired – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T12:00:00+00:00">19:00 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers/" target="_blank" rel="noopener noreferrer" lang="en">‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">From their dorky parties to their weird walks, the movie holds OpenAI CEO Sam Altman and other stakeholders with contempt, while demonstrating their recklessness.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-f648afe645" data-label="notable" data-cat="other"
+         data-srcs="wired-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>Wired – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T11:00:00+00:00">18:00 21/12</time>
+  </div>
+  <h4>
+    <a href="https://www.wired.com/story/expired-tired-wired-why-people-hate-data-centers/" target="_blank" rel="noopener noreferrer" lang="en">Why People Hate Data Centers This Time Around</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">For the better part of two years, people opposed data centers because they guzzled water and electricity. But 2026 introduced a new enemy: the AI gods empowered by the data centers themselves.</p>
+<p class="kw"><span>AI</span></p></article><article class="story" id="s-b5bc40303c" data-label="notable" data-cat="other"
+         data-srcs="techcrunch-ai">
+  <div class="meta">
+    <span class="badge notable">Đáng chú ý</span>
+    <span>TechCrunch – AI</span>
+    <span>·</span>
+    <time datetime="2026-12-21T01:00:00+00:00">08:00 21/12</time>
+  </div>
+  <h4>
+    <a href="https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/" target="_blank" rel="noopener noreferrer" lang="en">In India, astrology apps have overtaken dating apps, with a boost from AI</a>
+<span class="badge untranslated">chưa dịch</span>  </h4>
+    <p class="summary" lang="en">Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.</p>
+<p class="kw"><span>AI</span></p></article></section>
+</main>
+<footer>
+<div class="pager">
+  <span><a href="../2026/2026-12-21.html">← 21/12/2026</a></span>
+  <span></span>
+</div>
+<h2>Tình trạng nguồn</h2>
+<div class="table-scroll">
+<table class="status">
+  <thead><tr><th>Nguồn</th><th>Trạng thái</th><th class="n">Số bài</th><th>Ghi chú</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>arXiv (cs.AI, cs.LG, cs.CL, cs.CV, cs.SE, cs.CR)</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">0</td>
+      <td>feed trống</td>
+    </tr>
+    <tr>
+      <td>Hugging Face Daily Papers</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">48</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Nature Machine Intelligence</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">8</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Communications of the ACM</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">50</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Quanta Magazine – Computer Science</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">5</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>MIT News – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">50</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Berkeley AI Research (BAIR)</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Stanford HAI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Google DeepMind</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Google Research</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>OpenAI News</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">1487</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Anthropic News</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">2</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Meta AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">9</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Microsoft Research</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Apple Machine Learning Research</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Hugging Face Blog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>NVIDIA Technical Blog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">100</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>MIT Technology Review – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>IEEE Spectrum – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Ars Technica</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">20</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>The Verge – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Wired – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>TechCrunch – AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">20</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>GitHub Blog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>CISA – Known Exploited Vulnerabilities</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Krebs on Security</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">10</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>BleepingComputer</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">15</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Simon Willison’s Weblog</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">30</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Import AI</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">20</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Hacker News</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">51</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>VnExpress Số hóa</td>
+      <td><span class="ok">✓ đọc được</span></td>
+      <td class="n">60</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Dịch: Claude 0 · Google 0 · MyMemory 0 · dùng lại bản dịch cũ 0 · chưa dịch 56.</p>
+<p>Tạo lúc 13:48 22/12.</p>
+<p>Tạo tự động bởi <a href="https://github.com/tuankchls-blip/Tuan">ai-daily-digest</a>. Tin được tóm lược từ nguồn gốc; bấm tiêu đề để đọc bài đầy đủ.</p>
+</footer>
+</div>
+<script>
+// Bộ lọc nhanh theo nhãn, mục, nguồn. Không có JavaScript thì mọi tin vẫn hiện.
+(function () {
+  var state = { label: "all", cat: "all", src: "all" };
+  function update() {
+    var stories = document.querySelectorAll(".story[data-label]");
+    var shown = 0;
+    stories.forEach(function (el) {
+      var ok = (state.label === "all" || el.dataset.label === state.label) &&
+               (state.cat === "all" || el.dataset.cat === state.cat) &&
+               (state.src === "all" || (" " + el.dataset.srcs + " ").indexOf(" " + state.src + " ") >= 0);
+      el.hidden = !ok; if (ok) shown++;
+    });
+    document.querySelectorAll("section[data-group]").forEach(function (sec) {
+      sec.hidden = !sec.querySelector(".story:not([hidden])");
+    });
+    var c = document.getElementById("filter-count");
+    if (c) c.textContent = "Đang hiện " + shown + "/" + stories.length + " tin";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var bar = document.getElementById("filters");
+    if (!bar) return;
+    bar.hidden = false;
+    bar.querySelectorAll("[data-label-btn]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.label = b.dataset.labelBtn;
+        bar.querySelectorAll("[data-label-btn]").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        update();
+      });
+    });
+    document.getElementById("f-cat").addEventListener("change", function (e) { state.cat = e.target.value; update(); });
+    document.getElementById("f-src").addEventListener("change", function (e) { state.src = e.target.value; update(); });
+    update();
+  });
+})();</script>
+</body>
+</html>
